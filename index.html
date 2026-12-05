@@ -21,8 +21,9 @@
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
            display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
   .card:hover { box-shadow:0 10px 28px rgba(36,31,26,.08); transform:translateY(-2px); }
-  .cover { display:block; aspect-ratio:3/4; background:#f2ece3; overflow:hidden; }
-  .cover img { width:100%; height:100%; object-fit:cover; }
+  .cover { display:flex; align-items:center; justify-content:center; aspect-ratio:3/4;
+             background:#fff; overflow:hidden; padding:10px; border-bottom:1px solid var(--line); }
+  .cover img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
   .body { padding:13px 15px 15px; display:flex; flex-direction:column; gap:6px; flex:1; }
   h2 { font-size:15px; line-height:1.32; margin:0; font-weight:600; }
   .auth { margin:0 0 6px; color:#a89c90; font-size:12px; }
@@ -72,19 +73,6 @@
         </div>
       </article>
       <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">
-          <img src="https://i.ebayimg.com/00/s/MTU0NlgxMDU5/z/JOcAAeSw8KRrE7au/$_1.JPG?set_id=8800005007" alt="Джоан Роулинг Гарри Поттер и узник Азкабана Harry Potter" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Джоан Роулинг Гарри Поттер и узник Азкабана Harry Potter</h2>
-          <p class="auth">мягкая обложка</p>
-          <div class="row">
-            <span class="price">£30.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">Смотреть</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
         <a class="cover" href="https://www.ebay.co.uk/itm/137987330487" target="_blank" rel="noopener">
           <img src="https://i.ebayimg.com/00/s/MTYwMFgxMTYy/z/mLMAAeSw7oNrE7ah/$_1.JPG?set_id=8800005007" alt="Джоан Роулинг Гарри Поттер и философский камень Harry Potter" loading="lazy">
         </a>
@@ -107,32 +95,6 @@
           <div class="row">
             <span class="price">£25.12</span>
             <a class="buy" href="https://www.ebay.co.uk/itm/137160623348" target="_blank" rel="noopener">Смотреть</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137160658460" target="_blank" rel="noopener">
-          <img src="https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/lTIAAeSw32dpwZNF/$_57.JPG?set_id=880000500F" alt="Джон Кехо: Подсознание может всё! Сила разума. Книга на русском" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Джон Кехо: Подсознание может всё! Сила разума. Книга на русском</h2>
-          <p class="auth">мягкая обложка</p>
-          <div class="row">
-            <span class="price">£24.08</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137160658460" target="_blank" rel="noopener">Смотреть</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137160706677" target="_blank" rel="noopener">
-          <img src="https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/dBAAAeSwhCRpwZjW/$_57.JPG?set_id=880000500F" alt="Джон Кехо: Подсознание может всё! Сила разума. Книга на русском" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Джон Кехо: Подсознание может всё! Сила разума. Книга на русском</h2>
-          <p class="auth">мягкая обложка</p>
-          <div class="row">
-            <span class="price">£25.17</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137160706677" target="_blank" rel="noopener">Смотреть</a>
           </div>
         </div>
       </article>
@@ -172,19 +134,6 @@
           <div class="row">
             <span class="price">£13.99</span>
             <a class="buy" href="https://www.ebay.co.uk/itm/137986511768" target="_blank" rel="noopener">Смотреть</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137160269735" target="_blank" rel="noopener">
-          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/E0MAAeSwGMhpwWNl/$_57.JPG?set_id=880000500F" alt="Келли Макгонигал СИЛА ВОЛИ Психология Саморазвитие на русском языке" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Келли Макгонигал СИЛА ВОЛИ Психология Саморазвитие на русском языке</h2>
-          <p class="auth">мягкая обложка</p>
-          <div class="row">
-            <span class="price">£23.13</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137160269735" target="_blank" rel="noopener">Смотреть</a>
           </div>
         </div>
       </article>
@@ -276,19 +225,6 @@
           <div class="row">
             <span class="price">£13.99</span>
             <a class="buy" href="https://www.ebay.co.uk/itm/137986510269" target="_blank" rel="noopener">Смотреть</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137375000423" target="_blank" rel="noopener">
-          <img src="https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/AkIAAeSw7XdqH8dI/$_57.JPG?set_id=880000500F" alt="Хаузел Морган Психология денег. Вечные уроки богатства" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Хаузел Морган Психология денег. Вечные уроки богатства</h2>
-          <p class="auth">мягкая обложка</p>
-          <div class="row">
-            <span class="price">£25.72</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137375000423" target="_blank" rel="noopener">Смотреть</a>
           </div>
         </div>
       </article>
