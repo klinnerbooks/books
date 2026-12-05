@@ -3,217 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Русские книги для детей и взрослых — с доставкой</title>
-<meta name="description" content="Русские книги на eBay: детские и популярные. Доставка бесплатная, отправка из Минска.">
+<title>Русские книги — каталог</title>
+<meta name="description" content="Русские книги на eBay: детские, классика, саморазвитие. Доставка бесплатная, отправка из Минска.">
 <style>
   :root { --ink:#241f1a; --muted:#7b7168; --line:#e6ddd2; --cream:#faf6f0; --accent:#2f5d46; }
   * { box-sizing:border-box; min-width:0; }
   html, body { overflow-x:hidden; }
   body { margin:0; background:var(--cream); color:var(--ink);
          font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
-  header { padding:48px 20px 28px; text-align:center; border-bottom:1px solid var(--line); }
-  header h1 { margin:0 0 10px; font-size:clamp(24px,5vw,38px); letter-spacing:-.02em; }
+  header { padding:44px 20px 26px; text-align:center; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 10px; font-size:clamp(23px,4.6vw,36px); letter-spacing:-.02em; }
   header p { margin:0; color:var(--muted); font-size:15px; }
-  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
-  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
-  @media (max-width:480px) {
-    .grid { grid-template-columns:1fr; gap:16px; }
-    .wrap { padding:20px 14px 48px; }
-    header { padding:34px 14px 22px; }
-    .facts { gap:12px; }
-    .buy { font-size:12px; padding:8px 11px; }
-  }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
-           display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
-  .card:hover { box-shadow:0 10px 30px rgba(36,31,26,.08); transform:translateY(-2px); }
-  .cover { display:block; aspect-ratio:3/4; background:#f2ece3; overflow:hidden; }
-  .cover img { width:100%; height:100%; object-fit:cover; }
-  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
-  h2 { font-size:16px; line-height:1.3; margin:0; }
-  .author { margin:0; color:var(--muted); font-size:13px; }
-  .en { margin:0 0 8px; color:#a89c90; font-size:12px; font-style:italic; }
-  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; flex-wrap:wrap; }
-  .price { font-size:19px; font-weight:600; }
-  .buy { background:var(--accent); color:#fff; text-decoration:none; font-size:13px;
-          padding:9px 14px; border-radius:9px; white-space:nowrap; }
-  .buy:hover { background:#264d3a; }
-  footer { border-top:1px solid var(--line); padding:26px 20px 40px; text-align:center;
-            color:var(--muted); font-size:13px; }
   .facts { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
   .facts span { font-size:13px; color:var(--muted); }
+  .wrap { max-width:1080px; margin:0 auto; padding:26px 20px 64px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+           display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow:0 10px 28px rgba(36,31,26,.08); transform:translateY(-2px); }
+  .cover { display:block; aspect-ratio:3/4; background:#f2ece3; overflow:hidden; }
+  .cover img { width:100%; height:100%; object-fit:cover; }
+  .body { padding:13px 15px 15px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  h2 { font-size:15px; line-height:1.32; margin:0; font-weight:600; }
+  .auth { margin:0 0 6px; color:#a89c90; font-size:12px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; flex-wrap:wrap; }
+  .price { font-size:19px; font-weight:700; }
+  .buy { background:var(--accent); color:#fff; text-decoration:none; font-size:13px;
+          padding:9px 14px; border-radius:9px; white-space:nowrap; }
+  footer { border-top:1px solid var(--line); padding:24px 20px 40px; text-align:center; color:var(--muted); font-size:13px; }
+  @media (max-width:480px) {
+    .grid { grid-template-columns:1fr; gap:14px; }
+    .wrap { padding:18px 14px 44px; }
+    header { padding:30px 14px 20px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Русские книги — с доставкой по миру</h1>
-  <p>Детские и популярные издания на русском языке. Отправка из Минска, доставка включена в цену.</p>
-  <div class="facts">
-    <span>Бесплатная доставка</span>
-    <span>Отправка в 3 рабочих дня</span>
-    <span>Возврат 60 дней</span>
-  </div>
+  <h1>Русские книги — каталог</h1>
+  <p>Детские, классика, саморазвитие. Отправка из Минска, доставка включена в цену.</p>
+  <div class="facts"><span>Бесплатная доставка</span><span>Отправка в 3 дня</span><span>Возврат 60 дней</span></div>
 </header>
-<div class="wrap">
-  <div class="grid">
+<div class="wrap"><div class="grid">
       <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987330487" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/9nf7p0.jpg" alt="Гарри Поттер и философский камень" loading="lazy">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137145034056" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDQ4/z/6D4AAeSwlYJpurg~/$_57.JPG?set_id=880000500F" alt="48 законов власти (краткая версия) Грин Роберт" loading="lazy">
         </a>
         <div class="body">
-          <h2>Гарри Поттер и философский камень</h2>
-          <p class="author">Джоан Роулинг</p>
-          <p class="en">Harry Potter and the Philosopher's Stone</p>
+          <h2>48 законов власти (краткая версия) Грин Роберт</h2>
+          <p class="auth">мягкая обложка</p>
           <div class="row">
-            <span class="price">£30.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987330487" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/zes0kg.jpg" alt="Гарри Поттер и узник Азкабана" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Гарри Поттер и узник Азкабана</h2>
-          <p class="author">Джоан Роулинг</p>
-          <p class="en">Harry Potter and the Prisoner of Azkaban</p>
-          <div class="row">
-            <span class="price">£30.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987334505" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/duxnkp.jpg" alt="Хроники Нарнии" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Хроники Нарнии</h2>
-          <p class="author">Клайв Стейплз Льюис</p>
-          <p class="en">The Chronicles of Narnia</p>
-          <div class="row">
-            <span class="price">£42.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987334505" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987337659" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/jk6tz2.jpg" alt="Перси Джексон и похититель молний" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Перси Джексон и похититель молний</h2>
-          <p class="author">Рик Риордан</p>
-          <p class="en">Percy Jackson and the Lightning Thief</p>
-          <div class="row">
-            <span class="price">£22.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987337659" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987333629" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/lx4n7z.jpg" alt="Манюня" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Манюня</h2>
-          <p class="author">Наринэ Абгарян</p>
-          <p class="en">Manyunya</p>
-          <div class="row">
-            <span class="price">£23.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987333629" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987332646" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/v7uyk6.jpg" alt="Маленький принц" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Маленький принц</h2>
-          <p class="author">Антуан де Сент-Экзюпери</p>
-          <p class="en">The Little Prince</p>
-          <div class="row">
-            <span class="price">£13.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987332646" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987338341" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/k0lf83.jpg" alt="Дневник Стива. Книга 3" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Дневник Стива. Книга 3</h2>
-          <p class="author">Стив</p>
-          <p class="en">Diary of Steve</p>
-          <div class="row">
-            <span class="price">£19.49</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987338341" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137987336222" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/bi30sf.jpg" alt="Щелкунчик и мышиный король" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Щелкунчик и мышиный король</h2>
-          <p class="author">Эрнст Гофман</p>
-          <p class="en">The Nutcracker</p>
-          <div class="row">
-            <span class="price">£19.99</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137987336222" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137986510269" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/g2xz1y.jpg" alt="Сунь-Цзы. Искусство войны" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Сунь-Цзы. Искусство войны</h2>
-          <p class="author">Сунь-Цзы</p>
-          <p class="en">The Art of War</p>
-          <div class="row">
-            <span class="price">£13.99</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137986510269" target="_blank" rel="noopener">Смотреть на eBay</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="cover" href="https://www.ebay.co.uk/itm/137986511768" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/k0j1vt.jpg" alt="Карнеги. Как завоевывать друзей" loading="lazy">
-        </a>
-        <div class="body">
-          <h2>Карнеги. Как завоевывать друзей</h2>
-          <p class="author">Дейл Карнеги</p>
-          <p class="en">How to Win Friends</p>
-          <div class="row">
-            <span class="price">£13.99</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137986511768" target="_blank" rel="noopener">Смотреть на eBay</a>
+            <span class="price">£24.60</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137145034056" target="_blank" rel="noopener">Смотреть</a>
           </div>
         </div>
       </article>
       <article class="card">
         <a class="cover" href="https://www.ebay.co.uk/itm/137986644367" target="_blank" rel="noopener">
-          <img src="https://files.catbox.moe/m4g3kc.jpg" alt="Карнеги. Твёрдый переплёт" loading="lazy">
+          <img src="https://i.ebayimg.com/00/s/ODY2WDY1MA==/z/bS8AAeSwFExrEzJH/$_1.JPG?set_id=8800005007" alt="Дейл Карнеги Как завоевывать друзей Hardcover" loading="lazy">
         </a>
         <div class="body">
-          <h2>Карнеги. Твёрдый переплёт</h2>
-          <p class="author">Дейл Карнеги</p>
-          <p class="en">Hardcover edition</p>
+          <h2>Дейл Карнеги Как завоевывать друзей Hardcover</h2>
+          <p class="auth">твёрдый переплёт</p>
           <div class="row">
             <span class="price">£21.99</span>
-            <a class="buy" href="https://www.ebay.co.uk/itm/137986644367" target="_blank" rel="noopener">Смотреть на eBay</a>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137986644367" target="_blank" rel="noopener">Смотреть</a>
           </div>
         </div>
       </article>
-  </div>
-</div>
-<footer>
-  Все лоты — на eBay: оплата и защита покупки на стороне площадки.<br>
-  Вопросы по наличию и доставке — через сообщения eBay.
-</footer>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTU0NlgxMDU5/z/JOcAAeSw8KRrE7au/$_1.JPG?set_id=8800005007" alt="Джоан Роулинг Гарри Поттер и узник Азкабана Harry Potter" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Джоан Роулинг Гарри Поттер и узник Азкабана Harry Potter</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£30.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987331841" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987330487" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMTYy/z/mLMAAeSw7oNrE7ah/$_1.JPG?set_id=8800005007" alt="Джоан Роулинг Гарри Поттер и философский камень Harry Potter" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Джоан Роулинг Гарри Поттер и философский камень Harry Potter</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£30.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987330487" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137160623348" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/BXEAAeSw4oFpwY7b/$_57.JPG?set_id=880000500F" alt="Джон Кехо: Подсознание может всё! Сила разума. Книга на русском" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Джон Кехо: Подсознание может всё! Сила разума. Книга на русском</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£25.12</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137160623348" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137160658460" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/lTIAAeSw32dpwZNF/$_57.JPG?set_id=880000500F" alt="Джон Кехо: Подсознание может всё! Сила разума. Книга на русском" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Джон Кехо: Подсознание может всё! Сила разума. Книга на русском</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£24.08</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137160658460" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137160706677" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/dBAAAeSwhCRpwZjW/$_57.JPG?set_id=880000500F" alt="Джон Кехо: Подсознание может всё! Сила разума. Книга на русском" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Джон Кехо: Подсознание может всё! Сила разума. Книга на русском</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£25.17</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137160706677" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987338341" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDkx/z/HS0AAeSwul1rE7bw/$_1.JPG?set_id=8800005007" alt="Дневник Стива книга 3 Собачья жизнь Minecraft Diary of Steve" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Дневник Стива книга 3 Собачья жизнь Minecraft Diary of Steve</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£19.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987338341" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137381448181" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMTE4/z/w8QAAeSwK4JqIspC/$_57.JPG?set_id=880000500F" alt="Карен Фрезье Исцеляющая сила энергии Простые практики, разуму и Дух" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Карен Фрезье Исцеляющая сила энергии Простые практики, разуму и Дух</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£33.00</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137381448181" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137986511768" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTI4M1g4MjA=/z/48kAAeSwWM1rEzQg/$_1.JPG?set_id=8800005007" alt="Карнеги Как завоевывать друзей How to Win Friends" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Карнеги Как завоевывать друзей How to Win Friends</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£13.99</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137986511768" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137160269735" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/E0MAAeSwGMhpwWNl/$_57.JPG?set_id=880000500F" alt="Келли Макгонигал СИЛА ВОЛИ Психология Саморазвитие на русском языке" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Келли Макгонигал СИЛА ВОЛИ Психология Саморазвитие на русском языке</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£23.13</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137160269735" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137159175062" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFg4NzY=/z/B2EAAeSw6rJpwPFV/$_57.JPG?set_id=880000500F" alt="Келли Макгонигал Сила воли. Как развить и укрепить The Willpower" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Келли Макгонигал Сила воли. Как развить и укрепить The Willpower</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£34.25</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137159175062" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987334505" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDcz/z/6WIAAeSwE8NrE7bP/$_1.JPG?set_id=8800005007" alt="Клайв Стейплз Льюис Хроники Нарнии Chronicles of Narnia" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Клайв Стейплз Льюис Хроники Нарнии Chronicles of Narnia</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£42.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987334505" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137151720934" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/lI0AAeSwzONpvZ6-/$_57.JPG?set_id=880000500F" alt="Наполеон Хилл Думай и богатей" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Наполеон Хилл Думай и богатей</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£22.50</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137151720934" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987333629" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDAx/z/H-oAAeSwUnNrE7bD/$_1.JPG?set_id=8800005007" alt="Наринэ Абгарян Манюня Manyunya" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Наринэ Абгарян Манюня Manyunya</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£23.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987333629" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987337659" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFg5OTI=/z/pXUAAeSw-zBrE7bm/$_1.JPG?set_id=8800005007" alt="Рик Риордан Перси Джексон и похититель молний Percy Jackson" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Рик Риордан Перси Джексон и похититель молний Percy Jackson</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£22.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987337659" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987332646" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDg4/z/5HYAAeSwlq5rE7a4/$_1.JPG?set_id=8800005007" alt="Сент-Экзюпери Маленький принц The Little Prince" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Сент-Экзюпери Маленький принц The Little Prince</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£13.49</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987332646" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137986510269" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTI4M1g4MjA=/z/Z4cAAeSwgHtrEyq6/$_1.JPG?set_id=8800005007" alt="Сунь-Цзы Искусство войны Art of War" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Сунь-Цзы Искусство войны Art of War</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£13.99</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137986510269" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137375000423" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/AkIAAeSw7XdqH8dI/$_57.JPG?set_id=880000500F" alt="Хаузел Морган Психология денег. Вечные уроки богатства" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Хаузел Морган Психология денег. Вечные уроки богатства</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£25.72</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137375000423" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137375104845" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/RPEAAeSw-9FqIBpW/$_57.JPG?set_id=880000500F" alt="Хаузел Морган Психология денег. Вечные уроки богатства" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Хаузел Морган Психология денег. Вечные уроки богатства</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£26.83</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137375104845" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="https://www.ebay.co.uk/itm/137987336222" target="_blank" rel="noopener">
+          <img src="https://i.ebayimg.com/00/s/MTI4MFg3NTg=/z/G1IAAeSwQ8NrE7ba/$_1.JPG?set_id=8800005007" alt="Эрнст Гофман Щелкунчик и мышиный король The Nutcracker" loading="lazy">
+        </a>
+        <div class="body">
+          <h2>Эрнст Гофман Щелкунчик и мышиный король The Nutcracker</h2>
+          <p class="auth">мягкая обложка</p>
+          <div class="row">
+            <span class="price">£19.99</span>
+            <a class="buy" href="https://www.ebay.co.uk/itm/137987336222" target="_blank" rel="noopener">Смотреть</a>
+          </div>
+        </div>
+      </article>
+</div></div>
+<footer>Все покупки — на eBay: оплата и защита на стороне площадки.</footer>
 </body>
 </html>
