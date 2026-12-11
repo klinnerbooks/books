@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Солярис Лем</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#2b3139,#14171b 72%);
+      color:#e8e6e1;font-family:Georgia,serif;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;user-select:none;overflow:hidden}
+ h1{font-size:16px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+    color:#c9a227;margin:14px 0 10px}
+ #stage{position:relative;width:min(94vw,1180px);height:min(74vh,620px);perspective:2800px;
+        display:flex;box-shadow:0 26px 60px rgba(0,0,0,.65);background:#0d0f13}
+ .half{position:relative;width:50%;height:100%;display:flex;align-items:center;
+       justify-content:center;overflow:hidden;background:#0f1115}
+ .half img{max-width:100%;max-height:100%;object-fit:contain}
+ .half.left{border-right:1px solid #232830}
+ .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;
+       transform-style:preserve-3d;will-change:transform;z-index:6}
+ .leaf.anim{transition:transform .7s cubic-bezier(.25,.8,.35,1)}
+ .face{position:absolute;inset:0;backface-visibility:hidden;background:#0f1115;display:flex;
+       align-items:center;justify-content:center;overflow:hidden}
+ .face img{max-width:100%;max-height:100%;object-fit:contain}
+ .face.back{transform:rotateY(180deg)}
+ #bar{display:flex;gap:16px;align-items:center;margin:14px 0 6px;color:#9aa0ab;font-size:14px}
+ button{background:#2c3340;color:#e8e6e1;border:1px solid #3d4655;border-radius:8px;
+        padding:8px 16px;font-size:15px;cursor:pointer}
+ button:hover{background:#39424f}
+ .hint{color:#6f7683;font-size:12px;margin-bottom:14px;text-align:center}
+</style></head><body>
+<h1>Солярис Лем</h1>
+<div id="stage">
+  <div class="half left"><img id="leftImg" alt=""></div>
+  <div class="half right"><img id="rightImg" alt=""></div>
+</div>
+<div id="bar"><button id="prev">← назад</button><span id="counter"></span><button id="next">вперёд →</button></div>
+<div class="hint">тяни страницу мышью влево/вправо — она перелистнётся; или клик по половине, или стрелки</div>
+<script>
+const PAGES = ['img/01.jpg', 'img/02.jpg', 'img/03.jpg', 'img/04.jpg', 'img/05.jpg', 'img/06.jpg', 'img/07.jpg', 'img/08.jpg', 'img/09.jpg', 'img/10.jpg', 'img/11.jpg', 'img/12.jpg', 'img/13.jpg', 'img/14.jpg', 'img/15.jpg', 'img/16.jpg'];
+const stage = document.getElementById('stage');
+const leftImg = document.getElementById('leftImg');
+const rightImg = document.getElementById('rightImg');
+let leaves = [], current = 0, drag = null;
+
+for (let i = 0; i < PAGES.length; i += 2) {
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf';
+  leaf.style.zIndex = 50 - i;
+  leaf.innerHTML =
+    '<div class="face front">' + (PAGES[i] ? '<img src="' + PAGES[i] + '">' : '') + '</div>' +
+    '<div class="face back">' + (PAGES[i+1] ? '<img src="' + PAGES[i+1] + '">' : '') + '</div>';
+  stage.appendChild(leaf);
+  leaves.push(leaf);
+}
+
+function setLeaf(i, deg, animate) {
+  const leaf = leaves[i];
+  if (!leaf) return;
+  leaf.style.transition = animate ? 'transform .7s cubic-bezier(.25,.8,.35,1)' : 'none';
+  leaf.style.transform = 'rotateY(' + (-deg) + 'deg)';
+}
+function render() {
+  leaves.forEach((leaf, i) => {
+    leaf.style.transition = 'transform .7s cubic-bezier(.25,.8,.35,1)';
+    leaf.style.transform = 'rotateY(' + (i < current ? -180 : 0) + 'deg)';
+  });
+  const lIdx = current * 2 - 1, rIdx = current * 2;
+  leftImg.src = (lIdx >= 0 && PAGES[lIdx]) ? PAGES[lIdx] : '';
+  rightImg.src = (rIdx < PAGES.length && PAGES[rIdx]) ? PAGES[rIdx] : '';
+  rightImg.style.visibility = (rIdx < PAGES.length) ? 'visible' : 'hidden';
+  document.getElementById('counter').textContent =
+    Math.min(rIdx + 1, PAGES.length) + ' / ' + PAGES.length;
+}
+function go(dir) {
+  const target = Math.max(0, Math.min(leaves.length, current + dir));
+  if (target === current) return;
+  if (dir > 0) { setLeaf(current, 180, true); } else { setLeaf(current - 1, 0, true); }
+  current = target;
+  setTimeout(render, 60);
+}
+document.getElementById('next').onclick = e => { e.stopPropagation(); go(1); };
+document.getElementById('prev').onclick = e => { e.stopPropagation(); go(-1); };
+document.onkeydown = e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+};
+
+stage.addEventListener('mousedown', e => {
+  const rect = stage.getBoundingClientRect();
+  const onRight = e.clientX > rect.left + rect.width / 2;
+  drag = { x0: e.clientX, onRight, moved: 0, width: rect.width / 2, idx: onRight ? current : current - 1 };
+  if (drag.idx >= 0 && drag.idx < leaves.length) leaves[drag.idx].style.zIndex = 60;
+});
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x0;
+  drag.moved = Math.max(drag.moved, Math.abs(dx));
+  if (drag.idx < 0 || drag.idx >= leaves.length) return;
+  let progress = drag.onRight ? (-dx) / drag.width : (dx) / drag.width;
+  progress = Math.max(0, Math.min(1, progress));
+  setLeaf(drag.idx, progress * 180, false);
+});
+window.addEventListener('mouseup', e => {
+  if (!drag) return;
+  const { idx, onRight, width } = drag;
+  const dx = e.clientX - drag.x0;
+  drag = null;
+  if (!onRight && Math.abs(dx) < 12 && idx === current - 1) { go(-1); return; }
+  if (onRight && Math.abs(dx) < 12) { go(1); return; }
+  const progress = onRight ? (-dx) / width : (dx) / width;
+  if (progress > 0.35) { go(onRight ? 1 : -1); }
+  else if (idx >= 0 && idx < leaves.length) { setLeaf(idx, onRight ? 0 : 180, true); }
+});
+render();
+</script></body></html>
