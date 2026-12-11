@@ -1,202 +1,372 @@
 [
  {
-  "title": "48 законов власти (краткая версия) Грин Роберт",
-  "price": 24.6,
+  "title": "1984 новый перевод Джордж Оруэлл",
+  "price": 17.99,
   "market": "GBP",
-  "id": "137145034056",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDQ4/z/6D4AAeSwlYJpurg~/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "id": "138000083275",
+  "img": "https://i.ebayimg.com/00/s/MTEyM1g3MDk=/z/drwAAeSwxx9rG8AJ/$_57.JPG?set_id=8800005007",
+  "isbn": "9785171488444",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 30.99"
+  ]
  },
  {
-  "title": "Белая гвардия Михаил Булгаков Russian Book",
-  "price": 15.99,
+  "title": "48 законов власти краткая версия Роберт Грин",
+  "price": 23.24,
+  "market": "GBP",
+  "id": "137991730220",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDQ4/z/6D4AAeSwlYJpurg~/$_57.JPG?set_id=880000500F",
+  "isbn": "9785386135560",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 42.38",
+   "AUD 46.13"
+  ]
+ },
+ {
+  "title": "Белая гвардия Михаил Булгаков",
+  "price": 17.99,
   "market": "GBP",
   "id": "137994012001",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDM3/z/j1IAAeSwKMZrGClj/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785389099173",
+  "npics": 5,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 25.99"
+  ]
  },
  {
-  "title": "Дейл Карнеги Как завоевывать друзей Hardcover",
-  "price": 21.99,
+  "title": "Гарри Поттер и узник Азкабана Джоан Роулинг",
+  "price": 28.97,
   "market": "GBP",
-  "id": "137986644367",
-  "img": "https://i.ebayimg.com/00/s/ODY2WDY1MA==/z/bS8AAeSwFExrEzJH/$_1.JPG?set_id=8800005007",
-  "binding": "твёрдый переплёт"
+  "id": "137987331841",
+  "img": "https://i.ebayimg.com/00/s/MTU0NlgxMDU5/z/JOcAAeSw8KRrE7au/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389077881",
+  "npics": 6,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 60.99"
+  ]
  },
  {
-  "title": "Денискины рассказы Виктор Драгунский Russian Book",
-  "price": 11.99,
-  "market": "GBP",
-  "id": "137993462718",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTMy/z/-0AAAeSwzOprF9Wv/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
- },
- {
-  "title": "Джоан Роулинг Гарри Поттер и философский камень Harry Potter",
-  "price": 30.49,
+  "title": "Гарри Поттер и философский камень Джоан Роулинг",
+  "price": 28.36,
   "market": "GBP",
   "id": "137987330487",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTYy/z/mLMAAeSw7oNrE7ah/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785389074354",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 56.72"
+  ]
  },
  {
-  "title": "Джон Кехо: Подсознание может всё! Сила разума. Книга на русском",
-  "price": 25.12,
+  "title": "Денискины рассказы Виктор Драгунский",
+  "price": 16.99,
   "market": "GBP",
-  "id": "137160623348",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/BXEAAeSw4oFpwY7b/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "id": "137993462718",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTMy/z/-0AAAeSwzOprF9Wv/$_1.JPG?set_id=8800005007",
+  "isbn": "9785353072065",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 19.99"
+  ]
  },
  {
-  "title": "Дневник Стива книга 3 Собачья жизнь Minecraft Diary of Steve",
+  "title": "Дневник Стива. Книга 3. Собачья жизнь",
   "price": 19.49,
   "market": "GBP",
   "id": "137987338341",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDkx/z/HS0AAeSwul1rE7bw/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785699999644",
+  "npics": 11,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 40.99"
+  ]
  },
  {
-  "title": "Думай и богатей Наполеон Хилл Russian Book",
-  "price": 15.99,
+  "title": "Думай и богатей Наполеон Хилл",
+  "price": 20.99,
   "market": "GBP",
   "id": "137991730477",
-  "img": "https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/lI0AAeSwzONpvZ6-/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/FwwAAeSwHHVrG7tF/$_57.JPG",
+  "isbn": "9789851556737",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 41.5"
+  ]
  },
  {
-  "title": "Исцеляющая сила энергии Карен Фрезье Russian Book",
-  "price": 31.944973948405135,
-  "market": "AUD",
-  "id": "137989927844",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTE4/z/RtcAAeSwl6lqIsqU/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "title": "Зулейха открывает глаза Гузель Яхина",
+  "price": 29.99,
+  "market": "GBP",
+  "id": "137995738040",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFg5ODA=/z/NmUAAeSwBLFrGsqQ/$_1.JPG?set_id=8800005007",
+  "isbn": "9785170904365",
+  "npics": 13,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 53.99"
+  ]
  },
  {
-  "title": "Карен Фрезье Исцеляющая сила энергии Простые практики, разуму и Дух",
-  "price": 33.0,
+  "title": "Искусство войны Сунь Цзы",
+  "price": 15.99,
+  "market": "GBP",
+  "id": "137986510269",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/7dwAAeSw7fNrG7PE/$_57.JPG",
+  "isbn": "9785042142185",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 25.94"
+  ]
+ },
+ {
+  "title": "Исцеляющая сила энергии Карен Фрезье",
+  "price": 30.69,
   "market": "GBP",
   "id": "137381448181",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTE4/z/w8QAAeSwK4JqIspC/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "isbn": "9785041155179",
+  "npics": 17,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 57.66",
+   "AUD 62.5"
+  ]
  },
  {
-  "title": "Карнеги Как завоевывать друзей How to Win Friends",
-  "price": 14.99,
+  "title": "Как завоевывать друзей Дейл Карнеги",
+  "price": 16.99,
   "market": "GBP",
   "id": "137986511768",
   "img": "https://i.ebayimg.com/00/s/MTI4M1g4MjA=/z/48kAAeSwWM1rEzQg/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785042306945",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "GBP 20.45",
+   "CAD 32.99",
+   "CAD 40.77"
+  ]
  },
  {
-  "title": "Келли Макгонигал Сила воли. Как развить и укрепить The Willpower",
-  "price": 34.25,
+  "title": "Маленький принц Антуан де Сент-Экзюпери",
+  "price": 18.99,
   "market": "GBP",
-  "id": "137159175062",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFg4NzY=/z/B2EAAeSw6rJpwPFV/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "id": "137987332646",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/CLwAAeSwozJrG7O7/$_57.JPG",
+  "isbn": "9785699943265",
+  "npics": 13,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 31.49"
+  ]
  },
  {
-  "title": "Клайв Стейплз Льюис Хроники Нарнии Chronicles of Narnia",
-  "price": 42.49,
-  "market": "GBP",
-  "id": "137987334505",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDcz/z/6WIAAeSwE8NrE7bP/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
- },
- {
-  "title": "Мастер и Маргарита Михаил Булгаков Russian Book",
-  "price": 16.99,
-  "market": "GBP",
-  "id": "137993462497",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDQ4/z/WWQAAeSwVodrF9Wf/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
- },
- {
-  "title": "Наполеон Хилл Думай и богатей",
-  "price": 22.5,
-  "market": "GBP",
-  "id": "137151720934",
-  "img": "https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/lI0AAeSwzONpvZ6-/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
- },
- {
-  "title": "Наринэ Абгарян Манюня Manyunya",
+  "title": "Манюня Наринэ Абгарян",
   "price": 23.49,
   "market": "GBP",
   "id": "137987333629",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDAx/z/H-oAAeSwUnNrE7bD/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785170690909",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 49.99"
+  ]
  },
  {
-  "title": "Ночь перед Рождеством Николай Гоголь Russian Book",
-  "price": 24.99,
+  "title": "Мастер и Маргарита Михаил Булгаков",
+  "price": 18.99,
+  "market": "GBP",
+  "id": "137993462497",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDQ4/z/WWQAAeSwVodrF9Wf/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389016866",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 31.99"
+  ]
+ },
+ {
+  "title": "Ночь перед Рождеством Николай Гоголь",
+  "price": 23.24,
   "market": "GBP",
   "id": "137993388849",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/jqsAAeSwUsdrF8w9/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/WDUAAeSwi9ZrG8E3/$_57.JPG?set_id=8800005007",
+  "isbn": "9785041918231",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 44.99"
+  ]
  },
  {
-  "title": "Подсознание может всё! Сила разума Джон Кехо Russian Book",
-  "price": 16.99,
-  "market": "GBP",
-  "id": "137991731004",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/BXEAAeSw4oFpwY7b/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
- },
- {
-  "title": "Рик Риордан Перси Джексон и похититель молний Percy Jackson",
+  "title": "Перси Джексон и похититель молний Рик Риордан",
   "price": 22.49,
   "market": "GBP",
   "id": "137987337659",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFg5OTI=/z/pXUAAeSw-zBrE7bm/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/7d4AAeSw18drG7O~/$_57.JPG",
+  "isbn": "9785041662172",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 44.99"
+  ]
  },
  {
-  "title": "Сент-Экзюпери Маленький принц The Little Prince",
-  "price": 16.99,
+  "title": "Пикник на обочине Аркадий и Борис Стругацкие",
+  "price": 19.99,
   "market": "GBP",
-  "id": "137987332646",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDg4/z/5HYAAeSwlq5rE7a4/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "id": "137997687593",
+  "img": "https://i.ebayimg.com/00/s/MTIwMFgxMjAw/z/-B8AAeSwCg5rGs3s/$_1.JPG?set_id=8800005007",
+  "isbn": "9785170886470",
+  "npics": 3,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 30.99"
+  ]
  },
  {
-  "title": "Сила Настоящего Экхарт Толле Russian Book",
-  "price": 25.99,
+  "title": "Подсознание может всё! Сила разума Джон Кехо",
+  "price": 21.99,
   "market": "GBP",
-  "id": "137993462618",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDAw/z/3-AAAeSwv5ZrF9Wl/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "id": "137991731004",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFg5MDA=/z/BXEAAeSw4oFpwY7b/$_57.JPG?set_id=880000500F",
+  "isbn": "9789851545458",
+  "npics": 16,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 46.54"
+  ]
  },
  {
-  "title": "Сила воли. Как развить и укрепить Келли Макгонигал Russian Book",
+  "title": "Психология денег. Вечные уроки богатства Хаузел Морган",
+  "price": 24.95,
+  "market": "GBP",
+  "id": "137375104845",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/SyAAAeSwYotrG7PB/$_57.JPG",
+  "isbn": "9789851556355",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 46.5",
+   "AUD 50.32"
+  ]
+ },
+ {
+  "title": "СИЛА ВОЛИ Психология Саморазвитие на русском языке Келли Макгонигал",
+  "price": 21.99,
+  "market": "GBP",
+  "id": "137994357564",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/E0MAAeSwGMhpwWNl/$_57.JPG?set_id=880000500F",
+  "isbn": "9785001957607",
+  "npics": 4,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 42.84"
+  ]
+ },
+ {
+  "title": "Сила воли. Как развить и укрепить Келли Макгонигал",
   "price": 24.99,
   "market": "GBP",
   "id": "137991730713",
   "img": "https://i.ebayimg.com/00/s/MTYwMFg4NzY=/z/B2EAAeSw6rJpwPFV/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "isbn": "9785001951421",
+  "npics": 20,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 63.51"
+  ]
  },
  {
-  "title": "Сунь-Цзы Искусство войны Art of War",
-  "price": 13.99,
+  "title": "Сила Настоящего Экхарт Толле",
+  "price": 24.17,
   "market": "GBP",
-  "id": "137986510269",
-  "img": "https://i.ebayimg.com/00/s/MTI4M1g4MjA=/z/Z4cAAeSwgHtrEyq6/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "id": "137993462618",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDAw/z/T84AAeSwSXBrG8FR/$_57.JPG?set_id=8800005007",
+  "isbn": "9785907337596",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 28.99"
+  ]
  },
  {
-  "title": "Хаузел Морган Психология денег. Вечные уроки богатства",
-  "price": 26.83,
+  "title": "Сияние Стивен Кинг Мягкая обложка",
+  "price": 25.99,
   "market": "GBP",
-  "id": "137375104845",
-  "img": "https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/RPEAAeSw-9FqIBpW/$_57.JPG?set_id=880000500F",
-  "binding": "мягкая обложка"
+  "id": "137997687381",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDIz/z/okAAAeSw~pVrGtru/$_1.JPG?set_id=8800005007",
+  "isbn": "978-5-17-112489-2",
+  "npics": 4,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 44.99"
+  ]
  },
  {
-  "title": "Эрнст Гофман Щелкунчик и мышиный король The Nutcracker",
+  "title": "Солярис Станислав Лем",
+  "price": 17.99,
+  "market": "GBP",
+  "id": "138000086161",
+  "img": "https://i.ebayimg.com/00/s/MTEyM1g3MDk=/z/fTMAAeSwcPlrG8Cg/$_57.JPG?set_id=8800005007",
+  "isbn": "9785170838998",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 30.99"
+  ]
+ },
+ {
+  "title": "Хоббит Джон Рональд Руэл Толкин",
+  "price": 33.99,
+  "market": "GBP",
+  "id": "137995737769",
+  "img": "https://i.ebayimg.com/00/s/MTIwMFgxMjAw/z/LB4AAeSwryJrGs4d/$_1.JPG?set_id=8800005007",
+  "isbn": "9785171061234",
+  "npics": 3,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 63.99"
+  ]
+ },
+ {
+  "title": "Хроники Нарнии Клайв Стейплз Льюис",
+  "price": 39.52,
+  "market": "GBP",
+  "id": "137987334505",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDcz/z/6WIAAeSwE8NrE7bP/$_1.JPG?set_id=8800005007",
+  "isbn": "9785699923007",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 78.11",
+   "AUD 83.99"
+  ]
+ },
+ {
+  "title": "Щелкунчик и мышиный король Эрнст Гофман",
   "price": 19.99,
   "market": "GBP",
   "id": "137987336222",
   "img": "https://i.ebayimg.com/00/s/MTI4MFg3NTg=/z/G1IAAeSwQ8NrE7ba/$_1.JPG?set_id=8800005007",
-  "binding": "мягкая обложка"
+  "isbn": "9785002506224",
+  "npics": 3,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 41.99"
+  ]
  }
 ]
