@@ -216,9 +216,9 @@
   "price": 15.99,
   "market": "GBP",
   "id": "138005422992",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDMy/z/hM8AAeSwDbxrHrpn/$_1.JPG?set_id=8800005007",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDMy/z/U7UAAeSw2~FrHsR4/$_1.JPG?set_id=8800005007",
   "isbn": "9785389028173",
-  "npics": 2,
+  "npics": 24,
   "binding": "мягкая обложка",
   "also": [
    "CAD 32.99"
@@ -261,6 +261,19 @@
   "binding": "мягкая обложка",
   "also": [
    "CAD 46.54"
+  ]
+ },
+ {
+  "title": "Преступление и наказание Фёдор Достоевский",
+  "price": 22.99,
+  "market": "GBP",
+  "id": "138005590495",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDg4/z/iw4AAeSwxaxrHs1H/$_1.JPG?set_id=8800005007",
+  "isbn": "9785171204198",
+  "npics": 17,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 45.99"
   ]
  },
  {
@@ -327,6 +340,19 @@
   "binding": "мягкая обложка",
   "also": [
    "CAD 44.99"
+  ]
+ },
+ {
+  "title": "Собачье сердце Михаил Булгаков",
+  "price": 14.99,
+  "market": "GBP",
+  "id": "138005592072",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFg5NzA=/z/wPIAAeSwfFBrHs17/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389013643",
+  "npics": 24,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 29.99"
   ]
  },
  {
