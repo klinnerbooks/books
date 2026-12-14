@@ -66,6 +66,19 @@
   ]
  },
  {
+  "title": "Двенадцать стульев Илья Ильф Евгений Петров",
+  "price": 14.99,
+  "market": "GBP",
+  "id": "138007251203",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDIy/z/bVEAAeSwKdlrH7lW/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389072183",
+  "npics": 24,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 29.99"
+  ]
+ },
+ {
   "title": "Денискины рассказы Виктор Драгунский",
   "price": 16.99,
   "market": "GBP",
@@ -102,6 +115,19 @@
   "binding": "мягкая обложка",
   "also": [
    "CAD 41.5"
+  ]
+ },
+ {
+  "title": "Золотой телёнок Илья Ильф Евгений Петров",
+  "price": 14.99,
+  "market": "GBP",
+  "id": "138007251456",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDEz/z/sxsAAeSwTtRrH7lj/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389254886",
+  "npics": 23,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 29.99"
   ]
  },
  {
