@@ -27,6 +27,19 @@
   ]
  },
  {
+  "title": "Алхимик Пауло Коэльо",
+  "price": 19.99,
+  "market": "GBP",
+  "id": "138009516198",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFg5Njk=/z/T5IAAeSwcHlrIQRg/$_1.JPG?set_id=8800005007",
+  "isbn": "9785170879212",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 34.99"
+  ]
+ },
+ {
   "title": "Белая гвардия Михаил Булгаков",
   "price": 17.99,
   "market": "GBP",
@@ -242,9 +255,9 @@
   "price": 15.99,
   "market": "GBP",
   "id": "138005422992",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDMy/z/U7UAAeSw2~FrHsR4/$_1.JPG?set_id=8800005007",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDMy/z/HrIAAeSwDzFrILD2/$_1.JPG?set_id=8800005007",
   "isbn": "9785389028173",
-  "npics": 24,
+  "npics": 23,
   "binding": "мягкая обложка",
   "also": [
    "CAD 32.99"
@@ -318,7 +331,7 @@
  },
  {
   "title": "СИЛА ВОЛИ Психология Саморазвитие на русском языке Келли Макгонигал",
-  "price": 21.99,
+  "price": 17.99,
   "market": "GBP",
   "id": "137994357564",
   "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/E0MAAeSwGMhpwWNl/$_57.JPG?set_id=880000500F",
@@ -392,6 +405,19 @@
   "binding": "мягкая обложка",
   "also": [
    "CAD 30.99"
+  ]
+ },
+ {
+  "title": "Три товарища Эрих Мария Ремарк",
+  "price": 23.99,
+  "market": "GBP",
+  "id": "138009516066",
+  "img": "https://i.ebayimg.com/00/s/OTQzWDYwMA==/z/GCYAAeSwfBZrIQRW/$_1.JPG?set_id=8800005007",
+  "isbn": "9785171732394",
+  "npics": 16,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 41.99"
   ]
  },
  {
