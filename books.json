@@ -13,6 +13,19 @@
   ]
  },
  {
+  "title": "451 градус по Фаренгейту Рэй Брэдбери",
+  "price": 22.99,
+  "market": "GBP",
+  "id": "138011513150",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMzIx/z/8kUAAeSw7RVrIla4/$_1.JPG?set_id=8800005007",
+  "isbn": "9785041694715",
+  "npics": 12,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 43.99"
+  ]
+ },
+ {
   "title": "48 законов власти краткая версия Роберт Грин Russian Book SALE -7%",
   "price": 23.24,
   "market": "GBP",
@@ -199,6 +212,19 @@
   ]
  },
  {
+  "title": "Книжный вор Маркус Зусак",
+  "price": 27.99,
+  "market": "GBP",
+  "id": "138011513431",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTY3/z/D-8AAeSwshhrIlbU/$_1.JPG?set_id=8800005007",
+  "isbn": "9785042091001",
+  "npics": 8,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 54.99"
+  ]
+ },
+ {
   "title": "Маленький принц Антуан де Сент-Экзюпери",
   "price": 18.99,
   "market": "GBP",
@@ -331,16 +357,13 @@
  },
  {
   "title": "СИЛА ВОЛИ Психология Саморазвитие на русском языке Келли Макгонигал",
-  "price": 17.99,
-  "market": "GBP",
-  "id": "137994357564",
-  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/E0MAAeSwGMhpwWNl/$_57.JPG?set_id=880000500F",
+  "price": 42.84,
+  "market": "CAD",
+  "id": "137160222822",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTcx/z/2voAAeSw2SVpwV2n/$_57.JPG?set_id=880000500F",
   "isbn": "9785001957607",
   "npics": 4,
-  "binding": "мягкая обложка",
-  "also": [
-   "CAD 42.84"
-  ]
+  "binding": "мягкая обложка"
  },
  {
   "title": "Сила воли. Как развить и укрепить Келли Макгонигал",
