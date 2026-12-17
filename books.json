@@ -53,6 +53,19 @@
   ]
  },
  {
+  "title": "Атомные привычки Джеймс Клир",
+  "price": 32.99,
+  "market": "GBP",
+  "id": "138014404401",
+  "img": "https://i.ebayimg.com/00/s/MTEzOVgxMDAw/z/y~YAAeSwam1rJCeO/$_1.JPG?set_id=8800005007",
+  "isbn": "9785446141173",
+  "npics": 11,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 49.99"
+  ]
+ },
+ {
   "title": "Белая гвардия Михаил Булгаков",
   "price": 17.99,
   "market": "GBP",
@@ -340,6 +353,16 @@
   "also": [
    "CAD 45.99"
   ]
+ },
+ {
+  "title": "Проект Аве Мария Энди Вейер",
+  "price": 34.99,
+  "market": "GBP",
+  "id": "138014404287",
+  "img": "https://i.ebayimg.com/00/s/MTIwMFg5MDA=/z/DyYAAeSwjYtrJCeD/$_1.JPG?set_id=8800005007",
+  "isbn": "9785171360085",
+  "npics": 16,
+  "binding": "мягкая обложка"
  },
  {
   "title": "Психология денег. Вечные уроки богатства Хаузел Морган Russian Book SALE -7%",
