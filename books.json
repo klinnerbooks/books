@@ -447,6 +447,19 @@
   ]
  },
  {
+  "title": "Убить пересмешника Харпер Ли",
+  "price": 20.99,
+  "market": "GBP",
+  "id": "138014031185",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDQ5/z/ZloAAeSwcVFrI-VY/$_1.JPG?set_id=8800005007",
+  "isbn": "9785170904112",
+  "npics": 17,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 37.99"
+  ]
+ },
+ {
   "title": "Хоббит Джон Рональд Руэл Толкин",
   "price": 33.99,
   "market": "GBP",
@@ -471,6 +484,19 @@
   "also": [
    "CAD 78.11",
    "AUD 83.99"
+  ]
+ },
+ {
+  "title": "Цветы для Элджернона Дэниел Киз",
+  "price": 19.99,
+  "market": "GBP",
+  "id": "138014031004",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDMy/z/DRoAAeSwga5rI-VI/$_1.JPG?set_id=8800005007",
+  "isbn": "9785042166310",
+  "npics": 17,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 39.99"
   ]
  },
  {
