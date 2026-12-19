@@ -256,6 +256,31 @@
   "cat": "Классика"
  },
  {
+  "title": "Красный дракон Томас Харрис",
+  "price": 29.99,
+  "market": "GBP",
+  "id": "138017658847",
+  "img": "https://i.ebayimg.com/00/s/ODY2WDY1MA==/z/wEgAAeSwxhRrJkfK/$_1.JPG?set_id=8800005007",
+  "isbn": "9785042516733",
+  "npics": 13,
+  "binding": "мягкая обложка",
+  "cat": "Фантастика"
+ },
+ {
+  "title": "Лавр Евгений Водолазкин",
+  "price": 49.99,
+  "market": "GBP",
+  "id": "138017657913",
+  "img": "https://i.ebayimg.com/00/s/MTAwMFgxMDAw/z/x0gAAeSwCilrJkfB/$_1.JPG?set_id=8800005007",
+  "isbn": "9785170787906",
+  "npics": 14,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 69.99"
+  ],
+  "cat": "Классика"
+ },
+ {
   "title": "Маленький принц Антуан де Сент-Экзюпери",
   "price": 18.99,
   "market": "GBP",
