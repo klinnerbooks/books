@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сура — рабочая версия (макет + сохранение)</title>
+<style>
+  :root{--bg:#0b0b11;--panel:#12121a;--card:#171722;--line:#2a2a3a;--txt:#e9e9f2;--dim:#8d8da0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.35 "Segoe UI",Arial,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:#0e0e15;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+  .logo{width:34px;height:34px;border-radius:9px;background:radial-gradient(circle at 30% 30%,#6fd3ff,#3b6cff 60%,#1b2a6b);box-shadow:0 0 14px #2d5bff88}
+  .tabs{display:flex;gap:6px;margin-left:16px}
+  .tab{padding:7px 14px;border:1px solid var(--line);border-radius:9px;color:var(--dim);cursor:pointer;font-size:13px;background:transparent}
+  .tab.on{color:#fff;background:#1c1c2b;border-color:#3a3a55}
+  .tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .btn{border:1px solid #34345a;background:#191927;color:#c9c9e2;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer}
+  .btn:hover{background:#22223a}
+  main{padding:18px 22px}
+  .screen{display:none}
+  .screen.on{display:block}
+  h2{margin:0 0 12px;font-size:17px;font-weight:600;color:#cfcfe6}
+  #map{position:relative;width:100%;background:radial-gradient(1000px 500px at 50% 0%,#141422,#0b0b11 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  #mapInner{position:absolute;left:0;top:0;width:1250px;height:740px;transform-origin:top left}
+  svg#wires{position:absolute;inset:0}
+  .node{position:absolute;background:var(--card);border:1.5px solid var(--c);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 0 0 1px #0006 inset, 0 6px 16px #0008;cursor:pointer;transition:transform .12s}
+  .node:hover{transform:translateY(-2px)}
+  .node .h{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+  .node .dot{width:7px;height:7px;border-radius:2px;background:var(--c)}
+  .node b{font-size:12.5px;font-weight:700;color:#fff}
+  .node p{margin:0;color:#b9b9cd;font-size:11.5px;line-height:1.25}
+  .node .mini{position:absolute;right:8px;bottom:6px;width:8px;height:8px;border-radius:2px;background:var(--c);opacity:.85}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:420px}
+  .col.dragover{border-color:#5560ff}
+  .col .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#d7d7ea;font-weight:600;font-size:13.5px}
+  .col .ch span{color:#5b5b7a;cursor:pointer}
+  .kc{background:var(--card);border:1px solid #262638;border-left:3px solid var(--k,#e27c3a);border-radius:9px;padding:9px 10px;margin-bottom:9px;font-size:12.5px;cursor:grab}
+  .kc .top{display:flex;gap:7px;align-items:center;margin-bottom:4px}
+  .kc .top input{accent-color:#5560ff}
+  .kc.done .tt{text-decoration:line-through;opacity:.55}
+  .chip{font-size:10px;letter-spacing:.4px;color:#9c9cc0;border:1px solid #33334a;border-radius:5px;padding:1px 6px}
+  .kc .bot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .tag{font-size:10px;color:#0b0b11;padding:2px 7px;border-radius:5px;font-weight:600}
+  .flag{width:8px;height:8px;border-radius:50%;background:#f2b705}
+  .x{color:#5b5b7a;cursor:pointer;font-size:12px;margin-left:auto;border:0;background:none}
+  .x:hover{color:#ff6b6b}
+  .add{color:#6e6e8c;font-size:12.5px;border:1px dashed #30304a;border-radius:8px;padding:8px;text-align:center;cursor:pointer}
+  .add:hover{color:#aab;border-color:#4a4a6a}
+  .days{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .day{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);cursor:pointer}
+  .day.on{background:#2c48ff;border-color:#2c48ff;color:#fff}
+  .hc{background:var(--card);border:1px solid #262638;border-radius:10px;padding:11px 13px;margin-bottom:10px;border-left:3px solid #e2534b}
+  .hc .row1{display:flex;justify-content:space-between;align-items:center}
+  .hc b{font-size:13.5px}
+  .hc .t{color:#9a9ab6;font-size:12px}
+  .hc .meta{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:#9a9ab6;flex-wrap:wrap}
+  .pill{border:1px solid #34345a;border-radius:6px;padding:2px 8px;font-size:11px;color:#c9c9e2;background:none;cursor:pointer}
+  .pill.active{background:#2c7a3f;border-color:#2c7a3f;color:#fff}
+  .squares{display:flex;gap:4px;margin-top:8px}
+  .sq{width:22px;height:16px;border-radius:3px;background:#23233a;border:1px solid #30304a;display:flex;align-items:center;justify-content:center;font-size:8px;color:#5b5b7a}
+  .sq.ok{background:#3fa650;border-color:#3fa650;color:#fff}
+  .sq.today{border-color:#5560ff}
+  .panels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .hp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .hp .hhd{font-size:11px;color:#6d6d8e;margin-bottom:6px;display:flex;justify-content:space-between}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+  .tile{aspect-ratio:1.55;border-radius:3px;font-size:9px;color:#ffffffcc;display:flex;align-items:center;justify-content:center}
+  .g{background:#3fae4f}.y{background:#d8a520}.r{background:#c8402f}
+  .note{color:#6f6f8a;font-size:12px;margin-top:12px}
+  .dash{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bar{height:9px;border-radius:6px;background:#20203a;margin:6px 0 12px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+  .st{font-size:10px;padding:1px 6px;border-radius:5px;margin-left:6px;white-space:nowrap}
+  .st-ok{background:#1f5c33;color:#9fe6b5}
+  .st-sale{background:#7a4a12;color:#ffd08a}
+  .st-off{background:#5a2626;color:#ffb0a8}
+  .search{width:360px;max-width:100%;background:#12121a;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px;outline:none}
+  .book{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #1e1e2c;font-size:13px}
+  .book:hover{background:#12121a}
+  .book .bt{flex:1}
+  .book .bp{font-weight:700;min-width:80px;text-align:right}
+  .book .ba{color:#7d7d9a;font-size:11.5px;min-width:110px}
+  .book .bc{color:#8a8aa8;font-size:11.5px;min-width:110px}
+  .book a{color:#6aa8ff;text-decoration:none;font-size:11.5px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2a44;border:1px solid #44445f;padding:8px 16px;border-radius:9px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"></div>
+  <div style="font-weight:700;letter-spacing:.3px">Сура</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="tools">
+    <button class="btn" id="btnExport">Экспорт JSON</button>
+    <button class="btn" id="btnImport">Импорт</button>
+    <input type="file" id="fileImport" accept=".json" style="display:none">
+    <button class="btn" id="btnReset">Сброс</button>
+  </div>
+</header>
+<main>
+  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="740" viewBox="0 0 1250 740"></svg></div></div>
+    <div class="note">Клик по карточке — подсказка. Вкладки сверху переключают экраны.</div></section>
+  <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
+    <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
+  <section class="screen" data-s="habits"><h2>Привычки</h2><div id="habits"></div>
+    <div class="note">«Отметить» — отметить привычку на сегодня. Квадратики — последние 7 дней. Всё сохраняется.</div></section>
+  <section class="screen" data-s="books"><h2>Книги — что уже выставлено</h2>
+    <input id="bookSearch" class="search" placeholder="Поиск по названию или ISBN…">
+    <select id="bookCat" class="search" style="width:240px;margin-left:6px"><option value="">Все категории</option></select>
+    <div id="bookCount" class="note" style="margin:0 0 8px"></div>
+    <div id="bookList"></div></section>
+  <section class="screen" data-s="heat"><h2>Тепловая карта занятости</h2><div class="panels" id="heatpanels"></div>
+    <div class="note">Зелёный — свободно, жёлтый — средне, красный — занято.</div></section>
+  <section class="screen" data-s="dash"><h2>Главная («Бюро»)</h2>
+    <div class="dash"><div class="box"><b>Время на проекты: бюджет 2 400 часов</b><div class="bar"><i style="width:62%;background:#3fae4f"></i></div>
+      <b>Время на продукты</b><div class="bar"><i style="width:38%;background:#d8a520"></i></div>
+      <b>Время на задачи</b><div class="bar"><i style="width:81%;background:#c8402f"></i></div>
+      <div class="note">Бюджет 2 345 ч · осталось 1 810 ч</div></div>
+      <div class="box"><b>Разделы</b><div style="color:#9a9ab6;font-size:13px;line-height:1.9;margin-top:8px">Главная · Цели · Задачи · Привычки · Архив<br>Какие цели · Бюджет целей · Бюджет времени<br>Календарь · Задачи и события · Заметки по событиям<br>Тепловая карта · Аналитика · Ритм</div></div></div></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='sura_data_v2';
+const DEFAULT={
+  tasks:[
+    {id:1,title:'Дописать ТЗ «Суры»',col:'week',tag:'Сура',color:'#3fae4f',done:false},
+    {id:2,title:'Польша: 5 книг по 1 в день',col:'week',tag:'eBay PL',color:'#e27c3a',done:false},
+    {id:3,title:'Собрать «Суру»: макет и ТЗ',col:'today',tag:'Сура',color:'#2c48ff',done:false},
+    {id:4,title:'Проверить заряд и батарею ноутбука',col:'today',tag:'Техника',color:'#e27c3a',done:false},
+    {id:5,title:'Настроить критический уровень 12%',col:'today',tag:'Техника',color:'#3fae4f',done:false},
+    {id:6,title:'Проверить 2-й слот памяти (Asus)',col:'soon',tag:'Техника',color:'#a25cff',done:false},
+    {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false}
+  ],
+  habits:[
+    {id:1,name:'Йога',time:'07:00–08:00',days:'Пн, Ср, Пт',streak:3,color:'#e2534b',log:{}},
+    {id:2,name:'Силовая тренировка',time:'07:00–08:00',days:'Вт, Чт',streak:0,color:'#e28a3a',log:{}},
+    {id:3,name:'Ходьба',time:'08:30–09:00',days:'Ср, Пт, Вс',streak:1,color:'#e2534b',log:{}}
+  ]
+};
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
+
+/* tabs */
+const TABS=[["map","Карта целей"],["kanban","Kanban"],["habits","Привычки"],["books","Книги"],["heat","Тепловая карта"],["dash","Бюро"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab'+(k==='map'?' on':'');b.textContent=t;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===k));};
+  tabsEl.appendChild(b);});
+
+/* ---------- MAP ---------- */
+(function(){
+ const C={p:'#a25cff',o:'#e27c3a',r:'#e2534b',b:'#3d8bff',g:'#3fae4f'};
+ const nodes=[
+  {id:'root',x:520,y:20,w:220,c:C.p,t:'КлиннерГартен',d:'цели 2026–2033',tip:'Всё хозяйство и семья'},
+  {id:'ebay',x:520,y:150,w:220,c:C.o,t:'eBay — 500 €/мес',d:'к 1–6 мес · сейчас идёт',tip:'Главная цель: 500 € в месяц чистыми'},
+  {id:'dom',x:90,y:150,w:200,c:C.p,t:'Дом под Минском',d:'стройка идёт',tip:'Стройка дома'},
+  {id:'kfh',x:990,y:150,w:200,c:C.b,t:'КФХ до 2033',d:'ягоды · мёд · сыр · мясо',tip:'Ферма до 2033 года'},
+  {id:'sem',x:40,y:460,w:190,c:C.r,t:'Семья',d:'Алла · отчёт по расходам',tip:'Семья и отчётность'},
+  {id:'v1',x:250,y:320,w:190,c:C.g,t:'Витрина',d:'45 книг · сайт',tip:'klinnerbooks.github.io/books'},
+  {id:'v2',x:250,y:460,w:190,c:C.g,t:'Лоты',d:'104: UK 51 · CA 44 · AU 5 · PL 3',tip:'Активные лоты'},
+  {id:'v3',x:520,y:320,w:200,c:C.g,t:'Польша 1 книга/день',d:'Лавр → Аве Мария → Дюна…',tip:'23–27.12 по одной книге'},
+  {id:'v4',x:520,y:460,w:200,c:C.g,t:'Акция −20%…−7%',d:'этап 2 с 24.12 до 08.01',tip:'Новогодняя акция'},
+  {id:'v5',x:790,y:320,w:190,c:C.g,t:'Издания',d:'новые книги: Дюна, Идиот…',tip:'Новые книги'},
+  {id:'v6',x:790,y:460,w:190,c:C.g,t:'Трафик',d:'карточки · реклама 3%',tip:'Продвижение'},
+  {id:'v7',x:520,y:600,w:200,c:C.r,t:'Напоминания',d:'утро · вечер · сводки',tip:'Кроны Hermes'}
+ ];
+ const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7']];
+ const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
+ nodes.forEach(n=>{const el=document.createElement('div');el.className='node';el.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.w}px;--c:${n.c}`;
+   el.title=n.tip||n.t;
+   el.innerHTML=`<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;});
+ function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(740*s)+'px';}
+ setTimeout(()=>{const P={};
+  nodes.forEach(n=>{P[n.id]={x:n.el.offsetLeft,y:n.el.offsetTop,w:n.el.offsetWidth,h:n.el.offsetHeight,c:n.c};});
+  const ns='http://www.w3.org/2000/svg';
+  links.forEach(([a,b])=>{const A=P[a],B=P[b];const p=document.createElementNS(ns,'path');
+    p.setAttribute('d',`M${A.x+A.w/2} ${A.y+A.h} V${(A.y+A.h+B.y)/2} H${B.x+B.w/2} V${B.y}`);
+    p.setAttribute('fill','none');p.setAttribute('stroke',A.c);p.setAttribute('stroke-width',1.6);p.setAttribute('opacity','.85');svg.appendChild(p);});
+  fitMap();
+ },60);
+ window.addEventListener('resize',fitMap);
+})();
+
+/* ---------- KANBAN ---------- */
+const COLS=[['week','На этой неделе'],['today','Сегодня'],['soon','Скоро']];
+function renderKanban(){
+  const box=document.getElementById('cols');box.innerHTML='';
+  COLS.forEach(([key,name])=>{
+    const col=document.createElement('div');col.className='col';col.dataset.col=key;
+    col.innerHTML=`<div class="ch">${name}<span data-add="${key}">+</span></div>`;
+    state.tasks.filter(t=>t.col===key).forEach(t=>{
+      const el=document.createElement('div');el.className='kc'+(t.done?' done':'');el.style.setProperty('--k',t.color||'#e27c3a');el.draggable=true;
+      el.innerHTML=`<div class="top"><span class="chip">ЦЕЛИ</span><input type="checkbox" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span>
+        <button class="x" title="удалить">✕</button></div>
+        <div class="bot"><span class="tag" style="background:${t.color||'#e27c3a'}">${esc(t.tag||'')}</span><i class="flag"></i></div>`;
+      el.querySelector('input').onchange=e=>{t.done=e.target.checked;save();renderKanban();};
+      el.querySelector('.x').onclick=()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderKanban();};
+      el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));};
+      col.appendChild(el);
+    });
+    const add=document.createElement('div');add.className='add';add.textContent='+ Добавить задачу';add.onclick=()=>addTask(key);col.appendChild(add);
+    col.ondragover=e=>{e.preventDefault();col.classList.add('dragover');};
+    col.ondragleave=()=>col.classList.remove('dragover');
+    col.ondrop=e=>{e.preventDefault();col.classList.remove('dragover');const id=Number(e.dataTransfer.getData('text/plain'));
+      const t=state.tasks.find(x=>x.id===id);if(t){t.col=key;save();renderKanban();}};
+    box.appendChild(col);
+  });
+  box.querySelectorAll('[data-add]').forEach(s=>s.onclick=()=>addTask(s.dataset.add));
+}
+function addTask(col){const title=prompt('Что сделать?');if(!title)return;
+  const tag=prompt('Проект/метка (например: eBay, Сура, Техника):','Общее')||'Общее';
+  const colors={'eBay':'#e27c3a','eBay PL':'#e27c3a','Сура':'#2c48ff','Техника':'#3fae4f','Витрина':'#a25cff'};
+  state.tasks.push({id:Date.now(),title:title.trim(),col:col,tag:tag,color:colors[tag]||'#e27c3a',done:false});
+  save();renderKanban();toast('Задача добавлена');}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------- HABITS ---------- */
+function dkey(d){return d.toISOString().slice(0,10);}
+const DAYL=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+function renderHabits(){
+  const box=document.getElementById('habits');box.innerHTML='';
+  const today=new Date();const tk=dkey(today);
+  const strip=document.createElement('div');strip.className='days';
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);
+    const s=document.createElement('span');s.className='day'+(i===0?' on':'');s.textContent=DAYL[d.getDay()]+' '+d.getDate();strip.appendChild(s);}
+  box.appendChild(strip);
+  state.habits.forEach(h=>{
+    const el=document.createElement('div');el.className='hc';el.style.borderLeftColor=h.color||'#e2534b';
+    let sq='';
+    for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const k=dkey(d);
+      sq+=`<i class="sq${h.log&&h.log[k]?' ok':''}${i===0?' today':''}">${DAYL[d.getDay()][0]}</i>`;}
+    const doneToday=!!(h.log&&h.log[tk]);
+    el.innerHTML=`<div class="row1"><b>${esc(h.name)}</b><span class="t">${esc(h.time)}</span></div>
+      <div class="meta"><span class="pill">Сегодня не по плану</span>${h.streak?`<span>🔥 ${h.streak}</span>`:''}<span>${esc(h.days)}</span></div>
+      <div class="squares">${sq}</div>
+      <div class="meta" style="margin-top:8px"><button class="pill${doneToday?' active':''}">${doneToday?'Отмечено ✓':'Отметить'}</button>
+        <span>Заметка на этот день — почему не получилось…</span></div>`;
+    el.querySelector('button').onclick=()=>{h.log=h.log||{};if(doneToday){delete h.log[tk];}else{h.log[tk]=true;h.streak=(h.streak||0)+1;}save();renderHabits();};
+    box.appendChild(el);
+  });
+}
+
+/* ---------- HEAT ---------- */
+(function(){const hp=document.getElementById('heatpanels');
+ for(let p=0;p<4;p++){const d=document.createElement('div');d.className='hp';
+  d.innerHTML='<div class="hhd"><span>Неделя '+(p+1)+'</span><span>Пн–Пт</span></div><div class="grid"></div>';
+  const g=d.querySelector('.grid');for(let i=0;i<25;i++){const c=Math.random();const cls=c<.38?'g':c<.62?'y':'r';
+   g.innerHTML+=`<div class="tile ${cls}">${1+Math.floor(Math.random()*4)}</div>`;}hp.appendChild(d);} })();
+
+/* ---------- export/import/reset ---------- */
+document.getElementById('btnExport').onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sura_data.json';a.click();toast('Файл сохранён: sura_data.json');};
+document.getElementById('btnImport').onclick=()=>document.getElementById('fileImport').click();
+document.getElementById('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const s=JSON.parse(r.result);if(s.tasks&&s.habits){state=s;save();renderKanban();renderHabits();toast('Данные загружены');}else toast('Не тот файл');}catch(err){toast('Ошибка JSON');}};r.readAsText(f);};
+document.getElementById('btnReset').onclick=()=>{if(confirm('Сбросить всё к начальным данным?')){state=JSON.parse(JSON.stringify(DEFAULT));save();renderKanban();renderHabits();toast('Сброшено');}};
+
+/* ---------- BOOKS ---------- */
+const BOOKS = [{"t": "1984 новый перевод Джордж Оруэлл", "p": 17.99, "m": "GBP", "a": "CAD 30.99", "c": "Фантастика", "i": "9785171488444", "n": 11, "b": "мягкая обложка", "id": "138000083275", "s": "active", "pr": 0}, {"t": "451 градус по Фаренгейту Рэй Брэдбери", "p": 22.99, "m": "GBP", "a": "CAD 43.99", "c": "Фантастика", "i": "9785041694715", "n": 12, "b": "мягкая обложка", "id": "138011513150", "s": "active", "pr": 0}, {"t": "48 законов власти краткая версия Роберт Грин Russian Book SALE -7%", "p": 23.24, "m": "GBP", "a": "CAD 42.38, AUD 46.13", "c": "Нон-фикшн", "i": "9785386135560", "n": 12, "b": "мягкая обложка", "id": "137991730220", "s": "active", "pr": 1}, {"t": "Алхимик Пауло Коэльо", "p": 19.99, "m": "GBP", "a": "CAD 34.99", "c": "Классика", "i": "9785170879212", "n": 10, "b": "мягкая обложка", "id": "138009516198", "s": "active", "pr": 0}, {"t": "Атомные привычки Джеймс Клир", "p": 32.99, "m": "GBP", "a": "CAD 49.99, PLN 174.99", "c": "Психология и саморазвитие", "i": "9785446141173", "n": 11, "b": "мягкая обложка", "id": "138014404401", "s": "active", "pr": 0}, {"t": "Белая гвардия Михаил Булгаков", "p": 17.99, "m": "GBP", "a": "CAD 25.99", "c": "Классика", "i": "9785389099173", "n": 5, "b": "мягкая обложка", "id": "137994012001", "s": "active", "pr": 0}, {"t": "Гарри Поттер и узник Азкабана Джоан Роулинг Russian Book SALE -5%", "p": 28.97, "m": "GBP", "a": "CAD 60.99", "c": "Фантастика", "i": "9785389077881", "n": 6, "b": "мягкая обложка", "id": "137987331841", "s": "active", "pr": 1}, {"t": "Гарри Поттер и философский камень Джоан Роулинг Russian Book SALE -7%", "p": 28.36, "m": "GBP", "a": "CAD 59.99", "c": "Фантастика", "i": "9785389074354", "n": 12, "b": "мягкая обложка", "id": "137987330487", "s": "active", "pr": 1}, {"t": "Двенадцать стульев Илья Ильф Евгений Петров", "p": 14.99, "m": "GBP", "a": "CAD 29.99", "c": "Классика", "i": "9785389072183", "n": 24, "b": "мягкая обложка", "id": "138007251203", "s": "active", "pr": 0}, {"t": "Денискины рассказы Виктор Драгунский", "p": 16.99, "m": "GBP", "a": "CAD 19.99", "c": "Детям", "i": "9785353072065", "n": 10, "b": "мягкая обложка", "id": "137993462718", "s": "active", "pr": 0}, {"t": "Дневник Стива. Книга 3. Собачья жизнь", "p": 19.49, "m": "GBP", "a": "CAD 40.99", "c": "Фантастика", "i": "9785699999644", "n": 11, "b": "мягкая обложка", "id": "137987338341", "s": "active", "pr": 0}, {"t": "Думай и богатей Наполеон Хилл", "p": 20.99, "m": "GBP", "a": "CAD 41.5", "c": "Психология и саморазвитие", "i": "9789851556737", "n": 12, "b": "мягкая обложка", "id": "137991730477", "s": "active", "pr": 0}, {"t": "Дюна Фрэнк Герберт", "p": 27.99, "m": "GBP", "a": "CAD 50.99", "c": "Другое", "i": "9785171452322", "n": 13, "b": "мягкая обложка", "id": "138022947539", "s": "active", "pr": 0}, {"t": "Золотой телёнок Илья Ильф Евгений Петров", "p": 14.99, "m": "GBP", "a": "CAD 29.99", "c": "Классика", "i": "9785389254886", "n": 23, "b": "мягкая обложка", "id": "138007251456", "s": "active", "pr": 0}, {"t": "Зулейха открывает глаза Гузель Яхина", "p": 29.99, "m": "GBP", "a": "CAD 59.99", "c": "Классика", "i": "9785170904365", "n": 13, "b": "мягкая обложка", "id": "137995738040", "s": "active", "pr": 0}, {"t": "Искусство войны Сунь Цзы", "p": 15.99, "m": "GBP", "a": "CAD 25.94", "c": "Нон-фикшн", "i": "9785042142185", "n": 12, "b": "мягкая обложка", "id": "137986510269", "s": "active", "pr": 0}, {"t": "Исцеляющая сила энергии Карен Фрезье Russian Book SALE -7%", "p": 30.69, "m": "GBP", "a": "CAD 57.66, AUD 62.5", "c": "Психология и саморазвитие", "i": "9785041155179", "n": 17, "b": "мягкая обложка", "id": "137381448181", "s": "active", "pr": 1}, {"t": "Как завоевывать друзей Дейл Карнеги", "p": 16.99, "m": "GBP", "a": "GBP 20.45, CAD 32.99, CAD 40.77", "c": "Психология и саморазвитие", "i": "9785042306945", "n": 12, "b": "мягкая обложка", "id": "137986511768", "s": "active", "pr": 0}, {"t": "Книжный вор Маркус Зусак", "p": 27.99, "m": "GBP", "a": "CAD 54.99", "c": "Классика", "i": "9785042091001", "n": 8, "b": "мягкая обложка", "id": "138011513431", "s": "active", "pr": 0}, {"t": "Красный дракон Томас Харрис", "p": 29.99, "m": "GBP", "a": "", "c": "Фантастика", "i": "9785042516733", "n": 13, "b": "мягкая обложка", "id": "138017658847", "s": "active", "pr": 0}, {"t": "Лавр Евгений Водолазкин", "p": 49.99, "m": "GBP", "a": "CAD 69.99", "c": "Классика", "i": "9785170787906", "n": 14, "b": "мягкая обложка", "id": "138017657913", "s": "active", "pr": 0}, {"t": "Маленький принц Антуан де Сент-Экзюпери", "p": 18.99, "m": "GBP", "a": "CAD 31.49", "c": "Детям", "i": "9785699943265", "n": 13, "b": "мягкая обложка", "id": "137987332646", "s": "active", "pr": 0}, {"t": "Манюня Наринэ Абгарян", "p": 23.49, "m": "GBP", "a": "CAD 49.99", "c": "Детям", "i": "9785170690909", "n": 12, "b": "мягкая обложка", "id": "137987333629", "s": "active", "pr": 0}, {"t": "Мастер и Маргарита Михаил Булгаков", "p": 18.99, "m": "GBP", "a": "CAD 31.99, PLN 89.99", "c": "Классика", "i": "9785389016866", "n": 12, "b": "мягкая обложка", "id": "137993462497", "s": "active", "pr": 0}, {"t": "Ночь перед Рождеством Николай Гоголь Russian Book SALE -7%", "p": 23.24, "m": "GBP", "a": "CAD 44.99", "c": "Классика", "i": "9785041918231", "n": 12, "b": "мягкая обложка", "id": "137993388849", "s": "active", "pr": 1}, {"t": "Один день Ивана Денисовича Александр Солженицын", "p": 15.99, "m": "GBP", "a": "CAD 32.99", "c": "Классика", "i": "9785389028173", "n": 23, "b": "мягкая обложка", "id": "138005422992", "s": "active", "pr": 0}, {"t": "Остров Сахалин Антон Чехов", "p": 17.99, "m": "GBP", "a": "CAD 28.99", "c": "Другое", "i": "9785389291713", "n": 20, "b": "мягкая обложка", "id": "138022947632", "s": "active", "pr": 0}, {"t": "Перси Джексон и похититель молний Рик Риордан", "p": 22.49, "m": "GBP", "a": "CAD 44.99", "c": "Фантастика", "i": "9785041662172", "n": 12, "b": "мягкая обложка", "id": "137987337659", "s": "active", "pr": 0}, {"t": "Пикник на обочине Аркадий и Борис Стругацкие", "p": 19.99, "m": "GBP", "a": "CAD 30.99", "c": "Фантастика", "i": "9785170886470", "n": 3, "b": "мягкая обложка", "id": "137997687593", "s": "active", "pr": 0}, {"t": "Подсознание может всё! Сила разума Джон Кехо", "p": 21.99, "m": "GBP", "a": "CAD 46.54", "c": "Психология и саморазвитие", "i": "9789851545458", "n": 16, "b": "мягкая обложка", "id": "137991731004", "s": "active", "pr": 0}, {"t": "Преступление и наказание Фёдор Достоевский", "p": 22.99, "m": "GBP", "a": "CAD 45.99, PLN 121.99", "c": "Классика", "i": "9785171204198", "n": 17, "b": "мягкая обложка", "id": "138005590495", "s": "active", "pr": 0}, {"t": "Проект Аве Мария Энди Вейер", "p": 34.99, "m": "GBP", "a": "", "c": "Фантастика", "i": "9785171360085", "n": 16, "b": "мягкая обложка", "id": "138014404287", "s": "active", "pr": 0}, {"t": "Психология денег. Вечные уроки богатства Хаузел Морган Russian Book SALE -7%", "p": 24.95, "m": "GBP", "a": "CAD 46.5, AUD 50.32", "c": "Психология и саморазвитие", "i": "9789851556355", "n": 12, "b": "мягкая обложка", "id": "137375104845", "s": "active", "pr": 1}, {"t": "СИЛА ВОЛИ Психология Саморазвитие на русском языке Келли Макгонигал", "p": 21.99, "m": "GBP", "a": "CAD 42.84", "c": "Психология и саморазвитие", "i": "9785001957607", "n": 4, "b": "мягкая обложка", "id": "138011529856", "s": "active", "pr": 0}, {"t": "Сила воли. Как развить и укрепить Келли Макгонигал", "p": 24.99, "m": "GBP", "a": "CAD 63.51", "c": "Психология и саморазвитие", "i": "9785001951421", "n": 20, "b": "мягкая обложка", "id": "137991730713", "s": "active", "pr": 0}, {"t": "Сила Настоящего Экхарт Толле Russian Book SALE -7%", "p": 24.17, "m": "GBP", "a": "CAD 28.99", "c": "Психология и саморазвитие", "i": "9785907337596", "n": 12, "b": "мягкая обложка", "id": "137993462618", "s": "active", "pr": 1}, {"t": "Сияние Стивен Кинг Мягкая обложка", "p": 25.99, "m": "GBP", "a": "CAD 44.99", "c": "Фантастика", "i": "978-5-17-112489-2", "n": 4, "b": "мягкая обложка", "id": "137997687381", "s": "active", "pr": 0}, {"t": "Собачье сердце Михаил Булгаков", "p": 14.99, "m": "GBP", "a": "CAD 29.99", "c": "Классика", "i": "9785389013643", "n": 24, "b": "мягкая обложка", "id": "138005592072", "s": "active", "pr": 0}, {"t": "Солярис Станислав Лем", "p": 17.99, "m": "GBP", "a": "CAD 30.99", "c": "Фантастика", "i": "9785170838998", "n": 11, "b": "мягкая обложка", "id": "138000086161", "s": "active", "pr": 0}, {"t": "Три товарища Эрих Мария Ремарк", "p": 23.99, "m": "GBP", "a": "CAD 41.99", "c": "Классика", "i": "9785171732394", "n": 16, "b": "мягкая обложка", "id": "138009516066", "s": "active", "pr": 0}, {"t": "Убить пересмешника Харпер Ли", "p": 20.99, "m": "GBP", "a": "CAD 37.99", "c": "Классика", "i": "9785170904112", "n": 17, "b": "мягкая обложка", "id": "138014031185", "s": "active", "pr": 0}, {"t": "Хоббит Джон Рональд Руэл Толкин", "p": 33.99, "m": "GBP", "a": "CAD 65.99", "c": "Фантастика", "i": "9785171061234", "n": 3, "b": "мягкая обложка", "id": "137995737769", "s": "active", "pr": 0}, {"t": "Хроники Нарнии Клайв Стейплз Льюис Russian Book SALE -7%", "p": 39.52, "m": "GBP", "a": "CAD 79.99, AUD 83.99", "c": "Фантастика", "i": "9785699923007", "n": 12, "b": "мягкая обложка", "id": "137987334505", "s": "active", "pr": 1}, {"t": "Цветы для Элджернона Дэниел Киз", "p": 19.99, "m": "GBP", "a": "CAD 39.99", "c": "Фантастика", "i": "9785042166310", "n": 17, "b": "мягкая обложка", "id": "138014031004", "s": "active", "pr": 0}, {"t": "Щелкунчик и мышиный король Эрнст Гофман", "p": 19.99, "m": "GBP", "a": "CAD 41.99", "c": "Детям", "i": "9785002506224", "n": 3, "b": "мягкая обложка", "id": "137987336222", "s": "active", "pr": 0}];
+(function(){
+  const cats=[...new Set(BOOKS.map(b=>b.c).filter(Boolean))].sort();
+  const sel=document.getElementById('bookCat');
+  cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+})();
+function renderBooks(){
+  const q=(document.getElementById('bookSearch').value||'').toLowerCase();
+  const cat=document.getElementById('bookCat').value||'';
+  const list=document.getElementById('bookList');
+  const items=BOOKS.filter(b=>(!q||b.t.toLowerCase().includes(q)||(b.i||'').includes(q))&&(!cat||b.c===cat));
+  document.getElementById('bookCount').textContent='Показано: '+items.length+' из '+BOOKS.length+' книг (витрина)';
+  list.innerHTML=items.map(b=>`<div class="book"><span class="bt">${esc(b.t)}${b.pr?'<span class="st st-sale">акция</span>':''}${b.s==='active'?'':'<span class="st st-off">снят</span>'}</span><span class="bc">${esc(b.c||'')}</span><span class="ba">${esc(b.a||'')}</span><span class="bp">£${b.p}</span><span class="st st-ok">активен</span><a href="https://www.ebay.co.uk/itm/${b.id}" target="_blank">eBay ↗</a></div>`).join('');
+}
+document.getElementById('bookSearch').oninput=renderBooks;
+document.getElementById('bookCat').onchange=renderBooks;
+renderBooks();
+
+/* init */
+renderKanban();renderHabits();
+{const h0=location.hash.slice(1);const hi=TABS.findIndex(t=>t[0]===h0);if(hi>=0)tabsEl.children[hi].click();}
+</script>
+</body>
+</html>
