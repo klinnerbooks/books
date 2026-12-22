@@ -21,7 +21,7 @@
   .screen.on{display:block}
   h2{margin:0 0 12px;font-size:17px;font-weight:600;color:#cfcfe6}
   #map{position:relative;width:100%;background:radial-gradient(1000px 500px at 50% 0%,#141422,#0b0b11 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  #mapInner{position:absolute;left:0;top:0;width:1250px;height:740px;transform-origin:top left}
+  #mapInner{position:absolute;left:0;top:0;width:1250px;height:1150px;transform-origin:top left}
   svg#wires{position:absolute;inset:0}
   .node{position:absolute;background:var(--card);border:1.5px solid var(--c);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 0 0 1px #0006 inset, 0 6px 16px #0008;cursor:pointer;transition:transform .12s}
   .node:hover{transform:translateY(-2px)}
@@ -102,7 +102,7 @@
   </div>
 </header>
 <main>
-  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="740" viewBox="0 0 1250 740"></svg></div></div>
+  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="1150" viewBox="0 0 1250 1150"></svg></div></div>
     <div class="note">Клик по карточке — подсказка. Вкладки сверху переключают экраны.</div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
     <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
@@ -170,14 +170,25 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
   {id:'v4',x:520,y:460,w:200,c:C.g,t:'Акция −20%…−7%',d:'этап 2 с 24.12 до 08.01',tip:'Новогодняя акция'},
   {id:'v5',x:790,y:320,w:190,c:C.g,t:'Издания',d:'новые книги: Дюна, Идиот…',tip:'Новые книги'},
   {id:'v6',x:790,y:460,w:190,c:C.g,t:'Трафик',d:'карточки · реклама 3%',tip:'Продвижение'},
-  {id:'v7',x:520,y:600,w:200,c:C.r,t:'Напоминания',d:'утро · вечер · сводки',tip:'Кроны Hermes'}
+  {id:'v7',x:520,y:600,w:200,c:C.r,t:'Напоминания',d:'утро · вечер · сводки',tip:'Кроны Hermes'},
+  {id:'proj',x:520,y:770,w:220,c:C.p,t:'Проекты и бренды',d:'из Google Диска: Кай · Разговоры с Кай',tip:'Проекты из папок Google Диска'},
+  {id:'zefir',x:60,y:900,w:190,c:C.g,t:'das Zефир',d:'рецепт · срок · товарный знак',tip:'Бренд зефира'},
+  {id:'candle',x:250,y:900,w:190,c:C.g,t:'my lovely Candle',d:'свечи · бренд',tip:'Свечи'},
+  {id:'kok',x:440,y:900,w:190,c:C.g,t:'K.o.K',d:'бизнес-план 2026–2036',tip:'Бренд K.o.K'},
+  {id:'cube',x:630,y:900,w:190,c:C.o,t:'The Cube',d:'проект The Cube',tip:'The Cube'},
+  {id:'plan',x:820,y:900,w:190,c:C.b,t:'План 2027–2033',d:'КФХ · семилетний бизнес-план',tip:'Сводный бизнес-план КФХ'},
+  {id:'auto',x:60,y:1030,w:190,c:C.b,t:'Автоматизация Аллы',d:'план автоматизации',tip:'План автоматизации для Аллы'},
+  {id:'bees',x:250,y:1030,w:190,c:C.o,t:'Пчёлы и мёд',d:'bienenimperium · пасека',tip:'Пчеловодство'},
+  {id:'berries',x:440,y:1030,w:190,c:C.g,t:'Ягоды',d:'голубика · клубника · вишня',tip:'Ягодное направление'},
+  {id:'green',x:630,y:1030,w:190,c:C.g,t:'Теплицы',d:'теплица · агробизнес',tip:'Теплицы'},
+  {id:'cream',x:820,y:1030,w:190,c:C.o,t:'Крем и слоёное',d:'крем · линия слоёного',tip:'Крем и слоёное тесто'}
  ];
- const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7']];
+ const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['proj','cream']];
  const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
  nodes.forEach(n=>{const el=document.createElement('div');el.className='node';el.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.w}px;--c:${n.c}`;
    el.title=n.tip||n.t;
    el.innerHTML=`<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;});
- function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(740*s)+'px';}
+ function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(1150*s)+'px';}
  setTimeout(()=>{const P={};
   nodes.forEach(n=>{P[n.id]={x:n.el.offsetLeft,y:n.el.offsetTop,w:n.el.offsetWidth,h:n.el.offsetHeight,c:n.c};});
   const ns='http://www.w3.org/2000/svg';
