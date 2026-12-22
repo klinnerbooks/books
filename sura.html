@@ -180,9 +180,10 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
   {id:'auto',x:60,y:1030,w:190,c:C.b,t:'Автоматизация Аллы',d:'личный помощник и система для Аллы',tip:'План автоматизации для Аллы'},
   {id:'bees',x:250,y:1030,w:190,c:C.o,t:'Пчёлы и мёд',d:'пчёлы и мёд · пасека',tip:'Пчеловодство'},
   {id:'berries',x:440,y:1030,w:190,c:C.g,t:'Ягоды',d:'голубика · клубника · вишня · азимина',tip:'Ягодное направление'},
-  {id:'green',x:630,y:1030,w:190,c:C.g,t:'Теплицы',d:'теплицы · агробизнес Беларуси',tip:'Теплицы'}
+  {id:'green',x:630,y:1030,w:190,c:C.g,t:'Теплицы',d:'теплицы · агробизнес Беларуси',tip:'Теплицы'},
+  {id:'cream',x:820,y:1030,w:190,c:C.o,t:'Крем',d:'начинка · относится к The Cube',tip:'Крем для круассанов The Cube'}
  ];
- const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green']];
+ const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream']];
  const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
  nodes.forEach(n=>{const el=document.createElement('div');el.className='node';el.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.w}px;--c:${n.c}`;
    el.title=n.tip||n.t;
