@@ -65,6 +65,10 @@
   .hc b{font-size:13.5px}
   .hc .t{color:#9a9ab6;font-size:12px}
   .hc .meta{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:#9a9ab6;flex-wrap:wrap}
+  .ico{background:none;border:none;color:#9a9ab6;cursor:pointer;font-size:13px;padding:0 3px}
+  .ico:hover{color:#fff}
+  .noteinp{flex:1;min-width:160px;background:#15152a;border:1px solid #2a2a44;border-radius:6px;padding:4px 8px;color:#c9c9e2;font-size:12px}
+  .hc .hint{color:#8f8fb0;font-size:11.5px;margin-top:3px}
   .pill{border:1px solid #34345a;border-radius:6px;padding:2px 8px;font-size:11px;color:#c9c9e2;background:none;cursor:pointer}
   .pill.active{background:#2c7a3f;border-color:#2c7a3f;color:#fff}
   .squares{display:flex;gap:4px;margin-top:8px}
@@ -117,7 +121,9 @@
     <div class="note">Клик по карточке — подсказка. Вкладки сверху переключают экраны.</div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
     <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
-  <section class="screen" data-s="habits"><h2>Привычки</h2><div id="habits"></div>
+  <section class="screen" data-s="habits"><h2>Привычки</h2>
+    <div style="margin-bottom:10px"><button class="pill" id="addHabit">+ Добавить привычку</button></div>
+    <div id="habits"></div>
     <div class="note">«Отметить» — отметить привычку на сегодня. Квадратики — последние 7 дней. Всё сохраняется.</div></section>
   <section class="screen" data-s="books"><h2>Книги — что уже выставлено</h2>
     <input id="bookSearch" class="search" placeholder="Поиск по названию или ISBN…">
@@ -148,6 +154,7 @@ const DEFAULT={
     {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false}
   ],
   habits:[
+    {id:0,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}},
     {id:1,name:'Йога',time:'07:00–08:00',days:'Пн, Ср, Пт',streak:3,color:'#e2534b',log:{}},
     {id:2,name:'Силовая тренировка',time:'07:00–08:00',days:'Вт, Чт',streak:0,color:'#e28a3a',log:{}},
     {id:3,name:'Ходьба',time:'08:30–09:00',days:'Ср, Пт, Вс',streak:1,color:'#e2534b',log:{}},
@@ -156,6 +163,7 @@ const DEFAULT={
 };
 let state=load();
 (function(){try{if(!state.habits.some(function(x){return x.name==='Чайная церемония';})){state.habits.push({id:Date.now(),name:'Чайная церемония',time:'06:30–07:00',days:'Каждый день',streak:0,color:'#3fae4f',log:{}});save();}}catch(e){}})();
+(function(){try{if(!state.habits.some(function(x){return x.name==='Три благодарности';})){state.habits.unshift({id:Date.now()+1,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}});save();}}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
@@ -295,15 +303,32 @@ function renderHabits(){
     for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const k=dkey(d);
       sq+=`<i class="sq${h.log&&h.log[k]?' ok':''}${i===0?' today':''}">${DAYL[d.getDay()][0]}</i>`;}
     const doneToday=!!(h.log&&h.log[tk]);
-    el.innerHTML=`<div class="row1"><b>${esc(h.name)}</b><span class="t">${esc(h.time)}</span></div>
-      <div class="meta"><span class="pill">Сегодня не по плану</span>${h.streak?`<span>🔥 ${h.streak}</span>`:''}<span>${esc(h.days)}</span></div>
+    const note=(h.notes&&h.notes[tk])||'';
+    el.innerHTML=`<div class="row1"><b>${esc(h.name)}</b><span class="t">${esc(h.time||'')} <button class="ico" data-a="edit" title="Изменить">✎</button><button class="ico" data-a="del" title="Удалить">🗑</button></span></div>
+      ${h.hint?`<div class="hint">${esc(h.hint)}</div>`:''}
+      <div class="meta"><span class="pill">Сегодня не по плану</span>${h.streak?`<span>🔥 ${h.streak}</span>`:''}<span>${esc(h.days||'')}</span></div>
       <div class="squares">${sq}</div>
-      <div class="meta" style="margin-top:8px"><button class="pill${doneToday?' active':''}">${doneToday?'Отмечено ✓':'Отметить'}</button>
-        <span>Заметка на этот день — почему не получилось…</span></div>`;
-    el.querySelector('button').onclick=()=>{h.log=h.log||{};if(doneToday){delete h.log[tk];}else{h.log[tk]=true;h.streak=(h.streak||0)+1;}save();renderHabits();renderHeat();};
+      <div class="meta" style="margin-top:8px"><button class="pill act${doneToday?' active':''}">${doneToday?'Отмечено ✓':'Отметить'}</button>
+        <input class="noteinp" placeholder="Заметка на этот день — почему не получилось…" value="${esc(note)}"></div>`;
+    el.querySelector('.act').onclick=()=>{h.log=h.log||{};if(doneToday){delete h.log[tk];}else{h.log[tk]=true;h.streak=(h.streak||0)+1;}save();renderHabits();renderHeat();};
+    el.querySelector('[data-a="edit"]').onclick=(e)=>{e.stopPropagation();
+      const nn=prompt('Название привычки',h.name); if(nn===null)return; h.name=(nn.trim()||h.name);
+      const nt=prompt('Время (например 07:07–07:30)',h.time||''); if(nt!==null)h.time=nt;
+      const nd=prompt('Дни (например: Пн, Ср или Каждый день)',h.days||''); if(nd!==null)h.days=nd;
+      save();renderHabits();renderHeat();};
+    el.querySelector('[data-a="del"]').onclick=(e)=>{e.stopPropagation();
+      if(confirm('Удалить привычку «'+h.name+'»?')){state.habits=state.habits.filter(x=>x!==h);save();renderHabits();renderHeat();}};
+    el.querySelector('.noteinp').oninput=(e)=>{h.notes=h.notes||{};h.notes[tk]=e.target.value;save();};
     box.appendChild(el);
   });
 }
+document.getElementById('addHabit').onclick=function(){
+  const n=prompt('Название новой привычки'); if(!n||!n.trim())return;
+  const t=prompt('Время (например 07:07–07:30)','07:00'); if(t===null)return;
+  const d=prompt('Дни (например: Пн, Ср или Каждый день)','Каждый день'); if(d===null)return;
+  state.habits.push({id:Date.now(),name:n.trim(),time:t,days:d||'Каждый день',streak:0,color:'#3fae4f',log:{}});
+  save();renderHabits();renderHeat();
+};
 
 /* ---------- HEAT (по привычкам) ---------- */
 function renderHeat(){
