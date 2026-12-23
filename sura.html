@@ -160,6 +160,7 @@ const DEFAULT={
     {id:3,name:'Nordic Walking',time:'08:30–09:00',days:'Ср, Пт, Вс',hint:'с палками — палки купить',streak:1,color:'#e2534b',log:{}},
     {id:5,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}},
     {id:6,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}},
+    {id:7,name:'Ползание',time:'07:20–07:30',days:'Каждый день',streak:0,color:'#3fae4f',hint:'на четвереньках — для спины и гибкости',log:{}},
     {id:4,name:'Чайная церемония',time:'06:30–07:00',days:'Каждый день',streak:0,color:'#3fae4f',log:{}}
   ]
 };
@@ -168,7 +169,7 @@ let state=load();
 (function(){try{if(!state.habits.some(function(x){return x.name==='Три благодарности';})){state.habits.unshift({id:Date.now()+1,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}});save();}}catch(e){}})();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Йога'){x.name='Медитация';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Ходьба'){x.name='Nordic Walking';x.hint='с палками — палки купить';ch=true;}});if(ch)save();}catch(e){}})();
-(function(){try{if(!state.habits.some(function(x){return x.name==='Растяжка';})){state.habits.push({id:Date.now()+2,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Скакалка';})){state.habits.push({id:Date.now()+3,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}});save();}}catch(e){}})();
+(function(){try{if(!state.habits.some(function(x){return x.name==='Растяжка';})){state.habits.push({id:Date.now()+2,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Скакалка';})){state.habits.push({id:Date.now()+3,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Ползание';})){state.habits.push({id:Date.now()+4,name:'Ползание',time:'07:20–07:30',days:'Каждый день',streak:0,color:'#3fae4f',hint:'на четвереньках — для спины и гибкости',log:{}});save();}}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
