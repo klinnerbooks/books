@@ -27,6 +27,10 @@
   .node:hover{transform:translateY(-2px)}
   .node .nlogo.avatar{background:transparent;padding:0;border-radius:50%;width:56px;height:56px;overflow:hidden;margin:0 auto 5px}
   .node .nlogo.avatar img{width:56px;height:56px;object-fit:cover;max-width:none;max-height:none;border-radius:50%}
+  #tipPop{position:fixed;z-index:9999;max-width:380px;background:#12142a;border:1px solid #303456;border-left:3px solid #a25cff;border-radius:10px;padding:12px 14px;color:#e6e6f5;font-size:13px;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;pointer-events:none}
+  #tipPop .tp-t{display:block;font-size:14px;margin-bottom:6px;color:#fff}
+  #tipPop ul{margin:0;padding-left:18px}
+  #tipPop li{margin:0 0 4px}
   .node .nlogo{background:#fff;border-radius:6px;padding:3px 5px;margin-bottom:5px;display:flex;align-items:center;justify-content:center}
   .node .nlogo.dark{background:transparent;padding:0}
   .node .nlogo.dark img{max-height:46px}
@@ -96,6 +100,7 @@
 </style>
 </head>
 <body>
+<div id="tipPop"></div>
 <header>
   <div class="logo"></div>
   <div style="font-weight:700;letter-spacing:.3px">Сура</div>
@@ -168,9 +173,9 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
  LOGOS.belgfarm=LOGOS.root;
  const nodes=[
   {id:'root',x:520,y:20,w:220,c:C.p,t:'Thorsten Klinner',d:'61 Jahre · 62 Tage',tip:'Торстен Клиннер · родился 22.10.1965 02:35'},
-  {id:'ebay',x:520,y:150,w:220,c:C.o,t:'eBay — 500 €/мес',d:'к 1–6 мес · сейчас идёт',tip:'Главная цель: 500 € в месяц чистыми'},
-  {id:'dom',x:90,y:150,w:200,c:C.p,t:'Дом под Минском',d:'стройка идёт',tip:'Стройка дома'},
-  {id:'kfh',x:990,y:150,w:200,c:C.b,t:'КФХ до 2033',d:'ягоды · мёд · сыр · мясо',tip:'Ферма до 2033 года'},
+  {id:'ebay',x:520,y:150,w:220,c:C.o,t:'eBay — 500 €/мес',d:'к 1–6 мес · сейчас идёт',tip:'Главная цель: 500 € в месяц чистыми',info:"<ul><li>Цель: 500 €/мес чистыми за 1–6 месяцев</li><li>45 книг на витрине · прибыль £319 / 1237 BYN</li><li>Площадки: UK, Канада, Австралия, Польша</li><li>Польша: по 1 книге в день (23–27.12)</li><li>Акция: −20% / −15% / −7% с 24.12 до 08.01</li></ul>"},
+  {id:'dom',x:90,y:150,w:200,c:C.p,t:'Дом под Минском',d:'стройка идёт',tip:'Стройка дома',info:"<ul><li>Участок в д. Лесники (Воложинский р-н): 25 соток, «лысый» — без расчистки</li><li>Дом 60 м², износ 80% — под снос; каркасник на сваях 40–50 см</li><li>Торги после судебных процедур — весна 2027 (апрель–май)</li><li>Старт — от 1 базовой величины, залог 45 BYN</li></ul>"},
+  {id:'kfh',x:990,y:150,w:200,c:C.b,t:'КФХ до 2033',d:'ягоды · мёд · сыр · мясо',tip:'Ферма до 2033 года',info:"<ul><li>КФХ «БелКлиннерГартен» — семейное хозяйство Торстена и Аллы</li><li>2027–2033: плантация азимины (Indianerbanane), 5 сортов по 2 шт — маточное ядро</li><li>2027–2028: 10 привитых саженцев, 500 семян на стратификацию</li><li>2029–2030: 400 саженцев, первые поставки в рестораны Минска</li><li>2031–2032: более 3000 косточек; премиум-рынки: Валерьяново, Сеница, Комаровский</li><li>2033–2034: до 3–5 т урожая, доминирование на рынке экзотики</li><li>5-летний план: ферма + мини-мясокомбинат — 2,4 млн BYN, окупаемость 4,2 года, к 2031 — 1,27 млн BYN прибыли</li></ul>"},
   {id:'sem',x:40,y:460,w:190,c:C.r,t:'Семья',d:'Алла · отчёт по расходам',tip:'Семья и отчётность'},
   {id:'v1',x:250,y:320,w:190,c:C.g,t:'Витрина',d:'45 книг · сайт',tip:'klinnerbooks.github.io/books'},
   {id:'v2',x:250,y:460,w:190,c:C.g,t:'Лоты',d:'104: UK 51 · CA 44 · AU 5 · PL 3',tip:'Активные лоты'},
@@ -179,26 +184,31 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
   {id:'v5',x:790,y:320,w:190,c:C.g,t:'Издания',d:'новые книги: Дюна, Идиот…',tip:'Новые книги'},
   {id:'v6',x:790,y:460,w:190,c:C.g,t:'Трафик',d:'карточки · реклама 3%',tip:'Продвижение'},
   {id:'v7',x:520,y:600,w:200,c:C.r,t:'Напоминания',d:'утро · вечер · сводки',tip:'Кроны Hermes'},
-  {id:'belgfarm',x:520,y:700,w:220,c:C.p,t:'БелКлиннерГартен',d:'ферма · проекты и бренды',tip:'БелКлиннерГартен'},
-  {id:'proj',x:520,y:860,w:220,c:C.p,t:'Проекты и бренды',d:'из Google Диска: Кай · Разговоры с Кай',tip:'Проекты из папок Google Диска'},
-  {id:'zefir',x:60,y:990,w:190,c:C.g,t:'das Zефир',d:'зефир ручной работы · Комаровский рынок · Insta/TikTok 2026',tip:'Бренд зефира'},
-  {id:'candle',x:250,y:990,w:190,c:C.g,t:'my lovely Candle',d:'свечи ручной работы · бренд',tip:'Свечи'},
-  {id:'kok',x:440,y:990,w:190,c:C.g,t:'K.o.K',d:'фермерская курица · Минск → Беларусь · 2026–2036',tip:'Бренд K.o.K'},
-  {id:'cube',x:630,y:990,w:190,c:C.o,t:'The Cube',d:'кубические круассаны · Комаровский рынок · 2026–2027',tip:'The Cube'},
-  {id:'plan',x:820,y:990,w:190,c:C.b,t:'План 2027–2033',d:'КФХ 2027–2033: азимина (Indianerbanane) · BIO',tip:'Сводный бизнес-план КФХ'},
-  {id:'auto',x:60,y:1120,w:190,c:C.b,t:'Автоматизация Аллы',d:'личный помощник и система для Аллы',tip:'План автоматизации для Аллы'},
-  {id:'bees',x:250,y:1120,w:190,c:C.o,t:'Пчёлы и мёд',d:'пчёлы и мёд · пасека',tip:'Пчеловодство'},
-  {id:'berries',x:440,y:1120,w:190,c:C.g,t:'Ягоды',d:'голубика · клубника · вишня · азимина',tip:'Ягодное направление'},
-  {id:'green',x:630,y:1120,w:190,c:C.g,t:'Теплицы',d:'теплицы · агробизнес Беларуси',tip:'Теплицы'},
-  {id:'cream',x:820,y:1120,w:190,c:C.o,t:'Крем',d:'начинка · относится к The Cube',tip:'Крем для круассанов The Cube'},
-  {id:'toniq',x:60,y:1250,w:190,c:C.g,t:'TONIQ MATE',d:'напиток · бренд',tip:'TONIQ MATE'}
+  {id:'belgfarm',x:520,y:700,w:220,c:C.p,t:'БелКлиннерГартен',d:'ферма · проекты и бренды',tip:'БелКлиннерГартен',info:"<ul><li>КФХ «БелКлиннерГартен»: ягоды, мёд, сыр, мясо, курица · BIO</li><li>2027–2033 — плантация азимины (Indianerbanane): 5 сортов, прививки, до 3–5 т урожая к 2034</li><li>5-летний план (2027–2031): своя ферма + безотходный мини-мясокомбинат; выручка 4,79 млн BYN, прибыль 1,27 млн BYN к 2031</li><li>3-летний план: крафтовые колбасы, Комаровский рынок — 80,9 тыс. BYN прибыли в 1-й год</li><li>Ниже — все проекты и бренды</li></ul>"},
+  {id:'proj',x:520,y:860,w:220,c:C.p,t:'Проекты и бренды',d:'из Google Диска: Кай · Разговоры с Кай',tip:'Проекты из папок Google Диска',info:"<ul><li>Все проекты и бренды из папок Google Диска: «Кай», «Разговоры с Кай», «bussines»</li><li>Бренды: das Zефир · my lovely Candle · K.o.K · The Cube · TONIQ MATE</li><li>Направления: азимина, голубика, клубника, вишня, пчёлы, теплицы</li><li>Наведи мышь на любую карточку — покажу подробности</li></ul>"},
+  {id:'zefir',x:60,y:990,w:190,c:C.g,t:'das Zефир',d:'зефир ручной работы · Комаровский рынок · Insta/TikTok 2026',tip:'Бренд зефира',info:"<ul><li>Авторский зефир ручной работы: немецкая педантичность + белорусские ягоды</li><li>Продажи: Комаровский рынок (сб–вс), запуск онлайн</li><li>Instagram + TikTok: 4–5 публикаций в неделю, бюджет на рекламу 0 BYN</li><li>5 вкусов, 3 контент-столпа: процесс, история, продукт</li></ul>"},
+  {id:'candle',x:250,y:990,w:190,c:C.g,t:'my lovely Candle',d:'свечи ручной работы · бренд',tip:'Свечи',info:"<ul><li>my lovely Candle — свечи ручной работы</li><li>Свой логотип и бренд</li></ul>"},
+  {id:'kok',x:440,y:990,w:190,c:C.g,t:'K.o.K',d:'фермерская курица · Минск → Беларусь · 2026–2036',tip:'Бренд K.o.K',info:"<ul><li>K.o.K (Курица от Клиннера) — полный цикл: БИО-ферма бройлеров → мобильная точка продаж (лавовый гриль) на шасси</li><li>Халяль, без антибиотиков и химии; авторский маринад</li><li>Старт от 36 000 BYN · маржа сета 60%</li><li>Цель 1-го года — 200 кур в субботу на ЭкспоБел; стратегический запас 1000 шт</li><li>Горизонт 2026–2036: франшиза по всей Беларуси, к 2036 — 75,6 млн BYN/год</li></ul>"},
+  {id:'cube',x:630,y:990,w:190,c:C.o,t:'The Cube',d:'кубические круассаны · Комаровский рынок · 2026–2027',tip:'The Cube',info:"<ul><li>the Cube — кубические круассаны ручной работы: выпекаются в формах-кубах, начинка внутри</li><li>Комаровский рынок: пт–сб–вс 09:00–19:00 (около 156 дней в год)</li><li>3 размера: Small 7 см, Medium 10 см — основной, Large 13 см</li><li>8 начинок: от говядины «Строганофф» до яблока с корицей</li><li>Старт: место ~10 BYN/день + ветсанэкспертиза</li></ul>"},
+  {id:'plan',x:820,y:990,w:190,c:C.b,t:'План 2027–2033',d:'КФХ 2027–2033: азимина (Indianerbanane) · BIO',tip:'Сводный бизнес-план КФХ',info:"<ul><li>Сводный семилетний бизнес-план КФХ: 2027–2033</li><li>Азимина (Indianerbanane): 5 сортов — Prima 1216, Sunflower, Georgia, Ithaca, Overleese</li><li>BIO-масштабирование, прививки (Veredelung), до 3–5 т урожая к 2034</li><li>Кросс-маркетинг: экзотика открывает двери ресторанов, овощи дают стабильный поток</li></ul>"},
+  {id:'auto',x:60,y:1120,w:190,c:C.b,t:'Автоматизация Аллы',d:'личный помощник и система для Аллы',tip:'План автоматизации для Аллы',info:"<ul><li>Автоматизация и личный помощник для Аллы</li><li>Система «Слон и Золотая рыбка» на домашнем ПК</li><li>Помощник в Telegram 24/7 (DeepSeek) — вопросы о рецептах, саде, переводах</li><li>Автокарточки книг для eBay, сборка и проверка</li></ul>"},
+  {id:'bees',x:250,y:1120,w:190,c:C.o,t:'Пчёлы и мёд',d:'пчёлы и мёд · пасека',tip:'Пчеловодство',info:"<ul><li>Кочевая пасека: лёгкие алюминиевые прицепы, 12 ульев Дадан в 3 яруса, до 750 кг — категория B</li><li>Летом — медоносные поля в радиусе 100 км от Минска</li><li>Зимовка в тёплых ангарах: +5…+7 °C, влажность до 70%</li><li>Охрана: 4G-камера 360°, GPS-трекер, солнечная панель</li></ul>"},
+  {id:'berries',x:440,y:1120,w:190,c:C.g,t:'Ягоды',d:'голубика · клубника · вишня · азимина',tip:'Ягодное направление',info:"<ul><li>Голубика: 300–500 кустов — Northland, Northblue, Northcountry</li><li>Клубника в тоннельных теплицах, вишня, азимина</li><li>Цель: расширение участка до 25–50 га из фонда перераспределения Воложинского района</li></ul>"},
+  {id:'green',x:630,y:1120,w:190,c:C.g,t:'Теплицы',d:'теплицы · агробизнес Беларуси',tip:'Теплицы',info:"<ul><li>Тоннельные теплицы: сортовая клубника и ранние овощи</li><li>Агробизнес в Беларуси; есть бизнес-план по строительству теплицы</li></ul>"},
+  {id:'cream',x:820,y:1120,w:190,c:C.o,t:'Крем',d:'начинка · относится к The Cube',tip:'Крем для круассанов The Cube',info:"<ul><li>Крем — начинка для круассанов The Cube</li></ul>"},
+  {id:'toniq',x:60,y:1250,w:190,c:C.g,t:'TONIQ MATE',d:'напиток · бренд',tip:'TONIQ MATE',info:"<ul><li>TONIQ MATE — напиток, бренд</li></ul>"}
  ];
  const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream'],['proj','toniq'],['belgfarm','proj']];
  const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
+ const popEl=document.getElementById('tipPop');
+ function showPop(n,ev){popEl.style.borderLeftColor=n.c;popEl.innerHTML='<b class="tp-t">'+n.t+'</b>'+n.info;popEl.style.display='block';movePop(ev);}
+ function movePop(ev){var w=popEl.offsetWidth,h=popEl.offsetHeight,x=ev.clientX+16,y=ev.clientY+16;if(x+w>window.innerWidth-8)x=ev.clientX-w-16;if(y+h>window.innerHeight-8)y=ev.clientY-h-16;popEl.style.left=Math.max(8,x)+'px';popEl.style.top=Math.max(8,y)+'px';}
+ function hidePop(){popEl.style.display='none';}
+ window.addEventListener('scroll',hidePop,true);
  nodes.forEach(n=>{const el=document.createElement('div');el.className='node';el.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.w}px;--c:${n.c}`;
-   el.title=n.tip||n.t;
+   if(!n.info) el.title=n.tip||n.t;
    const lg=LOGOS[n.id]?`<div class="nlogo${n.id==='kok'?' dark':(n.id==='root'?' avatar':'')}"><img src="${n.id==='root'?LOGOS.avatar:LOGOS[n.id]}" alt=""></div>`:'';
-   el.innerHTML=`${lg}<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;});
+   el.innerHTML=`${lg}<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;if(n.info){el.addEventListener('mouseenter',function(e){showPop(n,e)});el.addEventListener('mousemove',movePop);el.addEventListener('mouseleave',hidePop);el.addEventListener('click',function(e){showPop(n,e)});}});
  function ageStr(){var b=new Date(1965,9,22,2,35),now=new Date();var y=now.getFullYear()-b.getFullYear();var bd=new Date(now.getFullYear(),9,22,2,35);var base=now.getFullYear();if(now<bd){y--;base--;}var days=Math.floor((now-new Date(base,9,22,2,35))/86400000);return y+' Jahre \u00b7 '+days+' Tage';}
  var rootN=nodes.filter(function(q){return q.id==='root';})[0];if(rootN){rootN.el.querySelector('p').textContent=ageStr();setInterval(function(){rootN.el.querySelector('p').textContent=ageStr();},60000);}
 
