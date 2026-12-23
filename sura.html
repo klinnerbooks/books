@@ -150,10 +150,12 @@ const DEFAULT={
   habits:[
     {id:1,name:'Йога',time:'07:00–08:00',days:'Пн, Ср, Пт',streak:3,color:'#e2534b',log:{}},
     {id:2,name:'Силовая тренировка',time:'07:00–08:00',days:'Вт, Чт',streak:0,color:'#e28a3a',log:{}},
-    {id:3,name:'Ходьба',time:'08:30–09:00',days:'Ср, Пт, Вс',streak:1,color:'#e2534b',log:{}}
+    {id:3,name:'Ходьба',time:'08:30–09:00',days:'Ср, Пт, Вс',streak:1,color:'#e2534b',log:{}},
+    {id:4,name:'Чайная церемония',time:'06:30–07:00',days:'Каждый день',streak:0,color:'#3fae4f',log:{}}
   ]
 };
 let state=load();
+(function(){try{if(!state.habits.some(function(x){return x.name==='Чайная церемония';})){state.habits.push({id:Date.now(),name:'Чайная церемония',time:'06:30–07:00',days:'Каждый день',streak:0,color:'#3fae4f',log:{}});save();}}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
