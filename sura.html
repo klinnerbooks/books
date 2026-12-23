@@ -69,6 +69,9 @@
   .ico:hover{color:#fff}
   .noteinp{flex:1;min-width:160px;background:#15152a;border:1px solid #2a2a44;border-radius:6px;padding:4px 8px;color:#c9c9e2;font-size:12px}
   .hc .hint{color:#8f8fb0;font-size:11.5px;margin-top:3px}
+  .kc .kl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .kc .kl a{font-size:11px;color:#8ab4ff;border:1px solid #2c3a5a;border-radius:6px;padding:2px 6px;text-decoration:none}
+  .kc .kl a:hover{border-color:#8ab4ff}
   .pill{border:1px solid #34345a;border-radius:6px;padding:2px 8px;font-size:11px;color:#c9c9e2;background:none;cursor:pointer}
   .pill.active{background:#2c7a3f;border-color:#2c7a3f;color:#fff}
   .squares{display:flex;gap:4px;margin-top:8px}
@@ -152,7 +155,7 @@ const DEFAULT={
     {id:5,title:'Настроить критический уровень 12%',col:'today',tag:'Техника',color:'#3fae4f',done:false},
     {id:6,title:'Проверить 2-й слот памяти (Asus)',col:'soon',tag:'Техника',color:'#a25cff',done:false},
     {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false},
-    {id:8,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false}
+    {id:8,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false,links:[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}]}
   ],
   habits:[
     {id:0,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}},
@@ -171,7 +174,7 @@ let state=load();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Йога'){x.name='Медитация';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Ходьба'){x.name='Nordic Walking';x.hint='с палками — палки купить';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{if(!state.habits.some(function(x){return x.name==='Растяжка';})){state.habits.push({id:Date.now()+2,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Скакалка';})){state.habits.push({id:Date.now()+3,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Ползание';})){state.habits.push({id:Date.now()+4,name:'Ползание',time:'07:20–07:30',days:'Каждый день',streak:0,color:'#3fae4f',hint:'на четвереньках — для спины и гибкости',log:{}});save();}}catch(e){}})();
-(function(){try{if(!state.tasks.some(function(t){return (t.title||'').indexOf('Nordic Walking')>=0;})){state.tasks.push({id:Date.now()+9,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false});save();}}catch(e){}})();
+(function(){try{var _pl=state.tasks.filter(function(t){return (t.title||'').indexOf('Nordic Walking')>=0;});if(!_pl.length){state.tasks.push({id:Date.now()+9,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false,links:[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}]});save();}else{_pl.forEach(function(t){if(!t.links||!t.links.length){t.links=[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}];save();}});}}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
@@ -273,7 +276,7 @@ function renderKanban(){
       const el=document.createElement('div');el.className='kc'+(t.done?' done':'');el.style.setProperty('--k',t.color||'#e27c3a');el.draggable=true;
       el.innerHTML=`<div class="top"><span class="chip">ЦЕЛИ</span><input type="checkbox" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span>
         <button class="x" title="удалить">✕</button></div>
-        <div class="bot"><span class="tag" style="background:${t.color||'#e27c3a'}">${esc(t.tag||'')}</span><i class="flag"></i></div>`;
+        <div class="bot"><span class="tag" style="background:${t.color||'#e27c3a'}">${esc(t.tag||'')}</span><i class="flag"></i></div>${(t.links&&t.links.length)?`<div class="kl">${t.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`;
       el.querySelector('input').onchange=e=>{t.done=e.target.checked;save();renderKanban();};
       el.querySelector('.x').onclick=()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderKanban();};
       el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));};
