@@ -151,7 +151,8 @@ const DEFAULT={
     {id:4,title:'Проверить заряд и батарею ноутбука',col:'today',tag:'Техника',color:'#e27c3a',done:false},
     {id:5,title:'Настроить критический уровень 12%',col:'today',tag:'Техника',color:'#3fae4f',done:false},
     {id:6,title:'Проверить 2-й слот памяти (Asus)',col:'soon',tag:'Техника',color:'#a25cff',done:false},
-    {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false}
+    {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false},
+    {id:8,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false}
   ],
   habits:[
     {id:0,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}},
@@ -170,6 +171,7 @@ let state=load();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Йога'){x.name='Медитация';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Ходьба'){x.name='Nordic Walking';x.hint='с палками — палки купить';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{if(!state.habits.some(function(x){return x.name==='Растяжка';})){state.habits.push({id:Date.now()+2,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Скакалка';})){state.habits.push({id:Date.now()+3,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Ползание';})){state.habits.push({id:Date.now()+4,name:'Ползание',time:'07:20–07:30',days:'Каждый день',streak:0,color:'#3fae4f',hint:'на четвереньках — для спины и гибкости',log:{}});save();}}catch(e){}})();
+(function(){try{if(!state.tasks.some(function(t){return (t.title||'').indexOf('Nordic Walking')>=0;})){state.tasks.push({id:Date.now()+9,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false});save();}}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
