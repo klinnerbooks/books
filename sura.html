@@ -21,13 +21,13 @@
   .screen.on{display:block}
   h2{margin:0 0 12px;font-size:17px;font-weight:600;color:#cfcfe6}
   #map{position:relative;width:100%;background:radial-gradient(1000px 500px at 50% 0%,#141422,#0b0b11 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  #mapInner{position:absolute;left:0;top:0;width:1250px;height:1420px;transform-origin:top left}
+  #mapInner{position:absolute;left:0;top:0;width:1250px;height:2080px;transform-origin:top left}
   svg#wires{position:absolute;inset:0}
   .node{position:absolute;background:var(--card);border:1.5px solid var(--c);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 0 0 1px #0006 inset, 0 6px 16px #0008;cursor:pointer;transition:transform .12s}
-  .node:hover{transform:translateY(-2px)}
+  .node:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--c),0 0 16px -2px var(--c);z-index:5}
   .node .nlogo.avatar{background:transparent;padding:0;border-radius:50%;width:56px;height:56px;overflow:hidden;margin:0 auto 5px}
   .node .nlogo.avatar img{width:56px;height:56px;object-fit:cover;max-width:none;max-height:none;border-radius:50%}
-  #tipPop{position:fixed;z-index:9999;max-width:380px;background:#12142a;border:1px solid #303456;border-left:3px solid #a25cff;border-radius:10px;padding:12px 14px;color:#e6e6f5;font-size:13px;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;pointer-events:none}
+  #tipPop{position:fixed;z-index:9999;max-width:380px;background:#12142a;border:1px solid #303456;border-left:3px solid #a25cff;border-radius:10px;padding:12px 14px;color:#e6e6f5;font-size:13px;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;pointer-events:auto;cursor:default}
   #tipPop .tp-t{display:block;font-size:14px;margin-bottom:6px;color:#fff}
   #tipPop ul{margin:0;padding-left:18px}
   #tipPop li{margin:0 0 4px}
@@ -113,7 +113,7 @@
   </div>
 </header>
 <main>
-  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="1420" viewBox="0 0 1250 1420"></svg></div></div>
+  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="2080" viewBox="0 0 1250 2080"></svg></div></div>
     <div class="note">Клик по карточке — подсказка. Вкладки сверху переключают экраны.</div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
     <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
@@ -196,23 +196,45 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
   {id:'berries',x:440,y:1120,w:190,c:C.g,t:'Ягоды',d:'голубика · клубника · вишня · азимина',tip:'Ягодное направление',info:"<ul><li>Голубика: 300–500 кустов — Northland, Northblue, Northcountry</li><li>Клубника в тоннельных теплицах, вишня, азимина</li><li>Цель: расширение участка до 25–50 га из фонда перераспределения Воложинского района</li></ul>"},
   {id:'green',x:630,y:1120,w:190,c:C.g,t:'Теплицы',d:'теплицы · агробизнес Беларуси',tip:'Теплицы',info:"<ul><li>Тоннельные теплицы: сортовая клубника и ранние овощи</li><li>Агробизнес в Беларуси; есть бизнес-план по строительству теплицы</li></ul>"},
   {id:'cream',x:820,y:1120,w:190,c:C.o,t:'Крем',d:'начинка · относится к The Cube',tip:'Крем для круассанов The Cube',info:"<ul><li>Крем — начинка для круассанов The Cube</li></ul>"},
-  {id:'toniq',x:60,y:1250,w:190,c:C.g,t:'TONIQ MATE',d:'напиток · бренд',tip:'TONIQ MATE',info:"<ul><li>TONIQ MATE — напиток, бренд</li></ul>"}
+  {id:'toniq',x:60,y:1250,w:190,c:C.g,t:'TONIQ MATE',d:'напиток · бренд',tip:'TONIQ MATE',info:"<ul><li>TONIQ MATE — напиток, бренд</li></ul>"},
+  {id:'proj2',x:520,y:1420,w:220,c:C.p,t:'Новые направления',d:'папка «Проекты» · 149 файлов',tip:'Новые проекты из папки «Проекты»',info:"<ul><li>Папка «Проекты» на Google Диске: 149 файлов, есть дубликаты</li><li>Разложено по темам: агро, еда и бренды, личное</li></ul>"},
+
+  {id:'golubika',x:60,y:1550,w:190,c:C.g,t:"Голубика",d:"голубика из семян · опт",tip:"Голубика",info:"<ul><li>Голубика: 300–500 кустов — Northland, Northblue, Northcountry</li><li>Саженцы из семян: нужна стратификация (имитация зимы)</li><li>Опт: голубика по крупному</li></ul>"},
+  {id:'klubnika',x:250,y:1550,w:190,c:C.g,t:"Клубника",d:"Фриго · теплица · «Клубничка»",tip:"Клубника",info:"<ul><li>Бизнес-план 2027–2030: клубника Фриго, земляная теплица, точка «Клубничка»</li><li>Сверхранняя клубника — быстрые деньги и старт</li><li>Цель — «Клубничное Королевство Беларуси»</li></ul>"},
+  {id:'gribi',x:440,y:1550,w:190,c:C.o,t:"Сморчки",d:"грибы Morchella · бизнес",tip:"Грибы",info:"<ul><li>Коммерческое выращивание сморчков (Morchella)</li><li>Перспективно, но технологически сложно: склероции, субстрат</li><li>Бизнес-план для КФХ «БелКлиннерГартен»</li></ul>"},
+  {id:'trutovik',x:630,y:1550,w:190,c:C.o,t:"Трутовик",d:"Chicken of the Woods",tip:"Трутовик",info:"<ul><li>Трутовик серно-жёлтый (Laetiporus sulphureus) — «Chicken of the Woods»</li><li>Съедобный древесный гриб с жёлто-оранжевыми плодовыми телами</li></ul>"},
+  {id:'slivy',x:820,y:1550,w:190,c:C.g,t:"Чёрные сливы",d:"сливы · тёрн",tip:"Сливы",info:"<ul><li>Чёрные сливы: саженец в питомниках Минска — 20–35 BYN</li><li>Стратегический дайджест и Mark down по саду</li><li>Тёрн (Prunus spinosa) — родственник, лечебные свойства</li></ul>"},
+  {id:'travy',x:60,y:1680,w:190,c:C.g,t:"Лечебные травы",d:"тёрн · лекарственные растения",tip:"Травы",info:"<ul><li>КФХ лечебных трав: тёрн (Prunus spinosa) — дубильные вещества</li><li>Лекарственные растения — признаны и официальной медициной</li></ul>"},
+  {id:'evodia',x:250,y:1680,w:190,c:C.o,t:"Эводия",d:"медовое дерево · пасека 10 → 40",tip:"Эводия Даниэля",info:"<ul><li>Эводия Даниэля (Tetradium daniellii) / медовое дерево</li><li>Плантация 0,8 га · пасека с 10 до 40 пчелосемей за 7 лет</li><li>Бизнес-план для Беларуси</li></ul>"},
+  {id:'tofu',x:440,y:1680,w:190,c:C.b,t:"Тофу",d:"финплан 2027–2029",tip:"Тофу",info:"<ul><li>Финансовый план по тофу: 2027–2029</li><li>Рынки: Беларусь (Минск), Россия, Евросоюз</li><li>Первая выручка 2027 — от 30 000 BYN (Минск)</li></ul>"},
+  {id:'amela',x:630,y:1680,w:190,c:C.o,t:"Томаты Amela",d:"элитный «фруктовый помидор»",tip:"Томаты Amela",info:"<ul><li>Томаты Amela (Амела) — элитный «фруктовый помидор»</li><li>Один из самых дорогих брендов томатов в мире</li><li>Премиум-ниша для ресторанов</li></ul>"},
+  {id:'citychicken',x:820,y:1680,w:190,c:C.o,t:"Klinner City Chicken",d:"BIO-стритфуд · 2027–2030",tip:"Klinner City Chicken (K.o.K)",info:"<ul><li>«Klinner City Chicken» (K.o.K) — премиальный BIO-стритфуд</li><li>Передвижные «куриные тракторы», лавовый гриль</li><li>План 2027–2030, экспансия до 2036</li></ul>"},
+  {id:'bonbon',x:60,y:1810,w:190,c:C.o,t:"Bon Bon",d:"карамель · к The Cube",tip:"Bon Bon",info:"<ul><li>Bon Bon — карамель</li><li>Идея: лист нержавейки + ИК-подогрев для работы с карамелью</li><li>Относится к The Cube</li></ul>"},
+  {id:'jarmarka',x:250,y:1810,w:190,c:C.p,t:"Рождественская ярмарка",d:"Германия · Weihnachtsmärkte",tip:"Рождественская ярмарка",info:"<ul><li>Рождественские ярмарки в Германии (Weihnachtsmärkte)</li><li>Экспортная стратегия: дикие ягоды, мёд</li><li>Высшая точка экспортной стратегии КФХ</li></ul>"},
+  {id:'ikigai',x:440,y:1810,w:190,c:C.r,t:"Икигай",d:"смысл и призвание",tip:"Икигай",info:"<ul><li>Икигай — смысл и призвание (Кэн Моги)</li><li>Заметки и размышления</li></ul>"},
+  {id:'mudraya',x:630,y:1810,w:190,c:C.r,t:"Мудрая книга",d:"мысли и установки",tip:"Мудрая книга",info:"<ul><li>«Мудрая книга» — сборник мыслей и установок</li><li>Мир — зеркало · доверие · интуиция</li></ul>"},
+  {id:'moyden',x:820,y:1810,w:190,c:C.r,t:"Мой день",d:"4 остановки · до 3 минут",tip:"Мой день",info:"<ul><li>«Мой день» — четыре остановки, каждая не больше 3 минут</li><li>Утро: три благодарности до телефона</li><li>Алла рядом · тело · крыша и хлеб</li></ul>"},
+  {id:'psiholog',x:60,y:1940,w:190,c:C.r,t:"Психолог",d:"гнев · панические атаки · burnout",tip:"Психолог и burnout",info:"<ul><li>Психолог: разбор гнева и панических атак</li><li>Хронология, факты, причины</li><li>«Защита от Burnout»</li></ul>"},
+  {id:'dogovor',x:250,y:1940,w:190,c:C.b,t:"Договор комиссии",d:"№ 118/26 ДК · 11.11.2026",tip:"Договор комиссии",info:"<ul><li>Договор комиссии № 118/26 ДК от 11.11.2026</li><li>ИП Чернягов Андрей Мечиславович</li></ul>"},
  ];
- const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream'],['proj','toniq'],['belgfarm','proj']];
+ const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream'],['proj','toniq'],['belgfarm','proj'],['proj2','golubika'],['proj2','klubnika'],['proj2','gribi'],['proj2','trutovik'],['proj2','slivy'],['proj2','travy'],['proj2','evodia'],['proj2','tofu'],['proj2','amela'],['proj2','citychicken'],['proj2','bonbon'],['proj2','jarmarka'],['proj2','ikigai'],['proj2','mudraya'],['proj2','moyden'],['proj2','psiholog'],['proj2','dogovor']];
  const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
  const popEl=document.getElementById('tipPop');
- function showPop(n,ev){popEl.style.borderLeftColor=n.c;popEl.innerHTML='<b class="tp-t">'+n.t+'</b>'+n.info;popEl.style.display='block';movePop(ev);}
+ function showPop(n,ev){popEl.dataset.id=n.id;popEl.style.borderLeftColor=n.c;popEl.innerHTML='<b class="tp-t">'+n.t+'</b>'+n.info;popEl.style.display='block';movePop(ev);}
  function movePop(ev){var w=popEl.offsetWidth,h=popEl.offsetHeight,x=ev.clientX+16,y=ev.clientY+16;if(x+w>window.innerWidth-8)x=ev.clientX-w-16;if(y+h>window.innerHeight-8)y=ev.clientY-h-16;popEl.style.left=Math.max(8,x)+'px';popEl.style.top=Math.max(8,y)+'px';}
  function hidePop(){popEl.style.display='none';}
  window.addEventListener('scroll',hidePop,true);
  nodes.forEach(n=>{const el=document.createElement('div');el.className='node';el.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.w}px;--c:${n.c}`;
    if(!n.info) el.title=n.tip||n.t;
    const lg=LOGOS[n.id]?`<div class="nlogo${n.id==='kok'?' dark':(n.id==='root'?' avatar':'')}"><img src="${n.id==='root'?LOGOS.avatar:LOGOS[n.id]}" alt=""></div>`:'';
-   el.innerHTML=`${lg}<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;if(n.info){el.addEventListener('mouseenter',function(e){showPop(n,e)});el.addEventListener('mousemove',movePop);el.addEventListener('mouseleave',hidePop);el.addEventListener('click',function(e){showPop(n,e)});}});
+   el.innerHTML=`${lg}<div class="h"><i class="dot"></i><b>${n.t}</b></div><p>${n.d}</p><i class="mini"></i>`;inner.appendChild(el);n.el=el;if(n.info){el.addEventListener('click',function(e){e.stopPropagation();if(popEl.style.display==='block'&&popEl.dataset.id===n.id){hidePop();}else{showPop(n,e);}});}});
+ document.addEventListener('click',function(e){if(e.target===popEl||popEl.contains(e.target)){hidePop();return;}if(!e.target.closest('.node'))hidePop();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hidePop();});
+ window.addEventListener('resize',hidePop);
  function ageStr(){var b=new Date(1965,9,22,2,35),now=new Date();var y=now.getFullYear()-b.getFullYear();var bd=new Date(now.getFullYear(),9,22,2,35);var base=now.getFullYear();if(now<bd){y--;base--;}var days=Math.floor((now-new Date(base,9,22,2,35))/86400000);return y+' Jahre \u00b7 '+days+' Tage';}
  var rootN=nodes.filter(function(q){return q.id==='root';})[0];if(rootN){rootN.el.querySelector('p').textContent=ageStr();setInterval(function(){rootN.el.querySelector('p').textContent=ageStr();},60000);}
 
- function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(1420*s)+'px';}
+ function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(2080*s)+'px';}
  setTimeout(()=>{const P={};
   nodes.forEach(n=>{P[n.id]={x:n.el.offsetLeft,y:n.el.offsetTop,w:n.el.offsetWidth,h:n.el.offsetHeight,c:n.c};});
   const ns='http://www.w3.org/2000/svg';
