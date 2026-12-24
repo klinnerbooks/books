@@ -131,7 +131,7 @@
   <section class="screen" data-s="journal"><h2>Журнал заданий</h2>
     <div class="jfilters" id="jfilters"></div>
     <div id="journal"></div>
-    <div class="note">Каждое задание: когда поставлено, сколько шло, когда завершено. Выполненные и удалённые остаются здесь — чтобы через год видеть, что было сделано, и делать выводы. Журнал хранится в этом браузере; для резервной копии — «Бюро» → «Экспорт».</div></section>
+    <div class="note">Каждое задание: когда поставлено, сколько шло, когда завершено. Выполненные и удалённые остаются здесь — чтобы через год видеть, что было сделано, и делать выводы. Журнал хранится в этом браузере; для резервной копии — «Бюро» → «Экспорт». <b>журнал v3</b></div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2>
     <div class="khead"><button class="pill" id="allTasks">&#128203; Все задания — дата и время</button></div>
     <div class="cols" id="cols"></div>
@@ -548,19 +548,19 @@ function renderJournal(){
 /* ---------- лобзик выполнен: запись в журнал ---------- */
 (function(){try{
   var re=/лобзик/i;
-  state.deleted=state.deleted||[];
-  var idx=-1; state.deleted.forEach(function(t,k){ if(re.test(t.title||'')) idx=k; });
-  state.doneLog=state.doneLog||[];
-  if(idx>=0){
-    var t=state.deleted.splice(idx,1)[0];
-    if(!state.doneLog.some(function(x){return re.test(x.title||'');})){
-      state.doneLog.push({id:t.id,title:t.title,tag:t.tag||'Дом',col:'done',createdAt:t.createdAt||null,doneAt:Date.now(),done:true});
-    }
-    save();
+  state.doneLog=state.doneLog||[]; state.deleted=state.deleted||[];
+  var hasDone=state.doneLog.some(function(x){return re.test(x.title||'');});
+  var hasTask=false;
+  state.tasks.forEach(function(x){ if(re.test(x.title||'')){ hasTask=true; if(!x.done){ x.done=true; x.doneAt=Date.now(); } } });
+  if(!hasDone && !hasTask){
+    var idx=-1; state.deleted.forEach(function(t,k){ if(re.test(t.title||'')) idx=k; });
+    var cAt=null;
+    if(idx>=0){ var t=state.deleted.splice(idx,1)[0]; cAt=t.createdAt||null; }
+    state.doneLog.push({id:Date.now(),title:'Забрать лобзик из ремонта',tag:'Дом',col:'done',createdAt:cAt,doneAt:Date.now(),done:true});
   }
-  var a=null; state.tasks.forEach(function(x){ if(re.test(x.title||'')&&!x.done) a=x; });
-  if(a){ a.done=true; a.doneAt=Date.now(); save(); }
-  if(idx>=0||a){ if(typeof renderKanban==='function') renderKanban(); if(typeof renderJournal==='function') renderJournal(); }
+  save();
+  if(typeof renderKanban==='function') renderKanban();
+  if(typeof renderJournal==='function') renderJournal();
 }catch(e){}})();
 </script>
 </body>
