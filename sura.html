@@ -269,7 +269,7 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
  var MAPS={1:['root','ebay','dom','sem','v1','v2','v3','v4','v5','v6','v7'],
            2:['belgfarm','kfh','proj','zefir','candle','kok','cube','plan','auto','bees','berries','green','cream','toniq'],
            3:['proj2','golubika','klubnika','gribi','trutovik','slivy','travy','evodia','tofu','amela','bonbon','jarmarka','ikigai','mudraya','moyden','psiholog']};
- var DOCLINKS={'kfh': 'https://klinnerbooks.github.io/books/docs/kfh_svodka.pdf', 'zefir': 'https://klinnerbooks.github.io/books/docs/zefir_svodka.pdf', 'candle': 'https://klinnerbooks.github.io/books/docs/candle_svodka.pdf', 'toniq': 'https://klinnerbooks.github.io/books/docs/toniq_svodka.pdf', 'kok': 'https://klinnerbooks.github.io/books/docs/kook_svodka.pdf'};nodes.forEach(function(n){if(DOCLINKS[n.id])n.doc=DOCLINKS[n.id];});
+ var DOCLINKS={'kfh': 'https://klinnerbooks.github.io/books/docs/kfh_svodka.pdf', 'zefir': 'https://klinnerbooks.github.io/books/docs/zefir_svodka.pdf', 'candle': 'https://klinnerbooks.github.io/books/docs/candle_svodka.pdf', 'toniq': 'https://klinnerbooks.github.io/books/docs/toniq_svodka.pdf', 'kok': 'https://klinnerbooks.github.io/books/docs/kook_svodka.pdf', 'cube': 'https://klinnerbooks.github.io/books/docs/cube_svodka.pdf'};nodes.forEach(function(n){if(DOCLINKS[n.id])n.doc=DOCLINKS[n.id];});
  function drawMap(){
   var ids=MAPS[CURMAP], ymin=1e9, hmax=0;
   nodes.forEach(function(n){ if(ids.indexOf(n.id)>=0 && n.y<ymin) ymin=n.y; });
