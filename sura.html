@@ -107,6 +107,9 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2a44;border:1px solid #44445f;padding:8px 16px;border-radius:9px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none}
   .toast.on{opacity:1}
 .tp-doc{display:inline-block;margin-top:9px;padding:7px 12px;background:#0f6b3f;color:#fff!important;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px}
+.mapsnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mbtn{background:#171722;color:#c9c9d8;border:1px solid #2a2a3a;padding:7px 12px;border-radius:9px;cursor:pointer;font-size:13px}
+.mbtn.on{background:#0f6b3f;border-color:#0f6b3f;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -123,8 +126,8 @@
   </div>
 </header>
 <main>
-  <section class="screen on" data-s="map"><h2>Карта целей</h2><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="2080" viewBox="0 0 1250 2080"></svg></div></div>
-    <div class="note">Клик по карточке — подсказка. Вкладки сверху переключают экраны.</div></section>
+  <section class="screen on" data-s="map"><h2>Карта целей</h2><div class="mapsnav"><button class="mbtn on" data-map="1">1 · Сейчас</button><button class="mbtn" data-map="2">2 · БелКлиннерГартен — основы бизнеса</button><button class="mbtn" data-map="3">3 · Направления</button></div><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="2080" viewBox="0 0 1250 2080"></svg></div></div>
+    <div class="note">Клик по карточке — подсказка. Сверху три уровня карты: 1 — что нужно сейчас, 2 — БелКлиннерГартен (основы бизнеса), 3 — направления.</div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
     <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
   <section class="screen" data-s="habits"><h2>Привычки</h2>
@@ -243,7 +246,7 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
   {id:'moyden',x:820,y:1810,w:190,c:C.r,t:"Мой день",d:"4 остановки · до 3 минут",tip:"Мой день",info:"<ul><li>«Мой день» — четыре остановки, каждая не больше 3 минут</li><li>Утро: три благодарности до телефона</li><li>Алла рядом · тело · крыша и хлеб</li></ul>"},
   {id:'psiholog',x:60,y:1940,w:190,c:C.r,t:"Психолог",d:"гнев · панические атаки · burnout",tip:"Психолог и burnout",info:"<ul><li>Психолог: разбор гнева и панических атак</li><li>Хронология, факты, причины</li><li>«Защита от Burnout»</li></ul>"},
  ];
- const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream'],['proj','toniq'],['belgfarm','proj'],['proj2','golubika'],['proj2','klubnika'],['proj2','gribi'],['proj2','trutovik'],['proj2','slivy'],['proj2','travy'],['proj2','evodia'],['proj2','tofu'],['proj2','amela'],['proj2','bonbon'],['proj2','jarmarka'],['proj2','ikigai'],['proj2','mudraya'],['proj2','moyden'],['proj2','psiholog']];
+ const links=[['root','ebay'],['root','dom'],['root','kfh'],['root','sem'],['ebay','v1'],['ebay','v2'],['ebay','v3'],['ebay','v4'],['ebay','v5'],['ebay','v6'],['v4','v7'],['proj','zefir'],['proj','candle'],['proj','kok'],['proj','cube'],['proj','plan'],['proj','auto'],['proj','bees'],['proj','berries'],['proj','green'],['cube','cream'],['proj','toniq'],['belgfarm','kfh'],['belgfarm','proj'],['proj2','golubika'],['proj2','klubnika'],['proj2','gribi'],['proj2','trutovik'],['proj2','slivy'],['proj2','travy'],['proj2','evodia'],['proj2','tofu'],['proj2','amela'],['proj2','bonbon'],['proj2','jarmarka'],['proj2','ikigai'],['proj2','mudraya'],['proj2','moyden'],['proj2','psiholog']];
  const map=document.getElementById('map'),svg=document.getElementById('wires'),inner=document.getElementById('mapInner');
  const popEl=document.getElementById('tipPop');
  function showPop(n,ev){popEl.dataset.id=n.id;popEl.style.borderLeftColor=n.c;popEl.innerHTML='<b class="tp-t">'+n.t+'</b>'+n.info;if(!state.tasks.some(function(t){return /трафик/i.test(t.title||'');})){popEl.querySelectorAll('[data-kb]').forEach(function(e){e.remove();});};if(n.doc){popEl.innerHTML+='<a class=\"tp-doc\" href=\"'+n.doc+'\" target=\"_blank\" rel=\"noopener\">&#128196; Читать полностью (PDF)</a>';}popEl.style.display='block';movePop(ev);}
@@ -260,15 +263,35 @@ TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab
  function ageStr(){var b=new Date(1965,9,22,2,35),now=new Date();var y=now.getFullYear()-b.getFullYear();var bd=new Date(now.getFullYear(),9,22,2,35);var base=now.getFullYear();if(now<bd){y--;base--;}var days=Math.floor((now-new Date(base,9,22,2,35))/86400000);return y+' Jahre \u00b7 '+days+' Tage';}
  var rootN=nodes.filter(function(q){return q.id==='root';})[0];if(rootN){rootN.el.querySelector('p').textContent=ageStr();setInterval(function(){rootN.el.querySelector('p').textContent=ageStr();},60000);}
 
- function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=(2080*s)+'px';}
- setTimeout(()=>{const P={};
-  nodes.forEach(n=>{P[n.id]={x:n.el.offsetLeft,y:n.el.offsetTop,w:n.el.offsetWidth,h:n.el.offsetHeight,c:n.c};});
-  const ns='http://www.w3.org/2000/svg';
-  links.forEach(([a,b])=>{const A=P[a],B=P[b];const p=document.createElementNS(ns,'path');
-    p.setAttribute('d',`M${A.x+A.w/2} ${A.y+A.h} V${(A.y+A.h+B.y)/2} H${B.x+B.w/2} V${B.y}`);
-    p.setAttribute('fill','none');p.setAttribute('stroke',A.c);p.setAttribute('stroke-width',1.6);p.setAttribute('opacity','.85');svg.appendChild(p);});
+ function fitMap(){const w=map.clientWidth;const s=Math.min(1,w/1250);inner.style.transform=`scale(${s})`;map.style.height=((mapH||2080)*s)+'px';}
+ var POS2={belgfarm:[510,20],kfh:[120,170],proj:[660,170],zefir:[60,330],candle:[250,330],kok:[440,330],cube:[630,330],plan:[820,330],auto:[60,470],bees:[250,470],berries:[440,470],green:[630,470],cream:[820,470],toniq:[60,610]};
+ var CURMAP=1, mapH=2080;
+ var MAPS={1:['root','ebay','dom','sem','v1','v2','v3','v4','v5','v6','v7'],
+           2:['belgfarm','kfh','proj','zefir','candle','kok','cube','plan','auto','bees','berries','green','cream','toniq'],
+           3:['proj2','golubika','klubnika','gribi','trutovik','slivy','travy','evodia','tofu','amela','bonbon','jarmarka','ikigai','mudraya','moyden','psiholog']};
+ function drawMap(){
+  var ids=MAPS[CURMAP], ymin=1e9, hmax=0;
+  nodes.forEach(function(n){ if(ids.indexOf(n.id)>=0 && n.y<ymin) ymin=n.y; });
+  nodes.forEach(function(n){ var vis=ids.indexOf(n.id)>=0; n.el.style.display=vis?'':'none';
+    if(vis){ var px=n.x, py=n.y-ymin+20;
+      if(CURMAP===2 && POS2[n.id]){ px=POS2[n.id][0]; py=POS2[n.id][1]; }
+      n.el.style.left=px+'px'; n.el.style.top=py+'px';
+      hmax=Math.max(hmax,py+(n.el.offsetHeight||110)); } });
+  var H=Math.max(420,hmax+60); mapH=H;
+  svg.innerHTML=''; svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 1250 '+H);
+  var P={};
+  nodes.forEach(function(n){ if(ids.indexOf(n.id)>=0) P[n.id]={x:n.el.offsetLeft,y:n.el.offsetTop,w:n.el.offsetWidth,h:n.el.offsetHeight,c:n.c}; });
+  var ns='http://www.w3.org/2000/svg';
+  links.forEach(function(e){ var a=e[0],b=e[1]; if(!P[a]||!P[b]) return; var A=P[a],B=P[b];
+    var p=document.createElementNS(ns,'path');
+    p.setAttribute('d','M'+(A.x+A.w/2)+' '+(A.y+A.h)+' V'+((A.y+A.h+B.y)/2)+' H'+(B.x+B.w/2)+' V'+B.y);
+    p.setAttribute('fill','none');p.setAttribute('stroke',A.c);p.setAttribute('stroke-width',1.6);p.setAttribute('opacity','.85');svg.appendChild(p); });
   fitMap();
- },60);
+ }
+ document.querySelectorAll('.mbtn').forEach(function(b){ b.addEventListener('click',function(){
+   document.querySelectorAll('.mbtn').forEach(function(x){x.classList.remove('on');});
+   b.classList.add('on'); CURMAP=parseInt(b.getAttribute('data-map'),10); hidePop(); drawMap(); }); });
+ setTimeout(function(){drawMap();},60);
  window.addEventListener('resize',fitMap);
 })();
 
