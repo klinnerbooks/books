@@ -168,8 +168,7 @@ const DEFAULT={
     {id:6,title:'Проверить 2-й слот памяти (Asus)',col:'soon',tag:'Техника',color:'#a25cff',done:false},
     {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false},
     {id:8,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false,links:[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}]},
-    {id:9,title:'Воскресенье 27.12: снять трафик eBay — UK, Канада, Австралия, Польша',col:'week',tag:'eBay',color:'#e27c3a',done:false},
-    {id:10,title:'Забрать лобзик из ремонта',col:'week',tag:'Дом',color:'#7c8cff',done:false}
+    {id:9,title:'Воскресенье 27.12: снять трафик eBay — UK, Канада, Австралия, Польша',col:'week',tag:'eBay',color:'#e27c3a',done:false}
   ],
   habits:[
     {id:0,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}},
@@ -491,9 +490,10 @@ function renderJournal(){
   var all=[];
   state.tasks.forEach(function(t){ all.push({t:t,st:t.done?'done':'open'}); });
   state.deleted.forEach(function(t){ all.push({t:t,st:'deleted'}); });
+  (state.doneLog||[]).forEach(function(t){ all.push({t:t,st:'done'}); });
   var cnt={all:all.length,open:0,done:0,deleted:0};
   all.forEach(function(x){ if(x.st!=='all') cnt[x.st]++; });
-  var doneD=state.tasks.filter(function(t){return t.done&&t.doneAt&&t.createdAt;}).map(function(t){return t.doneAt-t.createdAt;});
+  var doneD=state.tasks.filter(function(t){return t.done&&t.doneAt&&t.createdAt;}).concat((state.doneLog||[]).filter(function(t){return t.doneAt&&t.createdAt;})).map(function(t){return t.doneAt-t.createdAt;});
   var avg=doneD.length?doneD.reduce(function(a,b){return a+b;},0)/doneD.length:null;
   var f=document.getElementById('jfilters');
   if(f){
@@ -544,6 +544,24 @@ function renderJournal(){
   var _rk3=renderKanban; renderKanban=function(){ _rk3(); renderJournal(); };
   renderJournal();
 })();
+
+/* ---------- лобзик выполнен: запись в журнал ---------- */
+(function(){try{
+  var re=/лобзик/i;
+  state.deleted=state.deleted||[];
+  var idx=-1; state.deleted.forEach(function(t,k){ if(re.test(t.title||'')) idx=k; });
+  state.doneLog=state.doneLog||[];
+  if(idx>=0){
+    var t=state.deleted.splice(idx,1)[0];
+    if(!state.doneLog.some(function(x){return re.test(x.title||'');})){
+      state.doneLog.push({id:t.id,title:t.title,tag:t.tag||'Дом',col:'done',createdAt:t.createdAt||null,doneAt:Date.now(),done:true});
+    }
+    save();
+  }
+  var a=null; state.tasks.forEach(function(x){ if(re.test(x.title||'')&&!x.done) a=x; });
+  if(a){ a.done=true; a.doneAt=Date.now(); save(); }
+  if(idx>=0||a){ if(typeof renderKanban==='function') renderKanban(); if(typeof renderJournal==='function') renderJournal(); }
+}catch(e){}})();
 </script>
 </body>
 </html>
