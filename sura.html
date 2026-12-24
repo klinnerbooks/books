@@ -128,6 +128,10 @@
 <main>
   <section class="screen on" data-s="map"><h2>Карта целей</h2><div class="mapsnav"><button class="mbtn on" data-map="1">1 · Сейчас</button><button class="mbtn" data-map="2">2 · БелКлиннерГартен — основы бизнеса</button><button class="mbtn" data-map="3">3 · Направления</button></div><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="2080" viewBox="0 0 1250 2080"></svg></div></div>
     <div class="note">Клик по карточке — подсказка. Сверху три уровня карты: 1 — что нужно сейчас, 2 — БелКлиннерГартен (основы бизнеса), 3 — направления.</div></section>
+  <section class="screen" data-s="journal"><h2>Журнал заданий</h2>
+    <div class="jfilters" id="jfilters"></div>
+    <div id="journal"></div>
+    <div class="note">Каждое задание: когда поставлено, сколько шло, когда завершено. Выполненные и удалённые остаются здесь — чтобы через год видеть, что было сделано, и делать выводы. Журнал хранится в этом браузере; для резервной копии — «Бюро» → «Экспорт».</div></section>
   <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2>
     <div class="khead"><button class="pill" id="allTasks">&#128203; Все задания — дата и время</button></div>
     <div class="cols" id="cols"></div>
@@ -192,7 +196,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
 
 /* tabs */
-const TABS=[["map","Карта целей"],["kanban","Kanban"],["habits","Привычки"],["books","Книги"],["heat","Тепловая карта"],["dash","Бюро"]];
+const TABS=[["map","Карта целей"],["kanban","Kanban"],["journal","Журнал"],["habits","Привычки"],["books","Книги"],["heat","Тепловая карта"],["dash","Бюро"]];
 const tabsEl=document.getElementById('tabs');
 TABS.forEach(([k,t])=>{const b=document.createElement('button');b.className='tab'+(k==='map'?' on':'');b.textContent=t;
   b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -311,7 +315,7 @@ function renderKanban(){
         <button class="x" title="удалить">✕</button></div>
         <div class="bot"><span class="tag" style="background:${t.color||'#e27c3a'}">${esc(t.tag||'')}</span><i class="flag"></i></div>${(t.links&&t.links.length)?`<div class="kl">${t.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`;
       el.querySelector('input').onchange=e=>{t.done=e.target.checked;t.doneAt=t.done?Date.now():null;save();renderKanban();};
-      el.querySelector('.x').onclick=()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderKanban();};
+      el.querySelector('.x').onclick=()=>{state.deleted=state.deleted||[];state.deleted.push(Object.assign({},t,{deletedAt:Date.now()}));state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderKanban();};
       el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));};
       col.appendChild(el);
     });
@@ -472,6 +476,73 @@ renderKanban();renderHabits();
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') mask.classList.remove('on'); });
   var _rk=renderKanban; renderKanban=function(){ _rk(); label(); };
   label();
+})();
+
+/* ---------- ЖУРНАЛ ЗАДАНИЙ ---------- */
+var JFILTER='all';
+function jfP2(n){return String(n).padStart(2,'0');}
+function jfDT(ts){ if(!ts) return '—'; var d=new Date(ts); return jfP2(d.getDate())+'.'+jfP2(d.getMonth()+1)+'.'+d.getFullYear()+' '+jfP2(d.getHours())+':'+jfP2(d.getMinutes()); }
+function jfDUR(ms){ if(ms==null||isNaN(ms)||ms<0) return '—'; if(ms<60000) return 'меньше минуты'; var m=Math.round(ms/60000), d=Math.floor(m/1440), h=Math.floor((m%1440)/60), mm=m%60; var out=''; if(d) out+=d+' д '; if(h||d) out+=h+' ч '; if(mm||(!d&&!h)) out+=mm+' мин'; return out.trim(); }
+function jfCol(c){ return ({today:'Сегодня',week:'На этой неделе',soon:'Скоро'})[c]||'—'; }
+function jfMonth(ts){ var d=new Date(ts); var M=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']; return M[d.getMonth()]+' '+d.getFullYear(); }
+function renderJournal(){
+  var box=document.getElementById('journal'); if(!box) return;
+  state.deleted=state.deleted||[];
+  var all=[];
+  state.tasks.forEach(function(t){ all.push({t:t,st:t.done?'done':'open'}); });
+  state.deleted.forEach(function(t){ all.push({t:t,st:'deleted'}); });
+  var cnt={all:all.length,open:0,done:0,deleted:0};
+  all.forEach(function(x){ if(x.st!=='all') cnt[x.st]++; });
+  var doneD=state.tasks.filter(function(t){return t.done&&t.doneAt&&t.createdAt;}).map(function(t){return t.doneAt-t.createdAt;});
+  var avg=doneD.length?doneD.reduce(function(a,b){return a+b;},0)/doneD.length:null;
+  var f=document.getElementById('jfilters');
+  if(f){
+    f.innerHTML='';
+    [['all','Все'],['open','В работе'],['done','Выполненные'],['deleted','Удалённые']].forEach(function(x){
+      var b=document.createElement('button'); b.className='jchip'+(JFILTER===x[0]?' on':''); b.textContent=x[1]+' ('+cnt[x[0]]+')';
+      b.onclick=function(){ JFILTER=x[0]; renderJournal(); };
+      f.appendChild(b);
+    });
+  }
+  var list=all.filter(function(x){ return JFILTER==='all'||x.st===JFILTER; });
+  var top='<div class="jsum">'
+    +'<div class="jc"><b>'+cnt.all+'</b><span>всего заданий</span></div>'
+    +'<div class="jc"><b>'+cnt.done+'</b><span>выполнено</span></div>'
+    +'<div class="jc"><b>'+cnt.open+'</b><span>в работе</span></div>'
+    +'<div class="jc"><b>'+(avg==null?'—':jfDUR(avg))+'</b><span>среднее время выполнения</span></div>'
+    +'</div>';
+  if(!list.length){ box.innerHTML=top+'<div class="jempty">Записей пока нет</div>'; return; }
+  var groups={};
+  list.forEach(function(x){ var ts=x.t.createdAt||x.t.doneAt||x.t.deletedAt||0; var k=ts?jfMonth(ts):'Дата не записана'; (groups[k]=groups[k]||[]).push(x); });
+  var keys=Object.keys(groups).sort(function(a,b){
+    if(a==='Дата не записана') return 1; if(b==='Дата не записана') return -1;
+    var ta=groups[a][0].t.createdAt||0, tb=groups[b][0].t.createdAt||0; return tb-ta;
+  });
+  var html=top;
+  keys.forEach(function(k){
+    var arr=groups[k].sort(function(a,b){ return (b.t.createdAt||0)-(a.t.createdAt||0); });
+    var dn=arr.filter(function(x){return x.st==='done';}).length;
+    html+='<div class="jmonth"><div class="jmh">'+k+'<span>записей: '+arr.length+(dn?' · выполнено: '+dn:'')+'</span></div>';
+    arr.forEach(function(x){
+      var t=x.t;
+      var icon=x.st==='done'?'&#10003;':(x.st==='deleted'?'&#10005;':'&#9675;');
+      var meta='Поставлено: <b>'+jfDT(t.createdAt)+'</b>';
+      if(x.st==='done'){ meta+=' · выполнено: <b>'+jfDT(t.doneAt)+'</b>'; if(t.createdAt&&t.doneAt){ meta+=' · длилось: <b>'+jfDUR(t.doneAt-t.createdAt)+'</b>'; } }
+      else if(x.st==='deleted'){ meta+=' · удалено: <b>'+jfDT(t.deletedAt)+'</b>'; if(t.createdAt&&t.deletedAt){ meta+=' · в списке было: '+jfDUR(t.deletedAt-t.createdAt); } }
+      else { meta+=' · идёт уже: <b>'+jfDUR(t.createdAt?Date.now()-t.createdAt:null)+'</b> · колонка «'+jfCol(t.col)+'»'; }
+      html+='<div class="jrow '+x.st+'"><span class="ji">'+icon+'</span><div class="jb"><div class="jt">'+esc(t.title)+'</div><div class="jm">'+meta+(t.tag?' · <span class="jtag">'+esc(t.tag)+'</span>':'')+'</div></div></div>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+}
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.jfilters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.jchip{background:#1b1b30;border:1px solid #30304f;color:#b9b9d8;border-radius:9px;padding:6px 12px;font-size:12.5px;cursor:pointer}.jchip.on{background:#2c48ff;border-color:#2c48ff;color:#fff}.jsum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}.jc{background:#1a1a2e;border:1px solid #2c2c48;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.jc b{font-size:19px;color:#f0f0fb}.jc span{font-size:11.5px;color:#8b8bb4}.jmonth{margin:0 0 18px}.jmh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:#e6e6f8;padding:8px 0;border-bottom:1px solid #2c2c48}.jmh span{font-size:11.5px;color:#8b8bb4;font-weight:400}.jrow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #20203a}.jrow .ji{width:20px;text-align:center;color:#7d7da4}.jrow.done .ji{color:#57d38c}.jrow.deleted .ji{color:#e2534b}.jrow .jb{flex:1}.jrow .jt{font-size:13.5px;color:#eaeaF7;line-height:1.35}.jrow.done .jt{color:#9a9ac0}.jrow.deleted .jt{color:#8b8bb0;text-decoration:line-through}.jrow .jm{font-size:12px;color:#9696c0;margin-top:4px;line-height:1.55}.jrow .jm b{color:#d6d6ef}.jtag{background:#232344;color:#a9a9d2;border-radius:5px;padding:1px 6px;font-size:11px}.jempty{color:#8b8bb4;font-size:13px}@media(max-width:720px){.jsum{grid-template-columns:repeat(2,1fr)}}';
+  document.head.appendChild(st);
+  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click', function(){ renderJournal(); }); });
+  var _rk3=renderKanban; renderKanban=function(){ _rk3(); renderJournal(); };
+  renderJournal();
 })();
 </script>
 </body>
