@@ -128,7 +128,9 @@
 <main>
   <section class="screen on" data-s="map"><h2>Карта целей</h2><div class="mapsnav"><button class="mbtn on" data-map="1">1 · Сейчас</button><button class="mbtn" data-map="2">2 · БелКлиннерГартен — основы бизнеса</button><button class="mbtn" data-map="3">3 · Направления</button></div><div id="map"><div id="mapInner"><svg id="wires" width="1250" height="2080" viewBox="0 0 1250 2080"></svg></div></div>
     <div class="note">Клик по карточке — подсказка. Сверху три уровня карты: 1 — что нужно сейчас, 2 — БелКлиннерГартен (основы бизнеса), 3 — направления.</div></section>
-  <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2><div class="cols" id="cols"></div>
+  <section class="screen" data-s="kanban"><h2>Задачи — Kanban</h2>
+    <div class="khead"><button class="pill" id="allTasks">&#128203; Все задания — дата и время</button></div>
+    <div class="cols" id="cols"></div>
     <div class="note">Чекбокс — выполнено. «+ Добавить задачу» — новая карточка. Карточки можно перетаскивать между колонками.</div></section>
   <section class="screen" data-s="habits"><h2>Привычки</h2>
     <div style="margin-bottom:10px"><button class="pill" id="addHabit">+ Добавить привычку</button></div>
@@ -162,8 +164,7 @@ const DEFAULT={
     {id:6,title:'Проверить 2-й слот памяти (Asus)',col:'soon',tag:'Техника',color:'#a25cff',done:false},
     {id:7,title:'Перезапустить витрину после публикаций',col:'soon',tag:'Витрина',color:'#a25cff',done:false},
     {id:8,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false,links:[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}]},
-    {id:9,title:'Воскресенье 27.12: снять трафик eBay — UK, Канада, Австралия, Польша',col:'week',tag:'eBay',color:'#e27c3a',done:false},
-    {id:10,title:'Забрать лобзик из ремонта',col:'week',tag:'Дом',color:'#7c8cff',done:false}
+    {id:9,title:'Воскресенье 27.12: снять трафик eBay — UK, Канада, Австралия, Польша',col:'week',tag:'eBay',color:'#e27c3a',done:false}
   ],
   habits:[
     {id:0,name:'Три благодарности',time:'07:07',days:'Каждый день',streak:0,color:'#a25cff',hint:'Алла рядом · тело, что ещё тянет стройку · крыша и хлеб',log:{}},
@@ -183,8 +184,7 @@ let state=load();
 (function(){try{var ch=false;state.habits.forEach(function(x){if(x.name==='Ходьба'){x.name='Nordic Walking';x.hint='с палками — палки купить';ch=true;}});if(ch)save();}catch(e){}})();
 (function(){try{if(!state.habits.some(function(x){return x.name==='Растяжка';})){state.habits.push({id:Date.now()+2,name:'Растяжка',time:'07:00–07:20',days:'Каждый день',streak:0,color:'#e2534b',hint:'для гибкости',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Скакалка';})){state.habits.push({id:Date.now()+3,name:'Скакалка',time:'07:30–07:40',days:'Вт, Чт, Сб',streak:0,color:'#e28a3a',hint:'скакалка есть — учиться',log:{}});save();}if(!state.habits.some(function(x){return x.name==='Ползание';})){state.habits.push({id:Date.now()+4,name:'Ползание',time:'07:20–07:30',days:'Каждый день',streak:0,color:'#3fae4f',hint:'на четвереньках — для спины и гибкости',log:{}});save();}}catch(e){}})();
 (function(){try{var _pl=state.tasks.filter(function(t){return (t.title||'').indexOf('Nordic Walking')>=0;});if(!_pl.length){state.tasks.push({id:Date.now()+9,title:'Купить палки Nordic Walking (135–140 см)',col:'week',tag:'Здоровье',color:'#3fae4f',done:false,links:[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}]});save();}else{_pl.forEach(function(t){if(!t.links||!t.links.length){t.links=[{t:'G-DS3-С 115–140 см (2 секции)',u:'https://snabbelzdrav.by/catalog/palki-dlya-skandinavskoj-hodby-g-ds3-s-115-140-sm'},{t:'Espado ENW-004 75 BYN',u:'https://www.21vek.by/nordic_walking_equipment/enw004_espado_01.html'},{t:'Tramp Impulse 70 BYN',u:'https://tramp.by/tramp-palki-dlya-skandinavskoj-xodbyi-impulse-sinie.html'},{t:'Indigo SL-1-3 79 BYN',u:'https://www.21vek.by/nordic_walking_equipment/sl13_indigo.html'},{t:'Berger 44 BYN',u:'https://www.21vek.by/nordic_walking_equipment/travelpacemakerbtp25np301_berger_9721037.html'},{t:'RoadLike Base 104 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Base-4985593.html'},{t:'RoadLike Compact 129 BYN',u:'https://1k.by/sport/sportingequipment-trackingsticks/roadlike/RoadLike_Compact-4985599.html'}];save();}});}}catch(e){}})();
-(function(){try{if(!state.tasks.some(function(t){return (t.title||'').indexOf('снять трафик')>=0;})){state.tasks.push({id:Date.now()+11,title:'Воскресенье 27.12: снять трафик eBay — UK, Канада, Австралия, Польша',col:'week',tag:'eBay',color:'#e27c3a',done:false});save();}}catch(e){}})();
-(function(){try{if(!state.tasks.some(function(t){return (t.title||'').indexOf('лобзик')>=0;})){state.tasks.push({id:Date.now()+12,title:'Забрать лобзик из ремонта',col:'week',tag:'Дом',color:'#7c8cff',done:false});save();}}catch(e){}})();
+(function(){try{var ch=false;state.tasks.forEach(function(t){if(!t.createdAt){t.createdAt=(typeof t.id==='number'&&t.id>1500000000000)?t.id:null;ch=true;}if(!t.movedAt){t.movedAt=t.createdAt;ch=true;}});if(ch)save();}catch(e){}})();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.habits)return s;}catch(e){}return JSON.parse(JSON.stringify(DEFAULT));}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600);}
@@ -308,7 +308,7 @@ function renderKanban(){
       el.innerHTML=`<div class="top"><span class="chip">ЦЕЛИ</span><input type="checkbox" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span>
         <button class="x" title="удалить">✕</button></div>
         <div class="bot"><span class="tag" style="background:${t.color||'#e27c3a'}">${esc(t.tag||'')}</span><i class="flag"></i></div>${(t.links&&t.links.length)?`<div class="kl">${t.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`:''}`;
-      el.querySelector('input').onchange=e=>{t.done=e.target.checked;save();renderKanban();};
+      el.querySelector('input').onchange=e=>{t.done=e.target.checked;t.doneAt=t.done?Date.now():null;save();renderKanban();};
       el.querySelector('.x').onclick=()=>{state.tasks=state.tasks.filter(x=>x.id!==t.id);save();renderKanban();};
       el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));};
       col.appendChild(el);
@@ -317,7 +317,7 @@ function renderKanban(){
     col.ondragover=e=>{e.preventDefault();col.classList.add('dragover');};
     col.ondragleave=()=>col.classList.remove('dragover');
     col.ondrop=e=>{e.preventDefault();col.classList.remove('dragover');const id=Number(e.dataTransfer.getData('text/plain'));
-      const t=state.tasks.find(x=>x.id===id);if(t){t.col=key;save();renderKanban();}};
+      const t=state.tasks.find(x=>x.id===id);if(t&&t.col!==key){t.col=key;t.movedAt=Date.now();save();renderKanban();}};
     box.appendChild(col);
   });
   box.querySelectorAll('[data-add]').forEach(s=>s.onclick=()=>addTask(s.dataset.add));
@@ -325,7 +325,7 @@ function renderKanban(){
 function addTask(col){const title=prompt('Что сделать?');if(!title)return;
   const tag=prompt('Проект/метка (например: eBay, Сура, Техника):','Общее')||'Общее';
   const colors={'eBay':'#e27c3a','eBay PL':'#e27c3a','Сура':'#2c48ff','Техника':'#3fae4f','Витрина':'#a25cff'};
-  state.tasks.push({id:Date.now(),title:title.trim(),col:col,tag:tag,color:colors[tag]||'#e27c3a',done:false});
+  state.tasks.push({id:Date.now(),title:title.trim(),col:col,tag:tag,color:colors[tag]||'#e27c3a',done:false,createdAt:Date.now(),movedAt:Date.now(),doneAt:null});
   save();renderKanban();toast('Задача добавлена');}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -431,6 +431,46 @@ renderBooks();
 /* init */
 renderKanban();renderHabits();
 {const h0=location.hash.slice(1);const hi=TABS.findIndex(t=>t[0]===h0);if(hi>=0)tabsEl.children[hi].click();}
+
+/* ---------- ALL TASKS: дата и время ---------- */
+(function(){
+  var btn=document.getElementById('allTasks'); if(!btn) return;
+  var st=document.createElement('style');
+  st.textContent='.khead{margin:0 0 12px}#tmask{position:fixed;inset:0;background:rgba(5,5,16,.78);display:none;z-index:9000;align-items:flex-start;justify-content:center;padding:36px 14px;overflow:auto}#tmask.on{display:flex}#tbox{background:#15152a;border:1px solid #34345a;border-radius:14px;padding:18px 20px;max-width:860px;width:100%;color:#e9e9f7;font-size:13.5px;box-shadow:0 18px 60px rgba(0,0,0,.5)}#tbox h3{margin:0 0 2px;font-size:18px}#tbox .tsum{color:#8f8fb8;font-size:12.5px;margin:0 0 10px}#tbox .trow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #26263f}#tbox .trow .n{min-width:24px;color:#6b6b93;font-size:12.5px;padding-top:2px}#tbox .trow .b{flex:1}#tbox .trow .ti{font-weight:600;color:#f2f2fc;line-height:1.35}#tbox .trow .me{color:#9c9cc6;font-size:12.5px;margin-top:4px;line-height:1.6}#tbox .trow .me b{color:#d8d8f0;font-weight:600}#tbox .trow .st{font-size:11.5px;border-radius:6px;padding:2px 8px;background:#232344;color:#a9a9d2;white-space:nowrap}#tbox .trow.done .ti{text-decoration:line-through;color:#7e7ea2}#tbox .trow .st.today{background:#213e33;color:#7ee2b0}#tbox .tclose{float:right;background:#232344;border:1px solid #34345a;color:#cfcfe8;border-radius:8px;padding:4px 11px;cursor:pointer;font-size:13px}#tbox .tclose:hover{background:#2e2e55}';
+  document.head.appendChild(st);
+  var mask=document.createElement('div'); mask.id='tmask';
+  mask.innerHTML='<div id="tbox"><button class="tclose">✕ Закрыть</button><h3>&#128203; Все задания на Kanban</h3><div class="tsum" id="tsum"></div><div id="tlist"></div></div>';
+  document.body.appendChild(mask);
+  mask.addEventListener('click',function(e){ if(e.target===mask) mask.classList.remove('on'); });
+  mask.querySelector('.tclose').onclick=function(){ mask.classList.remove('on'); };
+  function p2(n){return String(n).padStart(2,'0');}
+  function fmtDT(ts){ if(!ts) return '—'; var d=new Date(ts); return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+  function fmtDUR(ms){ if(ms==null||isNaN(ms)||ms<0) return ''; if(ms<60000) return 'меньше минуты'; var m=Math.round(ms/60000), d=Math.floor(m/1440), h=Math.floor((m%1440)/60), mm=m%60; var out=''; if(d) out+=d+' д '; if(h||d) out+=h+' ч '; if(mm||(!d&&!h)) out+=mm+' мин'; return out.trim(); }
+  function render(){
+    var order=['today','week','soon'], names={today:'Сегодня',week:'На этой неделе',soon:'Скоро'};
+    var ts=state.tasks.slice().sort(function(a,b){ var x=order.indexOf(a.col), y=order.indexOf(b.col); if(x!==y) return x-y; return (a.createdAt||0)-(b.createdAt||0); });
+    var total=ts.length, open=ts.filter(function(t){return !t.done;}).length;
+    document.getElementById('tsum').textContent='Всего заданий: '+total+' · открытых: '+open+' · выполненных: '+(total-open);
+    var html='';
+    ts.forEach(function(t,i){
+      var line='Создано: <b>'+fmtDT(t.createdAt)+'</b>';
+      if(t.movedAt && t.createdAt && t.movedAt-t.createdAt>60000) line+=' · в колонке «'+names[t.col]+'» с <b>'+fmtDT(t.movedAt)+'</b>';
+      if(t.done){
+        if(t.doneAt) line+=' · выполнено: <b>'+fmtDT(t.doneAt)+'</b>'+(t.createdAt?' (за '+fmtDUR(t.doneAt-t.createdAt)+')':'');
+        else line+=' · <b>выполнено</b>';
+      } else if(t.createdAt){
+        line+=(t.col==='today'?' · в работе: <b>':' · в списке: <b>')+fmtDUR(Date.now()-t.createdAt)+'</b>';
+      }
+      html+='<div class="trow'+(t.done?' done':'')+'"><span class="n">'+(i+1)+'.</span><div class="b"><div class="ti">'+esc(t.title)+'</div><div class="me">'+line+'</div></div><span class="st'+(t.col==='today'?' today':'')+'">'+names[t.col]+'</span></div>';
+    });
+    document.getElementById('tlist').innerHTML=html||'<div style="color:#8f8fb8">Заданий нет</div>';
+  }
+  function label(){ var n=state.tasks.filter(function(t){return !t.done;}).length; btn.innerHTML='&#128203; Все задания — дата и время ('+n+')'; }
+  btn.onclick=function(){ render(); mask.classList.add('on'); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') mask.classList.remove('on'); });
+  var _rk=renderKanban; renderKanban=function(){ _rk(); label(); };
+  label();
+})();
 </script>
 </body>
 </html>
