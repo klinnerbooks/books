@@ -93,7 +93,7 @@
   .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
   .st{font-size:10px;padding:1px 6px;border-radius:5px;margin-left:6px;white-space:nowrap}
   .st-ok{background:#1f5c33;color:#9fe6b5}
-  .st-sale{background:#7a4a12;color:#ffd08a}
+  .st-sale{background:linear-gradient(90deg,#ff9a2e,#ff6a00);color:#1a0d00;font-weight:700;box-shadow:0 0 8px rgba(255,122,26,.55)}
   .st-off{background:#5a2626;color:#ffb0a8}
   .search{width:360px;max-width:100%;background:#12121a;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px;outline:none}
   .book{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #1e1e2c;font-size:13px}
@@ -430,7 +430,7 @@ function renderBooks(){
   const items=BOOKS.filter(b=>(!q||b.t.toLowerCase().includes(q)||(b.i||'').includes(q))&&(!cat||b.c===cat));
   const sumG=items.reduce((s,b)=>s+(b.g||0),0), sumY=items.reduce((s,b)=>s+(b.y||0),0);
   document.getElementById('bookCount').textContent='Показано: '+items.length+' из '+BOOKS.length+' книг (витрина) · прибыль по показанным: £'+sumG.toFixed(2)+' / '+sumY.toFixed(2)+' Br';
-  list.innerHTML=items.map(b=>`<div class="book"><span class="bt">${esc(b.t)}${b.pr?'<span class="st st-sale">акция</span>':''}${b.s==='active'?'':'<span class="st st-off">снят</span>'}</span><span class="bc">${esc(b.c||'')}</span><span class="ba">${esc(b.a||'')}</span><span class="bp">£${b.p}</span><span class="bpf">${b.g===null?'—':'£'+b.g+' · '+b.y+' Br'}</span><span class="st st-ok">активен</span><a href="https://www.ebay.co.uk/itm/${b.id}" target="_blank">eBay ↗</a></div>`).join('');
+  list.innerHTML=items.map(b=>{const sm=b.t.match(/SALE\s*-(\d+)\s*%/);const ttl=b.t.replace(/\s*SALE\s*-\d+\s*%/,'');return `<div class="book"><span class="bt">${esc(ttl)}${sm?'<span class="st st-sale">АКЦИЯ \u2212'+sm[1]+'%</span>':''}${b.s==='active'?'':'<span class="st st-off">снят</span>'}</span><span class="bc">${esc(b.c||'')}</span><span class="ba">${esc(b.a||'')}</span><span class="bp">£${b.p}</span><span class="bpf">${b.g===null?'—':'£'+b.g+' · '+b.y+' Br'}</span><span class="st st-ok">активен</span><a href="https://www.ebay.co.uk/itm/${b.id}" target="_blank">eBay ↗</a></div>`}).join('');
 }
 document.getElementById('bookSearch').oninput=renderBooks;
 document.getElementById('bookCat').onchange=renderBooks;
