@@ -324,6 +324,76 @@
   "cat": "Детям"
  },
  {
+  "title": "Маленький принц большой формат Антуан де Сент-Экзюпери Russian Book SALE -15%",
+  "price": 39.99,
+  "market": "GBP",
+  "id": "138037996441",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMjc4/z/z-kAAeSwHoprM1iR/$_57.JPG?set_id=8800005007",
+  "isbn": "9785041072629",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 89.99"
+  ],
+  "cat": "Детям"
+ },
+ {
+  "title": "Маленький принц подарочное Антуан де Сент-Экзюпери Russian Book SALE -15%",
+  "price": 47.99,
+  "market": "GBP",
+  "id": "138037996767",
+  "img": "https://i.ebayimg.com/00/s/MTU5M1gxNjAw/z/a8sAAeSwRwdrM1jV/$_57.JPG?set_id=8800005007",
+  "isbn": "9785042175848",
+  "npics": 2,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 104.99"
+  ],
+  "cat": "Детям"
+ },
+ {
+  "title": "Маленький принц Пройетти, Эксмо Антуан де Сент-Экзюпери Russian Book SALE -15%",
+  "price": 34.99,
+  "market": "GBP",
+  "id": "138037997048",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTE1/z/zgoAAeSwmhRrM1j4/$_57.JPG?set_id=8800005007",
+  "isbn": "9785041582791",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 69.99"
+  ],
+  "cat": "Детям"
+ },
+ {
+  "title": "Маленький принц Ха Чанг, МИФ Антуан де Сент-Экзюпери Russian Book SALE -15%",
+  "price": 34.99,
+  "market": "GBP",
+  "id": "138037995765",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMjMy/z/9HgAAeSwmLNrM1gp/$_57.JPG?set_id=8800005007",
+  "isbn": "9785002503810",
+  "npics": 8,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 74.99"
+  ],
+  "cat": "Детям"
+ },
+ {
+  "title": "Маленький принц. Цитадель 2025 Антуан де Сент-Экзюпери Russian Book SALE -15%",
+  "price": 32.99,
+  "market": "GBP",
+  "id": "138037997688",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMTY4/z/b18AAeSwD9drM1ka/$_57.JPG?set_id=8800005007",
+  "isbn": "9785042220128",
+  "npics": 10,
+  "binding": "мягкая обложка",
+  "also": [
+   "CAD 66.99"
+  ],
+  "cat": "Детям"
+ },
+ {
   "title": "Манюня Наринэ Абгарян",
   "price": 23.49,
   "market": "GBP",
@@ -390,7 +460,8 @@
   "npics": 20,
   "binding": "мягкая обложка",
   "also": [
-   "CAD 28.99"
+   "CAD 28.99",
+   "PLN 79.99"
   ],
   "cat": "Другое"
  },
@@ -609,6 +680,17 @@
    "CAD 37.99"
   ],
   "cat": "Классика"
+ },
+ {
+  "title": "Фёдор Достоевский Идиот",
+  "price": 88.99,
+  "market": "PLN",
+  "id": "138031570634",
+  "img": "https://i.ebayimg.com/00/s/MTYwMFgxMDI0/z/ImMAAeSwPjtrL0n9/$_1.JPG?set_id=8800005007",
+  "isbn": "9785389047303",
+  "npics": 23,
+  "binding": "мягкая обложка",
+  "cat": "Другое"
  },
  {
   "title": "Хоббит Джон Рональд Руэл Толкин",
