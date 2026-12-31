@@ -180,6 +180,15 @@
   .wlist{list-style:none;margin:0;padding:0}
   .wtask{display:block}
   .wtask .steps{margin:6px 0 4px 22px}
+
+  /* ── Где мы находимся (диаграмма) ── */
+  .prog{margin:4px 0 20px}
+  .prow{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13.5px}
+  .plabel{flex:0 0 150px;color:#c8d4e0}
+  .pbar{flex:1;height:14px;border-radius:8px;border:1px solid #3c4a57;background:#0d1218;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--acid)}
+  .ppct{flex:0 0 auto;color:var(--acid);font-size:13px}
+  @media (max-width:560px){ .plabel{flex:0 0 110px;font-size:12px} .ppct{font-size:12px} }
 </style>
 </head>
 <body>
@@ -432,6 +441,7 @@ function renderGoal() {
       ${usedRow}
       ${popBtn}
 
+      ${isLed ? progressBlock() : ""}
       ${isLed ? ledgerHtml : kopilkaHtml}
     </div>`;
 }
@@ -780,6 +790,41 @@ function addWstep(i, j) {
 function toggleWstep(i, j, k) { const sp = wsteps(wplanState().weeks[i].items[j])[k]; sp.done = !sp.done; save(); renderWplan(); }
 function delWstep(i, j, k) { wsteps(wplanState().weeks[i].items[j]).splice(k, 1); save(); renderWplan(); }
 function delWplan(i, j) { wplanState().weeks[i].items.splice(j, 1); save(); renderWplan(); }
+
+
+function progressBlock() {
+  const st = gstate("ebay");
+  const inc = st.ledger.filter(x => x.type === "sale").reduce((a, e) => a + e.amount, 0);
+  const exp = st.ledger.filter(x => x.type !== "sale").reduce((a, e) => a + e.amount, 0);
+  const sum = inc - exp;
+  const money = st.goal > 0 ? Math.round(sum / st.goal * 100) : 0;
+
+  const pl = planState(), wp = wplanState();
+  const pTot = pl.items.length, pDone = pl.items.filter(x => x.done).length;
+  let pS = 0, pSD = 0;
+  pl.items.forEach(it => (it.steps || []).forEach(s => { pS++; if (s.done) pSD++; }));
+  let wTot = 0, wDone = 0, wS = 0, wSD = 0;
+  wp.weeks.forEach(w => w.items.forEach(it => { wTot++; if (it.done) wDone++;
+    (it.steps || []).forEach(s => { wS++; if (s.done) wSD++; }); }));
+
+  const pctOf = (d, t) => t ? Math.round(d / t * 100) : 0;
+  const pPct = pctOf(pDone, pTot), wPct = pctOf(wDone, wTot);
+  const overall = Math.round((Math.max(0, money) + pPct + wPct) / 3);
+
+  const bar = (label, pct, right) => `
+    <div class="prow"><span class="plabel">${label}</span>
+      <div class="pbar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>
+      <b class="ppct">${right}</b></div>`;
+
+  return `
+    <h2 class="sec">📊 ГДЕ МЫ НАХОДИМСЯ</h2>
+    <div class="prog">
+      ${bar("💰 Деньги eBay", money, (money < 0 ? "−" + Math.abs(money) : money) + " % от цели")}
+      ${bar("🧭 ЧТО ДЕЛАТЬ", pPct, pDone + " / " + pTot + " · шаги " + pSD + " / " + pS)}
+      ${bar("📅 ПЛАН eBay", wPct, wDone + " / " + wTot + " · шаги " + wSD + " / " + wS)}
+      ${bar("🎯 ОБЩИЙ ПРОГРЕСС", overall, overall + " %")}
+    </div>`;
+}
 
 function openPop(id) {
   const g = GOALS.find(x => x.id === id);
