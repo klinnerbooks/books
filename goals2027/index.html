@@ -443,6 +443,7 @@ function renderGoal() {
 
       ${isLed ? progressBlock() : ""}
       ${isLed ? ledgerHtml : kopilkaHtml}
+      ${isLed ? downloadsBlock() : ""}
     </div>`;
 }
 
@@ -827,6 +828,45 @@ function progressBlock() {
     <div class="hint">📊 <a href="https://klinnerbooks.github.io/books/reyting_knig.html" target="_blank" rel="noopener" style="color:var(--acid)">Рейтинг книг по неделям — открыть</a> · <a href="https://klinnerbooks.github.io/books/docs/reyting_knig_po_nedelyam.xlsx" target="_blank" rel="noopener" style="color:var(--muted)">скачать xlsx</a></div>`;
 }
 
+
+/* ═════════ 📥 ВЫГРУЗКИ — ЧТО СКАЧАТЬ ═════════ */
+const DL_DEFAULT = [
+  { title: "ср 01.01 — за месяц (декабрь)", items: ["Verkäufer-Cockpit PDF (декабрь) → ebay Abrechunung", "Скриншот DeepSeek Platform (декабрь)", "Listing quality report (5 стран) → 01_Quality"] },
+  { title: "вс 03.01", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 10.01", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 17.01", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 24.01", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 31.01", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "пн 01.02 — за месяц (январь)", items: ["Verkäufer-Cockpit PDF (январь) → ebay Abrechunung", "Скриншот DeepSeek Platform (январь)", "Listing quality report (5 стран) → 01_Quality"] },
+  { title: "вс 07.02", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 14.02", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 21.02", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+  { title: "вс 28.02", items: ["Трафик UK → 02_Traffic", "Трафик Канада → 02_Traffic", "Трафик Австралия → 02_Traffic", "Трафик Польша → 02_Traffic", "Трафик Германия → 02_Traffic", "Проданные (Orders/Sold) → 03_Sales"] },
+];
+function dlState() {
+  if (!S.dl) S.dl = { seeded: false, weeks: [] };
+  if (!S.dl.weeks) S.dl.weeks = [];
+  return S.dl;
+}
+function downloadsBlock() {
+  const d = dlState();
+  let html = "";
+  d.weeks.forEach((wk, i) => {
+    let its = "";
+    wk.items.forEach((it, j) => {
+      its += `<li class="step ${it.done ? "done" : ""}">
+        <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleDl(${i},${j})"><span>${escPlan(it.text)}</span></label></li>`;
+    });
+    const left = wk.items.filter(x => !x.done).length;
+    html += `<div class="week"><div class="week-h">${escPlan(wk.title)} ${left === 0 ? "✅" : "· осталось " + left}</div><ul class="steps">${its}</ul></div>`;
+  });
+  return `
+    <h2 class="sec">📥 ВЫГРУЗКИ — ЧТО СКАЧАТЬ</h2>
+    <div class="hint" style="margin:0 0 10px">Трафик: Seller Hub → Performance → Traffic → Download (CSV) → Reports_eBay / &lt;Страна&gt; / 02_Traffic · Проданные: Orders → Export → 03_Sales</div>
+    ${html}`;
+}
+function toggleDl(i, j) { const it = dlState().weeks[i].items[j]; it.done = !it.done; save(); renderGoal(); }
+
 function openPop(id) {
   const g = GOALS.find(x => x.id === id);
   document.getElementById("ovTitle").textContent = g.popup.title;
@@ -946,6 +986,15 @@ migrateLedger();
   }
   w.weeks.forEach(wk => wk.items.forEach(it => wsteps(it)));
   save();
+})();
+
+(function seedDl() {
+  const d = dlState();
+  if (!d.seeded) {
+    d.seeded = true;
+    if (!d.weeks.length) d.weeks = DL_DEFAULT.map(x => ({ title: x.title, items: x.items.map(t => ({ text: t, done: false })) }));
+    save();
+  }
 })();
 
 renderTabs();
