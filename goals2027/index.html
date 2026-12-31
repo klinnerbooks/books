@@ -350,7 +350,7 @@ function renderGoal() {
       <thead><tr><th>Дата</th><th>За что</th><th>Сумма</th><th>Тип</th></tr></thead>
       <tbody>${ledRows}</tbody>
     </table>
-    <div class="ledger-total">Доходы +${fmt(inc)} € · Расходы −${fmt(exp)} € ·
+    <div class="ledger-total">Доходы +${fmt(inc)} € · Расходы −${fmt(exp)} € · на 31.12 ·
       <b>Чистыми ${sum < 0 ? "−" : ""}${fmt(Math.abs(sum))} €</b></div>`;
 
   const kopilkaHtml = `
@@ -475,6 +475,17 @@ migrateLedger();
     });
     save();
   }
+})();
+
+(function fixSeedDates() {
+  const st = gstate("ebay");
+  let ch = false;
+  st.ledger.forEach(e => {
+    if ((e.seed === "dec_fees_2026" || e.seed === "dec_tokens_2026") && e.date !== "31.12") {
+      e.date = "31.12"; ch = true;
+    }
+  });
+  if (ch) save();
 })();
 
 renderTabs();
