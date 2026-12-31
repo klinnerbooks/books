@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Цели 2027 — ПК 2× RTX 3060</title>
+<title>Цели 2027</title>
 <style>
   :root{
     --acid:#ccff00;
     --acid2:#7cff00;
-    --pink:#ff2d95;
     --bg:#05070a;
     --panel:#0d1218;
     --muted:#8b98a8;
@@ -19,27 +18,39 @@
        font-family:Arial,Helvetica,sans-serif;line-height:1.45;padding:18px 14px 60px}
   .wrap{max-width:1000px;margin:0 auto}
 
-  /* Кислотный мигающий заголовок */
   .head{
     text-align:center;margin:0 0 6px;font-weight:900;letter-spacing:2px;
-    font-size:clamp(26px,6vw,56px);
-    color:var(--acid);
+    font-size:clamp(26px,6vw,56px);color:var(--acid);
     text-shadow:0 0 8px var(--acid),0 0 28px var(--acid2),0 0 60px rgba(204,255,0,.6);
     animation:blink 1.1s steps(1,end) infinite alternate;
   }
   @keyframes blink{
-    0%   {opacity:1;filter:brightness(1.25)}
-    50%  {opacity:.55;filter:brightness(.8)}
-    100% {opacity:1;filter:brightness(1.4)}
+    0%{opacity:1;filter:brightness(1.25)}
+    50%{opacity:.55;filter:brightness(.8)}
+    100%{opacity:1;filter:brightness(1.4)}
   }
   .sub{text-align:center;color:var(--acid);font-weight:700;letter-spacing:1.5px;
-       margin:0 0 22px;font-size:clamp(13px,3vw,18px)}
+       margin:0 0 18px;font-size:clamp(13px,3vw,18px)}
+
+  /* Кнопки-цели */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+  .tab{padding:11px 15px;border-radius:12px;border:2px solid var(--acid);background:#0a0f08;
+       color:var(--acid);font-weight:900;font-size:14px;cursor:pointer;letter-spacing:.3px;
+       font-family:inherit}
+  .tab:hover{background:#131b0a}
+  .tab.on{background:var(--acid);color:#000;box-shadow:0 0 20px rgba(204,255,0,.65)}
 
   .card{background:var(--panel);border:2px solid var(--acid);
         box-shadow:0 0 18px rgba(204,255,0,.35),inset 0 0 40px rgba(204,255,0,.05);
         border-radius:18px;padding:18px 18px 22px;margin:0 0 20px}
   .goal-name{font-size:clamp(18px,3.6vw,26px);font-weight:800;margin:0 0 4px}
-  .goal-note{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .goal-note{color:var(--muted);font-size:14px;margin:0 0 16px}
+
+  .goal-edit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;
+             font-size:13px;color:var(--muted)}
+  .gin{width:110px;padding:7px 9px;border-radius:9px;border:1px solid #3c4a57;
+       background:#0d1218;color:var(--text);font-size:15px;font-weight:800}
+  .gin:focus{outline:2px solid var(--acid);border-color:var(--acid)}
 
   /* Батарейка */
   .battery-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
@@ -50,8 +61,7 @@
                  background:var(--acid);border-radius:0 6px 6px 0}
   .battery-fill{height:100%;border-radius:8px;width:0%;
                 background:linear-gradient(90deg,var(--acid2),var(--acid) 60%,#eeff88);
-                box-shadow:0 0 22px var(--acid);
-                transition:width .8s ease}
+                box-shadow:0 0 22px var(--acid);transition:width .8s ease}
   .battery-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
                font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 10px #000,0 0 24px #000;
                letter-spacing:1px}
@@ -76,7 +86,7 @@
   /* Кнопка-поп-ап */
   .btn{display:inline-block;margin-top:18px;cursor:pointer;user-select:none;
        background:var(--acid);color:#000;font-weight:900;letter-spacing:1px;
-       padding:11px 18px;border-radius:12px;border:none;font-size:15px;
+       padding:11px 18px;border-radius:12px;border:none;font-size:15px;font-family:inherit;
        box-shadow:0 0 20px rgba(204,255,0,.55);animation:pulse 1.8s infinite}
   @keyframes pulse{
     0%,100%{box-shadow:0 0 12px rgba(204,255,0,.45)}
@@ -84,7 +94,7 @@
   }
   .btn:hover{background:#e2ff55}
 
-  /* ── Модалка (поп-ап) ── */
+  /* Модалка */
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
            align-items:center;justify-content:center;padding:16px;z-index:50}
   .overlay.show{display:flex}
@@ -110,7 +120,16 @@
   tr.total td{border-top:2px solid var(--acid);border-bottom:none;font-weight:900;font-size:15px}
   .hint{color:var(--muted);font-size:12.5px;margin-top:16px}
 
-  /* ── Телефон ── */
+  /* Форма добавления взноса */
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .add-row input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:10px;
+                 border:1px solid #3c4a57;background:#0d1218;color:var(--text);font-size:15px}
+  .add-row input:focus{outline:2px solid var(--acid);border-color:var(--acid)}
+  .addbtn{margin-top:0}
+  .del{background:none;border:1px solid #6b7a8a;color:#c8d4e0;border-radius:8px;
+       padding:0 7px;cursor:pointer;font-size:12px;margin-left:6px}
+
+  /* Телефон */
   @media (max-width: 560px){
     .battery-row{flex-direction:column;align-items:stretch;margin-bottom:38px}
     .battery{min-width:0;flex:0 0 auto;height:78px}
@@ -124,253 +143,195 @@
     .ubattery{flex:1 1 auto}
     th,td{padding:7px 6px;font-size:12.5px}
   }
-  /* ── Форма добавления взноса ── */
-  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-  .add-row input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:10px;
-                 border:1px solid #3c4a57;background:#0d1218;color:var(--text);font-size:15px}
-  .add-row input:focus{outline:2px solid var(--acid);border-color:var(--acid)}
-  .addbtn{margin-top:0}
-  .add-tools{margin:0 0 4px}
-  .copybtn{padding:8px 12px;border-radius:10px;border:1px solid var(--acid);background:transparent;
-           color:var(--acid);font-weight:700;font-size:13px;cursor:pointer}
-  .del{background:none;border:1px solid #6b7a8a;color:#c8d4e0;border-radius:8px;
-       padding:0 7px;cursor:pointer;font-size:12px;margin-left:6px}
-  /* ── Другие цели 2027 ── */
-  .ocard{border:1px solid #4a5a20;box-shadow:none;padding:14px 14px 16px;margin:0 0 14px}
-  .orow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .og{width:110px;padding:6px 8px;border-radius:8px;border:1px solid #3c4a57;
-      background:#0d1218;color:var(--text);font-size:14px}
-  .oentry{font-size:13px;margin:4px 0}
-  .oentries{margin-top:9px}
-  .ocard .ubattery{height:26px}
-  .ocard .add-row input{flex:1 1 120px;padding:8px 10px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <h1 class="head">КАРТА ЦЕЛЕЙ 2027</h1>
-  <p class="sub">ГЛАВНАЯ ЦЕЛЬ · КОПИЛКА ИДЁТ</p>
+  <p class="sub" id="sub">Копилка идёт · выбери цель</p>
 
-  <div class="card">
-    <div class="goal-name">🖥️ ПК для локального ИИ — 2× RTX 3060 12 ГБ (24 ГБ VRAM)</div>
-    <div class="goal-note">Qwen4-35B-A3B локально · Минск · 31.12.2026</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="goalView"></div>
 
-    <div class="battery-row">
-      <div class="battery">
-        <div class="battery-fill" id="fill"></div>
-        <div class="battery-pct" id="pct">0%</div>
-        <div class="battery-cap">накоплено из цели</div>
-      </div>
-      <div class="money">
-        <span>Деньги имеем</span>
-        <div class="big" id="have">0 BYN</div>
-        <span id="goalLine">цель: 6 500 BYN</span>
-      </div>
-    </div>
-
-    <div class="used-row">
-      <span class="used-label">🔁 запасной вариант — б/у комплект<br><b>3 500 BYN</b></span>
-      <div class="ubattery"><i id="ufill"></i></div>
-      <b id="upct" class="upct">0%</b>
-    </div>
-
-    <button class="btn" onclick="document.getElementById('ov').classList.add('show')">
-      ⚡ ПОЧЕМУ ИМЕННО ТАК — 6 ПУНКТОВ
-    </button>
-  </div>
-
-  <h2 class="sec">КОПИЛКА — ПОПОЛНЕНИЯ ПО МЕСЯЦАМ</h2>
-  <table>
-    <thead>
-      <tr><th>Месяц</th><th>Взнос</th><th>Накоплено</th><th>% новый</th><th>% б/у</th></tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
-
-  <h2 class="sec">＋ ДОБАВИТЬ ВЗНОС</h2>
-  <div class="add-row">
-    <input id="inMonth" placeholder="Месяц (напр. Февраль 2027)">
-    <input id="inAmount" type="number" inputmode="numeric" min="1" step="any" placeholder="Сумма, BYN">
-    <button class="btn addbtn" onclick="addEntry()">＋ Добавить</button>
-  </div>
-  <div class="add-tools">
-    <button class="copybtn" onclick="copyList()">📋 Скопировать список — прислать Кай</button>
-  </div>
-
-  <div class="hint">
-    Взносы из этой формы хранятся в этом браузере. Чтобы они были на всех
-    устройствах — нажми «📋 Скопировать список» и пришли Кай в чат:
-    она впишет их в файл. Базовый взнос (<b>KOPILKA</b>) и цели (<b>GOAL</b>,
-    <b>GOAL_USED</b>) по-прежнему внизу страницы.
-  </div>
-  <h2 class="sec">ДРУГИЕ ЦЕЛИ 2027</h2>
-  <div id="otherGoals"></div>
 </div>
 
 <!-- ПОП-АП -->
 <div class="overlay" id="ov" onclick="if(event.target===this)this.classList.remove('show')">
   <div class="modal">
     <button class="close" onclick="document.getElementById('ov').classList.remove('show')">✕</button>
-    <h3>⚡ ПОЧЕМУ ИМЕННО ТАК</h3>
-    <ol>
-      <li><b>24 ГБ VRAM за разумные деньги:</b> 2× RTX 3060 12 ГБ. Qwen4-35B-A3B влезает и работает локально.</li>
-      <li><b>SLI не нужен:</b> у 3060 нет NVLink — карты складывают память программно (llama.cpp / vLLM / Ollama).</li>
-      <li><b>Плата ATX с разносом слотов:</b> между картами 2–3 свободных слота, иначе верхняя задыхается.</li>
-      <li><b>Питание:</b> БП 750–850 Вт 80+ Gold, каждой карте — свой кабель 8-pin (пик до 340 Вт).</li>
-      <li><b>Бюджет:</b> новый набор 5 500–6 500 BYN · б/у 2 800–3 500 BYN (−40–50 %).</li>
-      <li><b>Б/у — только с проверкой:</b> личная встреча или манибэк, FurMark / OCCT 15–20 минут, смотреть HotSpot и шум вентиляторов.</li>
-    </ol>
+    <h3 id="ovTitle"></h3>
+    <ol id="ovList"></ol>
   </div>
 </div>
 
 <script>
-/* ═════════НАСТРОЙКИ════════ 
-   меняешь только это */
-const GOAL = 6500;                 // цель, BYN — новый комплект
-const GOAL_USED = 3500;            // запасной вариант — б/у комплект
-const CURRENCY = "BYN";
-const KOPILKA = [                  // базовые (закреплённые) взносы — пусто, заполняешь сам на странице
+/* ═════════ ОПИСАНИЕ ЦЕЛЕЙ ═════════ */
+const GOALS = [
+  {
+    id: "pc",
+    tab: "🖥️ ПК",
+    name: "🖥️ ПК для локального ИИ — 2× RTX 3060 12 ГБ (24 ГБ VRAM)",
+    note: "Qwen4-35B-A3B локально · Минск · 31.12.2026",
+    cur: "BYN", goal: 6500, used: 3500,
+    popup: {
+      title: "⚡ ПОЧЕМУ ИМЕННО ТАК",
+      items: [
+        "<b>24 ГБ VRAM за разумные деньги:</b> 2× RTX 3060 12 ГБ. Qwen4-35B-A3B влезает и работает локально.",
+        "<b>SLI не нужен:</b> у 3060 нет NVLink — карты складывают память программно (llama.cpp / vLLM / Ollama).",
+        "<b>Плата ATX с разносом слотов:</b> между картами 2–3 свободных слота, иначе верхняя задыхается.",
+        "<b>Питание:</b> БП 750–850 Вт 80+ Gold, каждой карте — свой кабель 8-pin (пик до 340 Вт).",
+        "<b>Бюджет:</b> новый набор 5 500–6 500 BYN · б/у 2 800–3 500 BYN (−40–50 %).",
+        "<b>Б/у — только с проверкой:</b> личная встреча или манибэк, FurMark / OCCT 15–20 минут, смотреть HotSpot и шум вентиляторов."
+      ]
+    }
+  },
+  { id: "house", tab: "🏡 Дом",  name: "🏡 Дом под Минском", note: "цель 2027", cur: "BYN", goal: 0 },
+  { id: "kfh",   tab: "🌱 КФХ",  name: "🌱 КФХ «БелКлиннерГартен»", note: "цель 2027", cur: "BYN", goal: 0 },
+  { id: "ebay",  tab: "📚 eBay", name: "📚 eBay — 500 €/мес", note: "доход в месяц", cur: "EUR", goal: 500 }
 ];
 
-/* ═════════СЧИТАЕТСЯ САМО════════ */
-const LS_KEY = "kopilka2027_extra";
-let extra = [];
-try { extra = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { extra = []; }
+/* ═════════ СОСТОЯНИЕ (localStorage) ═════════ */
+const LS_KEY = "goals2027_v2";
+let S = {};
+let cur = "pc";
+
+function initState() {
+  const raw = localStorage.getItem(LS_KEY);
+  if (raw) { try { S = JSON.parse(raw); } catch (e) { S = {}; } return; }
+  /* перенос старых данных (копилка ПК и другие цели) */
+  S = {};
+  try {
+    const old = JSON.parse(localStorage.getItem("kopilka2027_extra") || "[]");
+    if (old.length) S.pc = { goal: 6500, used: 3500,
+      entries: old.map(e => ({ label: e.month, amount: e.amount })) };
+  } catch (e) {}
+  try {
+    const o = JSON.parse(localStorage.getItem("goals2027_other") || "{}");
+    for (const k of ["house", "kfh", "ebay"]) {
+      if (o[k]) S[k] = { goal: o[k].goal || 0, entries: (o[k].entries || []).map(e => ({ label: e.label, amount: e.amount })) };
+    }
+  } catch (e) {}
+}
+function gstate(id) {
+  if (!S[id]) { const d = GOALS.find(g => g.id === id); S[id] = { goal: d.goal, used: d.used || 0, entries: [] }; }
+  return S[id];
+}
+function save() { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
 
 const fmt = n => n.toLocaleString("ru-RU");
 
-function render() {
-  const list = KOPILKA.concat(extra);
-  let cum = 0;
-  const rows = [];
-  list.forEach((k, i) => {
-    cum += k.amount;
-    const p = Math.min(100, Math.round(cum / GOAL * 100));
-    const pu = Math.min(100, Math.round(cum / GOAL_USED * 100));
-    const del = i >= KOPILKA.length
-      ? ` <button class="del" onclick="delEntry(${i - KOPILKA.length})" title="убрать">✕</button>` : "";
-    rows.push(`<tr>
-       <td>${k.month}${del}</td>
-       <td class="sum">+${fmt(k.amount)} ${CURRENCY}</td>
-       <td class="cum">${fmt(cum)} ${CURRENCY}</td>
-       <td><div class="bar"><i style="width:${p}%"></i></div>${p}%</td>
-       <td>${pu}%</td>
-     </tr>`);
-  });
-  const total = cum;
-  const pct = Math.min(100, Math.round(total / GOAL * 100));
-  const pctUsed = Math.min(100, Math.round(total / GOAL_USED * 100));
-  rows.push(`<tr class="total">
-      <td>ИТОГО</td><td class="sum">${fmt(total)} ${CURRENCY}</td>
-      <td class="cum">${fmt(total)} ${CURRENCY}</td><td>${pct}%</td><td>${pctUsed}%</td></tr>`);
-  document.getElementById("rows").innerHTML = rows.join("");
-  document.getElementById("fill").style.width = pct + "%";
-  document.getElementById("pct").textContent = pct + "%";
-  document.getElementById("ufill").style.width = pctUsed + "%";
-  document.getElementById("upct").textContent = pctUsed + "%";
-  document.getElementById("have").textContent = fmt(total) + " " + CURRENCY;
-  document.getElementById("goalLine").textContent = "цель: " + fmt(GOAL) + " " + CURRENCY;
+/* ═════════ КНОПКИ ЦЕЛЕЙ ═════════ */
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = GOALS.map(g =>
+    `<button class="tab ${g.id === cur ? "on" : ""}" onclick="show('${g.id}')">${g.tab}</button>`).join("");
 }
+
+function show(id) { cur = id; renderTabs(); renderGoal(); }
+
+/* ═════════ СТРАНИЦА ЦЕЛИ ═════════ */
+function renderGoal() {
+  const g = GOALS.find(x => x.id === cur), st = gstate(cur);
+  const sum = st.entries.reduce((a, e) => a + e.amount, 0);
+  const pct = st.goal > 0 ? Math.min(100, Math.round(sum / st.goal * 100)) : 0;
+  const pctUsed = st.used > 0 ? Math.min(100, Math.round(sum / st.used * 100)) : 0;
+
+  let rows = "", cum = 0;
+  st.entries.forEach((e, i) => {
+    cum += e.amount;
+    const p = st.goal > 0 ? Math.min(100, Math.round(cum / st.goal * 100)) : 0;
+    const pu = st.used > 0 ? Math.min(100, Math.round(cum / st.used * 100)) : null;
+    rows += `<tr>
+      <td>${e.label} <button class="del" onclick="delEntry(${i})" title="убрать">✕</button></td>
+      <td class="sum">+${fmt(e.amount)} ${g.cur}</td>
+      <td class="cum">${fmt(cum)} ${g.cur}</td>
+      <td><div class="bar"><i style="width:${p}%"></i></div>${p}%</td>
+      ${st.used > 0 ? `<td>${pu}%</td>` : ""}
+    </tr>`;
+  });
+  rows += `<tr class="total"><td>ИТОГО</td><td class="sum">${fmt(sum)} ${g.cur}</td>
+      <td class="cum">${fmt(sum)} ${g.cur}</td><td>${pct}%</td>
+      ${st.used > 0 ? `<td>${pctUsed}%</td>` : ""}</tr>`;
+
+  const usedRow = st.used > 0 ? `
+    <div class="used-row">
+      <span class="used-label">🔁 запасной вариант — б/у комплект<br><b>${fmt(st.used)} ${g.cur}</b></span>
+      <div class="ubattery"><i style="width:${pctUsed}%"></i></div>
+      <b class="upct">${pctUsed}%</b>
+    </div>` : "";
+
+  const popBtn = g.popup
+    ? `<button class="btn" onclick="openPop('${g.id}')">${g.popup.title} — ${g.popup.items.length} ПУНКТОВ</button>` : "";
+
+  document.getElementById("goalView").innerHTML = `
+    <div class="card">
+      <div class="goal-name">${g.name}</div>
+      <div class="goal-note">${g.note || ""}</div>
+
+      <div class="goal-edit">
+        <span>цель, ${g.cur}:</span>
+        <input class="gin" type="number" min="0" step="any" value="${st.goal || 0}"
+               onchange="setGoal(this.value)">
+        ${st.used > 0 ? `<span>· б/у, ${g.cur}:</span>
+        <input class="gin" type="number" min="0" step="any" value="${st.used || 0}"
+               onchange="setUsed(this.value)">` : ""}
+      </div>
+
+      <div class="battery-row">
+        <div class="battery">
+          <div class="battery-fill" style="width:${pct}%"></div>
+          <div class="battery-pct">${st.goal > 0 ? pct + "%" : "—"}</div>
+          <div class="battery-cap">накоплено из цели</div>
+        </div>
+        <div class="money">
+          <span>Деньги имеем</span>
+          <div class="big">${fmt(sum)} ${g.cur}</div>
+          <span>цель: ${st.goal > 0 ? fmt(st.goal) + " " + g.cur : "не задана"}</span>
+        </div>
+      </div>
+
+      ${usedRow}
+      ${popBtn}
+
+      <h2 class="sec">КОПИЛКА — ПОПОЛНЕНИЯ ПО МЕСЯЦАМ</h2>
+      <table>
+        <thead><tr><th>Месяц</th><th>Взнос</th><th>Накоплено</th><th>% новый</th>${st.used > 0 ? "<th>% б/у</th>" : ""}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <h2 class="sec">＋ ДОБАВИТЬ ВЗНОС</h2>
+      <div class="add-row">
+        <input id="inMonth" placeholder="Месяц (напр. Февраль 2027)">
+        <input id="inAmount" type="number" inputmode="numeric" min="1" step="any" placeholder="Сумма, ${g.cur}">
+        <button class="btn addbtn" onclick="addEntry()">＋ Добавить</button>
+      </div>
+      <div class="hint">Взносы хранятся в этом браузере (localStorage). Чтобы видели все устройства — скажи Кай в чат.</div>
+    </div>`;
+}
+
+function setGoal(v) { gstate(cur).goal = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0); save(); renderGoal(); }
+function setUsed(v) { gstate(cur).used = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0); save(); renderGoal(); }
 
 function addEntry() {
   const a = parseFloat(String(document.getElementById("inAmount").value).replace(",", "."));
   if (!(a > 0)) { alert("Введи сумму больше нуля"); return; }
   let m = document.getElementById("inMonth").value.trim();
   if (!m) m = new Date().toLocaleString("ru-RU", { month: "long", year: "numeric" });
-  extra.push({ month: m, amount: a });
-  localStorage.setItem(LS_KEY, JSON.stringify(extra));
-  document.getElementById("inMonth").value = "";
-  document.getElementById("inAmount").value = "";
-  render();
+  gstate(cur).entries.push({ label: m, amount: a });
+  save(); renderGoal();
+}
+function delEntry(i) { gstate(cur).entries.splice(i, 1); save(); renderGoal(); }
+
+function openPop(id) {
+  const g = GOALS.find(x => x.id === id);
+  document.getElementById("ovTitle").textContent = g.popup.title;
+  document.getElementById("ovList").innerHTML = g.popup.items.map(t => `<li>${t}</li>`).join("");
+  document.getElementById("ov").classList.add("show");
 }
 
-function delEntry(i) {
-  extra.splice(i, 1);
-  localStorage.setItem(LS_KEY, JSON.stringify(extra));
-  render();
-}
-
-function copyList() {
-  const txt = JSON.stringify(KOPILKA.concat(extra));
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(
-      () => alert("Скопировано — пришли Кай в чат 👍"),
-      () => prompt("Скопируй вручную:", txt));
-  } else {
-    prompt("Скопируй вручную:", txt);
-  }
-}
-
-render();
-
-/* ═════════ ДРУГИЕ ЦЕЛИ 2027 ═════════ */
-const OTHER_DEFS = [
-  { id: "house", name: "🏡 Дом под Минском",     goal: 0,   cur: "BYN" },
-  { id: "kfh",   name: "🌱 КФХ «БелКлиннерГартен»", goal: 0, cur: "BYN" },
-  { id: "ebay",  name: "📚 eBay — 500 €/мес",      goal: 500, cur: "EUR" },
-];
-const LS_OTHER = "goals2027_other";
-let other = {};
-try { other = JSON.parse(localStorage.getItem(LS_OTHER) || "{}"); } catch (e) { other = {}; }
-
-function oState(id) {
-  if (!other[id]) {
-    const d = OTHER_DEFS.find(x => x.id === id);
-    other[id] = { goal: d.goal, entries: [] };
-  }
-  return other[id];
-}
-function oSave() { localStorage.setItem(LS_OTHER, JSON.stringify(other)); }
-
-function oSetGoal(id, v) {
-  oState(id).goal = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0);
-  oSave(); renderOther();
-}
-function oAdd(id) {
-  const a = parseFloat(String(document.getElementById("oa_" + id).value).replace(",", "."));
-  if (!(a > 0)) { alert("Введи сумму больше нуля"); return; }
-  let m = document.getElementById("om_" + id).value.trim();
-  if (!m) m = new Date().toLocaleString("ru-RU", { month: "long", year: "numeric" });
-  oState(id).entries.push({ label: m, amount: a });
-  oSave(); renderOther();
-}
-function oDel(id, i) {
-  oState(id).entries.splice(i, 1);
-  oSave(); renderOther();
-}
-
-function renderOther() {
-  const box = document.getElementById("otherGoals");
-  box.innerHTML = OTHER_DEFS.map(d => {
-    const st = oState(d.id);
-    const sum = st.entries.reduce((a, e) => a + e.amount, 0);
-    const pct = st.goal > 0 ? Math.min(100, Math.round(sum / st.goal * 100)) : 0;
-    const entries = st.entries.map((e, j) =>
-      `<div class="oentry">${e.label} — <b>+${fmt(e.amount)} ${d.cur}</b>
-         <button class="del" onclick="oDel('${d.id}',${j})" title="убрать">✕</button></div>`).join("");
-    return `<div class="card ocard">
-      <div class="goal-name" style="font-size:18px">${d.name}</div>
-      <div class="orow" style="margin-top:8px">
-        <span>цель:</span>
-        <input class="og" type="number" min="0" step="any" value="${st.goal || 0}"
-               onchange="oSetGoal('${d.id}', this.value)"> <b>${d.cur}</b>
-        <b style="color:var(--acid);font-size:20px;margin-left:auto">${st.goal > 0 ? pct + "%" : "—"}</b>
-      </div>
-      <div class="ubattery" style="margin-top:8px"><i style="width:${pct}%"></i></div>
-      <div class="orow" style="margin-top:9px">
-        <span>накоплено: <b style="color:var(--acid)">${fmt(sum)} ${d.cur}</b></span>
-      </div>
-      ${entries ? `<div class="oentries">${entries}</div>` : ""}
-      <div class="add-row" style="margin-top:10px">
-        <input id="om_${d.id}" placeholder="Месяц / коммент">
-        <input id="oa_${d.id}" type="number" step="any" placeholder="Сумма, ${d.cur}">
-        <button class="btn addbtn" style="padding:8px 14px;font-size:14px;animation:none" onclick="oAdd('${d.id}')">＋ Добавить</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-renderOther();
+initState();
+renderTabs();
+renderGoal();
 </script>
 </body>
 </html>
