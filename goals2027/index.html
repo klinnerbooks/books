@@ -477,6 +477,14 @@ migrateLedger();
   }
 })();
 
+(function seed7d() {
+  const st = gstate("ebay");
+  if (!st.ledger.some(e => e.seed === "dec_7d_149")) {
+    st.ledger.push({ date: "31.12", note: "Опция на 7 дней", amount: 1.49, type: "lot", seed: "dec_7d_149" });
+    save();
+  }
+})();
+
 (function fixSeedDates() {
   const st = gstate("ebay");
   let ch = false;
