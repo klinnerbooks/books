@@ -143,6 +143,16 @@
     .ubattery{flex:1 1 auto}
     th,td{padding:7px 6px;font-size:12.5px}
   }
+
+  /* ── Расходы и прибыли (eBay) ── */
+  .etypes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .etype{padding:9px 13px;border-radius:10px;border:2px solid #4a5a20;background:#0a0f08;
+         color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+  .etype.on{border-color:var(--acid);color:#000;background:var(--acid);
+            box-shadow:0 0 14px rgba(204,255,0,.5)}
+  .sum.neg{color:#ff6b6b}
+  .ledger-total{margin-top:12px;font-size:14px;color:var(--muted)}
+  .ledger-total b{color:var(--acid);font-size:16px}
 </style>
 </head>
 <body>
@@ -211,7 +221,7 @@ const GOALS = [
       ]
     }
   },
-  { id: "ebay",  tab: "📚 eBay", name: "📚 eBay — 500 €/мес", note: "доход в месяц", cur: "EUR", goal: 500,
+  { id: "ebay",  tab: "📚 eBay", name: "📚 eBay — 500 €/мес", note: "доход в месяц", cur: "€", goal: 500,
     popup: {
       title: "📚 КАК ДЕЛАЕМ 500 €",
       items: [
@@ -230,6 +240,7 @@ const GOALS = [
 const LS_KEY = "goals2027_v2";
 let S = {};
 let cur = "pc";
+let LED_TYPE = "sale";
 
 function initState() {
   const raw = localStorage.getItem(LS_KEY);
@@ -250,6 +261,7 @@ function initState() {
 }
 function gstate(id) {
   if (!S[id]) { const d = GOALS.find(g => g.id === id); S[id] = { goal: d.goal, used: d.used || 0, entries: [] }; }
+  if (id === "ebay" && !S[id].ledger) S[id].ledger = [];
   return S[id];
 }
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
@@ -267,9 +279,32 @@ function show(id) { cur = id; renderTabs(); renderGoal(); }
 /* ═════════ СТРАНИЦА ЦЕЛИ ═════════ */
 function renderGoal() {
   const g = GOALS.find(x => x.id === cur), st = gstate(cur);
-  const sum = st.entries.reduce((a, e) => a + e.amount, 0);
-  const pct = st.goal > 0 ? Math.min(100, Math.round(sum / st.goal * 100)) : 0;
+  const isLed = g.id === "ebay";
+
+  let sum, pct, inc = 0, exp = 0, ledRows = "";
+  if (isLed) {
+    inc = st.ledger.filter(x => x.type === "sale").reduce((a, e) => a + e.amount, 0);
+    exp = st.ledger.filter(x => x.type !== "sale").reduce((a, e) => a + e.amount, 0);
+    sum = inc - exp;
+    pct = st.goal > 0 ? Math.round(sum / st.goal * 100) : 0;
+    st.ledger.forEach((e, i) => {
+      const sign = e.type === "sale" ? "+" : "−";
+      const tl = e.type === "sale" ? "продажа" : (e.type === "lot" ? "лоты" : "токены");
+      ledRows += `<tr>
+        <td>${e.date || ""}</td>
+        <td>${e.note || ""} <button class="del" onclick="delLedger(${i})" title="убрать">✕</button></td>
+        <td class="sum ${e.type === "sale" ? "" : "neg"}">${sign}${fmt(e.amount)} €</td>
+        <td>${tl}</td></tr>`;
+    });
+    if (!st.ledger.length) ledRows = `<tr><td colspan="4" style="color:var(--muted)">пока пусто</td></tr>`;
+    else ledRows += `<tr class="total"><td colspan="2">ИТОГО</td>
+        <td>${sum < 0 ? "−" : ""}${fmt(Math.abs(sum))} €</td><td></td></tr>`;
+  } else {
+    sum = st.entries.reduce((a, e) => a + e.amount, 0);
+    pct = st.goal > 0 ? Math.min(100, Math.round(sum / st.goal * 100)) : 0;
+  }
   const pctUsed = st.used > 0 ? Math.min(100, Math.round(sum / st.used * 100)) : 0;
+  const fill = Math.max(0, Math.min(100, pct));
 
   let rows = "", cum = 0;
   st.entries.forEach((e, i) => {
@@ -298,6 +333,40 @@ function renderGoal() {
   const popBtn = g.popup
     ? `<button class="btn" onclick="openPop('${g.id}')">${g.popup.title} — ${g.popup.items.length} ПУНКТОВ</button>` : "";
 
+  const ledgerHtml = `
+    <h2 class="sec">РАСХОДЫ И ПРИБЫЛИ</h2>
+    <div class="etypes">
+      <button class="etype ${LED_TYPE === "sale" ? "on" : ""}" data-t="sale" onclick="setType('sale')">＋ Продажи</button>
+      <button class="etype ${LED_TYPE === "lot" ? "on" : ""}" data-t="lot" onclick="setType('lot')">− Лоты</button>
+      <button class="etype ${LED_TYPE === "token" ? "on" : ""}" data-t="token" onclick="setType('token')">− Токены</button>
+    </div>
+    <div class="add-row">
+      <input id="eDate" placeholder="дата (06.12)">
+      <input id="eAmount" type="number" inputmode="decimal" step="any" placeholder="Сумма, €">
+      <input id="eNote" placeholder="За что (книга, лот, токены)">
+      <button class="btn addbtn" onclick="addLedger()">＋ Добавить</button>
+    </div>
+    <table>
+      <thead><tr><th>Дата</th><th>За что</th><th>Сумма</th><th>Тип</th></tr></thead>
+      <tbody>${ledRows}</tbody>
+    </table>
+    <div class="ledger-total">Доходы +${fmt(inc)} € · Расходы −${fmt(exp)} € ·
+      <b>Чистыми ${sum < 0 ? "−" : ""}${fmt(Math.abs(sum))} €</b></div>`;
+
+  const kopilkaHtml = `
+    <h2 class="sec">КОПИЛКА — ПОПОЛНЕНИЯ ПО МЕСЯЦАМ</h2>
+    <table>
+      <thead><tr><th>Месяц</th><th>Взнос</th><th>Накоплено</th><th>% новый</th>${st.used > 0 ? "<th>% б/у</th>" : ""}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <h2 class="sec">＋ ДОБАВИТЬ ВЗНОС</h2>
+    <div class="add-row">
+      <input id="inMonth" placeholder="Месяц (напр. Февраль 2027)">
+      <input id="inAmount" type="number" inputmode="numeric" min="1" step="any" placeholder="Сумма, ${g.cur}">
+      <button class="btn addbtn" onclick="addEntry()">＋ Добавить</button>
+    </div>
+    <div class="hint">Взносы хранятся в этом браузере (localStorage). Чтобы видели все устройства — скажи Кай в чат.</div>`;
+
   document.getElementById("goalView").innerHTML = `
     <div class="card">
       <div class="goal-name">${g.name}</div>
@@ -314,13 +383,13 @@ function renderGoal() {
 
       <div class="battery-row">
         <div class="battery">
-          <div class="battery-fill" style="width:${pct}%"></div>
-          <div class="battery-pct">${st.goal > 0 ? pct + "%" : "—"}</div>
+          <div class="battery-fill" style="width:${fill}%"></div>
+          <div class="battery-pct" ${pct < 0 ? 'style="color:#ff6b6b"' : ""}>${st.goal > 0 ? (pct < 0 ? "−" + Math.abs(pct) : pct) + "%" : "—"}</div>
           <div class="battery-cap">накоплено из цели</div>
         </div>
         <div class="money">
-          <span>Деньги имеем</span>
-          <div class="big">${fmt(sum)} ${g.cur}</div>
+          <span>${isLed ? "Чистыми у eBay" : "Деньги имеем"}</span>
+          <div class="big" ${sum < 0 ? 'style="color:#ff6b6b"' : ""}>${sum < 0 ? "−" : ""}${fmt(Math.abs(sum))} ${g.cur}</div>
           <span>цель: ${st.goal > 0 ? fmt(st.goal) + " " + g.cur : "не задана"}</span>
         </div>
       </div>
@@ -328,21 +397,24 @@ function renderGoal() {
       ${usedRow}
       ${popBtn}
 
-      <h2 class="sec">КОПИЛКА — ПОПОЛНЕНИЯ ПО МЕСЯЦАМ</h2>
-      <table>
-        <thead><tr><th>Месяц</th><th>Взнос</th><th>Накоплено</th><th>% новый</th>${st.used > 0 ? "<th>% б/у</th>" : ""}</tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-
-      <h2 class="sec">＋ ДОБАВИТЬ ВЗНОС</h2>
-      <div class="add-row">
-        <input id="inMonth" placeholder="Месяц (напр. Февраль 2027)">
-        <input id="inAmount" type="number" inputmode="numeric" min="1" step="any" placeholder="Сумма, ${g.cur}">
-        <button class="btn addbtn" onclick="addEntry()">＋ Добавить</button>
-      </div>
-      <div class="hint">Взносы хранятся в этом браузере (localStorage). Чтобы видели все устройства — скажи Кай в чат.</div>
+      ${isLed ? ledgerHtml : kopilkaHtml}
     </div>`;
 }
+
+function setType(t) {
+  LED_TYPE = t;
+  document.querySelectorAll(".etype").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+}
+function addLedger() {
+  const a = parseFloat(String(document.getElementById("eAmount").value).replace(",", "."));
+  if (!(a > 0)) { alert("Введи сумму больше нуля"); return; }
+  let d = document.getElementById("eDate").value.trim();
+  if (!d) { const t = new Date(); d = String(t.getDate()).padStart(2, "0") + "." + String(t.getMonth() + 1).padStart(2, "0"); }
+  const note = document.getElementById("eNote").value.trim();
+  gstate("ebay").ledger.push({ date: d, note: note, amount: a, type: LED_TYPE });
+  save(); renderGoal();
+}
+function delLedger(i) { gstate("ebay").ledger.splice(i, 1); save(); renderGoal(); }
 
 function setGoal(v) { gstate(cur).goal = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0); save(); renderGoal(); }
 function setUsed(v) { gstate(cur).used = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0); save(); renderGoal(); }
@@ -364,7 +436,16 @@ function openPop(id) {
   document.getElementById("ov").classList.add("show");
 }
 
+function migrateLedger() {
+  if (S.ebay && !S.ebay.ledger) {
+    S.ebay.ledger = (S.ebay.entries || []).map(e => ({ date: "", note: e.label || "", amount: e.amount, type: "sale" }));
+    S.ebay.entries = [];
+    save();
+  }
+}
+
 initState();
+migrateLedger();
 renderTabs();
 renderGoal();
 </script>
