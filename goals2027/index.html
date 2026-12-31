@@ -446,6 +446,37 @@ function migrateLedger() {
 
 initState();
 migrateLedger();
+
+/* ── декабрьские расходы на лоты (из Verkäufer-Cockpit, 10–19.12): 30 × 0,44 € = 13,20 € ── */
+(function seedLedger() {
+  const st = gstate("ebay");
+  if (!st.ledger.some(e => e.seed === "dec_fees_2026")) {
+    st.ledger.push({
+      date: "10–19.12",
+      note: "30 лотов · Angebotsgebühr 0,44 €/лот",
+      amount: 13.2,
+      type: "lot",
+      seed: "dec_fees_2026"
+    });
+    save();
+  }
+})();
+
+/* ── декабрь: токены DeepSeek — $32.77 по курсу НБРБ (USD 3.0276 / EUR 3.2123) = 30,89 € ── */
+(function seedTokens() {
+  const st = gstate("ebay");
+  if (!st.ledger.some(e => e.seed === "dec_tokens_2026")) {
+    st.ledger.push({
+      date: "декабрь",
+      note: "DeepSeek API deepseek-flash · $32.77",
+      amount: 30.89,
+      type: "token",
+      seed: "dec_tokens_2026"
+    });
+    save();
+  }
+})();
+
 renderTabs();
 renderGoal();
 </script>
