@@ -153,6 +153,14 @@
   .sum.neg{color:#ff6b6b}
   .ledger-total{margin-top:12px;font-size:14px;color:var(--muted)}
   .ledger-total b{color:var(--acid);font-size:16px}
+
+  /* ── Вторая карта: что надо сделать ── */
+  .plan-list{list-style:none;padding:0;margin:0 0 18px}
+  .plan-list li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+                padding:11px 13px;border:1px solid #2c3a47;border-radius:10px;margin-bottom:8px;background:#0d1218}
+  .plan-list li.done span{text-decoration:line-through;color:var(--muted)}
+  .plan-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.35}
+  .plan-list input[type=checkbox]{width:19px;height:19px;accent-color:var(--acid);margin-top:1px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -270,14 +278,17 @@ const fmt = n => n.toLocaleString("ru-RU");
 
 /* ═════════ КНОПКИ ЦЕЛЕЙ ═════════ */
 function renderTabs() {
-  document.getElementById("tabs").innerHTML = GOALS.map(g =>
+  let h = GOALS.map(g =>
     `<button class="tab ${g.id === cur ? "on" : ""}" onclick="show('${g.id}')">${g.tab}</button>`).join("");
+  h += `<button class="tab ${cur === "plan" ? "on" : ""}" onclick="show('plan')">🧭 ЧТО ДЕЛАТЬ</button>`;
+  document.getElementById("tabs").innerHTML = h;
 }
 
 function show(id) { cur = id; renderTabs(); renderGoal(); }
 
 /* ═════════ СТРАНИЦА ЦЕЛИ ═════════ */
 function renderGoal() {
+  if (cur === "plan") { renderPlan(); return; }
   const g = GOALS.find(x => x.id === cur), st = gstate(cur);
   const isLed = g.id === "ebay";
 
@@ -429,6 +440,58 @@ function addEntry() {
 }
 function delEntry(i) { gstate(cur).entries.splice(i, 1); save(); renderGoal(); }
 
+
+/* ═════════ ВТОРАЯ КАРТА — ЧТО НАДО СДЕЛАТЬ ═════════ */
+const PLAN_DEFAULT = [
+  "Больше книг — сейчас Польша (через Германию)",
+  "Великобритания: после акции (до 08.01) адаптировать цены",
+  "Канада: книги не продаются — снизить цены / поменять ассортимент",
+  "Австралия — убираем",
+  "Shop: перенести из Великобритании в Германию"
+];
+function planState() {
+  if (!S.plan) S.plan = { seeded: false, items: [] };
+  if (!S.plan.items) S.plan.items = [];
+  return S.plan;
+}
+function escPlan(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function renderPlan() {
+  const p = planState();
+  let rows = "";
+  p.items.forEach((it, i) => {
+    rows += `<li class="${it.done ? "done" : ""}">
+      <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="togglePlan(${i})">
+      <span>${escPlan(it.text)}</span></label>
+      <button class="del" onclick="delPlan(${i})" title="убрать">✕</button></li>`;
+  });
+  if (!p.items.length) rows = `<li style="color:var(--muted)">пока пусто — добавь пункт</li>`;
+  const left = p.items.filter(x => !x.done).length;
+  document.getElementById("goalView").innerHTML = `
+    <div class="card">
+      <div class="goal-name">🧭 ВТОРАЯ КАРТА — ЧТО НАДО СДЕЛАТЬ</div>
+      <div class="goal-note">путь к цели своими словами · осталось ${left} из ${p.items.length}</div>
+      <h2 class="sec">ПУНКТЫ</h2>
+      <ul class="plan-list">${rows}</ul>
+      <h2 class="sec">＋ ДОБАВИТЬ ПУНКТ</h2>
+      <div class="add-row">
+        <input id="planText" placeholder="Что надо сделать">
+        <button class="btn addbtn" onclick="addPlan()">＋ Добавить</button>
+      </div>
+      <div class="hint">Пункты хранятся в этом браузере (localStorage). Галочка — сделано.</div>
+    </div>`;
+}
+function addPlan() {
+  const el = document.getElementById("planText");
+  const t = el.value.trim();
+  if (!t) return;
+  planState().items.push({ text: t, done: false });
+  save(); renderPlan();
+}
+function togglePlan(i) { const it = planState().items[i]; it.done = !it.done; save(); renderPlan(); }
+function delPlan(i) { planState().items.splice(i, 1); save(); renderPlan(); }
+
 function openPop(id) {
   const g = GOALS.find(x => x.id === id);
   document.getElementById("ovTitle").textContent = g.popup.title;
@@ -509,6 +572,15 @@ migrateLedger();
     }
   });
   if (ch) save();
+})();
+
+(function seedPlan() {
+  const p = planState();
+  if (!p.seeded) {
+    p.seeded = true;
+    if (!p.items.length) p.items = PLAN_DEFAULT.map(t => ({ text: t, done: false }));
+    save();
+  }
 })();
 
 renderTabs();
