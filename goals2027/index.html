@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цели 2027 — ПК 2× RTX 3060</title>
+<style>
+  :root{
+    --acid:#ccff00;
+    --acid2:#7cff00;
+    --pink:#ff2d95;
+    --bg:#05070a;
+    --panel:#0d1218;
+    --muted:#8b98a8;
+    --text:#eaf2ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:Arial,Helvetica,sans-serif;line-height:1.45;padding:18px 14px 60px}
+  .wrap{max-width:1000px;margin:0 auto}
+
+  /* Кислотный мигающий заголовок */
+  .head{
+    text-align:center;margin:0 0 6px;font-weight:900;letter-spacing:2px;
+    font-size:clamp(26px,6vw,56px);
+    color:var(--acid);
+    text-shadow:0 0 8px var(--acid),0 0 28px var(--acid2),0 0 60px rgba(204,255,0,.6);
+    animation:blink 1.1s steps(1,end) infinite alternate;
+  }
+  @keyframes blink{
+    0%   {opacity:1;filter:brightness(1.25)}
+    50%  {opacity:.55;filter:brightness(.8)}
+    100% {opacity:1;filter:brightness(1.4)}
+  }
+  .sub{text-align:center;color:var(--acid);font-weight:700;letter-spacing:1.5px;
+       margin:0 0 22px;font-size:clamp(13px,3vw,18px)}
+
+  .card{background:var(--panel);border:2px solid var(--acid);
+        box-shadow:0 0 18px rgba(204,255,0,.35),inset 0 0 40px rgba(204,255,0,.05);
+        border-radius:18px;padding:18px 18px 22px;margin:0 0 20px}
+  .goal-name{font-size:clamp(18px,3.6vw,26px);font-weight:800;margin:0 0 4px}
+  .goal-note{color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  /* Батарейка */
+  .battery-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .battery{position:relative;flex:1 1 320px;min-width:240px;height:86px;
+           border:4px solid var(--acid);border-radius:14px;background:#020305;
+           padding:7px;display:flex;align-items:stretch}
+  .battery:after{content:"";position:absolute;right:-16px;top:26px;width:12px;height:26px;
+                 background:var(--acid);border-radius:0 6px 6px 0}
+  .battery-fill{height:100%;border-radius:8px;width:0%;
+                background:linear-gradient(90deg,var(--acid2),var(--acid) 60%,#eeff88);
+                box-shadow:0 0 22px var(--acid);
+                transition:width .8s ease}
+  .battery-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+               font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 10px #000,0 0 24px #000;
+               letter-spacing:1px}
+  .battery-cap{position:absolute;bottom:-22px;left:0;right:0;text-align:center;
+               font-size:12px;color:var(--muted)}
+  .money{display:flex;flex-direction:column;gap:2px;min-width:190px;padding-bottom:4px}
+  .money .big{font-size:26px;font-weight:900;color:var(--acid)}
+  .money span{font-size:13px;color:var(--muted)}
+
+  /* Запасной вариант — б/у */
+  .used-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+            border:1px dashed #6f8a2a;border-radius:12px;padding:10px 12px;margin:0 0 6px;
+            background:rgba(204,255,0,.04)}
+  .used-label{font-size:13px;color:var(--muted);line-height:1.3}
+  .used-label b{color:var(--acid);font-size:16px}
+  .ubattery{flex:1 1 200px;min-width:140px;height:22px;border:2px solid #8faa33;
+            border-radius:8px;background:#020305;padding:3px;display:flex}
+  .ubattery i{display:block;height:100%;width:0%;border-radius:5px;
+              background:linear-gradient(90deg,#6c9a00,#a8d61f);transition:width .8s ease}
+  .upct{color:var(--acid);font-size:20px;min-width:52px;text-align:right}
+
+  /* Кнопка-поп-ап */
+  .btn{display:inline-block;margin-top:18px;cursor:pointer;user-select:none;
+       background:var(--acid);color:#000;font-weight:900;letter-spacing:1px;
+       padding:11px 18px;border-radius:12px;border:none;font-size:15px;
+       box-shadow:0 0 20px rgba(204,255,0,.55);animation:pulse 1.8s infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 12px rgba(204,255,0,.45)}
+    50%{box-shadow:0 0 32px rgba(204,255,0,1)}
+  }
+  .btn:hover{background:#e2ff55}
+
+  /* ── Модалка (поп-ап) ── */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;
+           align-items:center;justify-content:center;padding:16px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:#070b10;border:2px solid var(--acid);border-radius:18px;
+         max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px 20px 10px;
+         box-shadow:0 0 40px rgba(204,255,0,.45)}
+  .modal h3{margin:0 0 12px;color:var(--acid);font-size:22px;letter-spacing:1px}
+  .modal ol{margin:0;padding-left:20px}
+  .modal li{margin:0 0 12px;font-size:15px}
+  .modal b{color:var(--acid)}
+  .close{float:right;background:none;border:2px solid var(--acid);color:var(--acid);
+         border-radius:10px;font-size:18px;font-weight:900;padding:2px 10px;cursor:pointer}
+
+  /* Копилка */
+  h2.sec{font-size:17px;letter-spacing:1.5px;color:var(--acid);margin:26px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid #1e2a36;text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  td.sum{font-weight:800}
+  td.cum{color:var(--acid);font-weight:800}
+  .bar{height:10px;border-radius:6px;background:#1b2632;overflow:hidden;min-width:70px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--acid2),var(--acid))}
+  tr.total td{border-top:2px solid var(--acid);border-bottom:none;font-weight:900;font-size:15px}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="head">КАРТА ЦЕЛЕЙ 2027</h1>
+  <p class="sub">ГЛАВНАЯ ЦЕЛЬ · КОПИЛКА ИДЁТ</p>
+
+  <div class="card">
+    <div class="goal-name">🖥️ ПК для локального ИИ — 2× RTX 3060 12 ГБ (24 ГБ VRAM)</div>
+    <div class="goal-note">Qwen4-35B-A3B локально · Минск · 31.12.2026</div>
+
+    <div class="battery-row">
+      <div class="battery">
+        <div class="battery-fill" id="fill"></div>
+        <div class="battery-pct" id="pct">0%</div>
+        <div class="battery-cap">накоплено из цели</div>
+      </div>
+      <div class="money">
+        <span>Деньги имеем</span>
+        <div class="big" id="have">0 BYN</div>
+        <span id="goalLine">цель: 6 500 BYN</span>
+      </div>
+    </div>
+
+    <div class="used-row">
+      <span class="used-label">🔁 запасной вариант — б/у комплект<br><b>3 500 BYN</b></span>
+      <div class="ubattery"><i id="ufill"></i></div>
+      <b id="upct" class="upct">0%</b>
+    </div>
+
+    <button class="btn" onclick="document.getElementById('ov').classList.add('show')">
+      ⚡ ПОЧЕМУ ИМЕННО ТАК — 6 ПУНКТОВ
+    </button>
+  </div>
+
+  <h2 class="sec">КОПИЛКА — ПОПОЛНЕНИЯ ПО МЕСЯЦАМ</h2>
+  <table>
+    <thead>
+      <tr><th>Месяц</th><th>Взнос</th><th>Накоплено</th><th>% новый</th><th>% б/у</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="hint">
+    Чтобы пополнить копилку — впиши сумму внизу файла в блок <b>KOPILKA</b>
+    (или скажи Кай в чате: «добавь 500 на ПК»). Цель по сумме тоже меняется там — <b>GOAL</b>.
+  </div>
+</div>
+
+<!-- ПОП-АП -->
+<div class="overlay" id="ov" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <button class="close" onclick="document.getElementById('ov').classList.remove('show')">✕</button>
+    <h3>⚡ ПОЧЕМУ ИМЕННО ТАК</h3>
+    <ol>
+      <li><b>24 ГБ VRAM за разумные деньги:</b> 2× RTX 3060 12 ГБ. Qwen4-35B-A3B влезает и работает локально.</li>
+      <li><b>SLI не нужен:</b> у 3060 нет NVLink — карты складывают память программно (llama.cpp / vLLM / Ollama).</li>
+      <li><b>Плата ATX с разносом слотов:</b> между картами 2–3 свободных слота, иначе верхняя задыхается.</li>
+      <li><b>Питание:</b> БП 750–850 Вт 80+ Gold, каждой карте — свой кабель 8-pin (пик до 340 Вт).</li>
+      <li><b>Бюджет:</b> новый набор 5 500–6 500 BYN · б/у 2 800–3 500 BYN (−40–50 %).</li>
+      <li><b>Б/у — только с проверкой:</b> личная встреча или манибэк, FurMark / OCCT 15–20 минут, смотреть HotSpot и шум вентиляторов.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+/* ═════════НАСТРОЙКИ════════ 
+   меняешь только это */
+const GOAL = 6500;                 // цель, BYN — новый комплект
+const GOAL_USED = 3500;            // запасной вариант — б/у комплект
+const CURRENCY = "BYN";
+const KOPILKA = [                  // пополнения копилки
+  { month: "Январь 2027", amount: 500 },   // ← пока план
+];
+
+/* ═════════СЧИТАЕТСЯ САМО════════ */
+const fmt = n => n.toLocaleString("ru-RU");
+let cum = 0;
+const rows = [];
+for (const k of KOPILKA) {
+  cum += k.amount;
+  const p = Math.min(100, Math.round(cum / GOAL * 100));
+  const pu = Math.min(100, Math.round(cum / GOAL_USED * 100));
+  rows.push(`<tr>
+     <td>${k.month}</td>
+     <td class="sum">+${fmt(k.amount)} ${CURRENCY}</td>
+     <td class="cum">${fmt(cum)} ${CURRENCY}</td>
+     <td><div class="bar"><i style="width:${p}%"></i></div>${p}%</td>
+     <td>${pu}%</td>
+   </tr>`);
+}
+const total = cum;
+const pct = Math.min(100, Math.round(total / GOAL * 100));
+const pctUsed = Math.min(100, Math.round(total / GOAL_USED * 100));
+rows.push(`<tr class="total">
+    <td>ИТОГО</td><td class="sum">${fmt(total)} ${CURRENCY}</td>
+    <td class="cum">${fmt(total)} ${CURRENCY}</td><td>${pct}%</td><td>${pctUsed}%</td></tr>`);
+document.getElementById("rows").innerHTML = rows.join("");
+document.getElementById("fill").style.width = pct + "%";
+document.getElementById("pct").textContent = pct + "%";
+document.getElementById("ufill").style.width = pctUsed + "%";
+document.getElementById("upct").textContent = pctUsed + "%";
+document.getElementById("have").textContent = fmt(total) + " " + CURRENCY;
+document.getElementById("goalLine").textContent = "цель: " + fmt(GOAL) + " " + CURRENCY;
+</script>
+</body>
+</html>
