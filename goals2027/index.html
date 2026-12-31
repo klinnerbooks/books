@@ -171,6 +171,11 @@
                   background:#0a0e13;color:var(--text);font-size:13px}
   .step-add button{padding:0 10px;border-radius:8px;border:1px solid #6b7a8a;background:none;
                    color:#c8d4e0;cursor:pointer;font-size:14px}
+
+  /* ── План eBay по неделям ── */
+  .week{border:1px solid #2c3a47;border-radius:10px;background:#0d1218;padding:10px 12px;margin-bottom:10px}
+  .week-h{font-weight:900;color:var(--acid);font-size:14px;letter-spacing:.5px;margin-bottom:6px}
+  .week .steps{margin:0;border-left:none;padding-left:0}
 </style>
 </head>
 <body>
@@ -294,6 +299,7 @@ function renderTabs() {
   let h = GOALS.map(g =>
     `<button class="tab ${g.id === cur ? "on" : ""}" onclick="show('${g.id}')">${g.tab}</button>`).join("");
   h += `<button class="tab ${cur === "plan" ? "on" : ""}" onclick="show('plan')">🧭 ЧТО ДЕЛАТЬ</button>`;
+  h += `<button class="tab ${cur === "wplan" ? "on" : ""}" onclick="show('wplan')">📅 ПЛАН eBay</button>`;
   document.getElementById("tabs").innerHTML = h;
 }
 
@@ -302,6 +308,7 @@ function show(id) { cur = id; renderTabs(); renderGoal(); }
 /* ═════════ СТРАНИЦА ЦЕЛИ ═════════ */
 function renderGoal() {
   if (cur === "plan") { renderPlan(); return; }
+  if (cur === "wplan") { renderWplan(); return; }
   const g = GOALS.find(x => x.id === cur), st = gstate(cur);
   const isLed = g.id === "ebay";
 
@@ -592,6 +599,76 @@ function addStep(i) {
 function toggleStep(i, j) { const sp = planState().items[i].steps[j]; sp.done = !sp.done; save(); renderPlan(); }
 function delStep(i, j) { planState().items[i].steps.splice(j, 1); save(); renderPlan(); }
 
+
+/* ═════════ ПЛАН eBay ПО НЕДЕЛЯМ ═════════ */
+const WPLAN_DEFAULT = [
+  { title: "Неделя 1 · 01–04.01", items: [
+    "Shop Basic в Англии — отменить до 02.01, чтобы не платить £27+VAT",
+    "Больше книг: по 1 книге в день в Польше (через Германию)",
+    "Заменить заголовки у 10 лотов без просмотров",
+    "Смотреть, как идут продажи акции (до 08.01)"
+  ]},
+  { title: "Неделя 2 · 05–11.01", items: [
+    "08.01 — последний день акции SALE",
+    "09.01 — пересчитать цены Великобритании: прибыль от £3.5 с книги",
+    "09.01 — переоценка Германии после акции",
+    "После недели показов — включить рекламу в Польше"
+  ]},
+  { title: "Неделя 3 · 12–18.01", items: [
+    "Австралия — снять лоты и не продлевать",
+    "Shop: открыть в Германии, ссылку — в профиль и витрину",
+    "Канада: снизить цены на 5 книг с просмотрами; новые не выставлять",
+    "17.01 — напоминание: «Атомные привычки» (PL) заканчивается 20.01"
+  ]},
+  { title: "Неделя 4 · 19–25.01", items: [
+    "20.01 — «Атомные привычки» (PL): снять или продлить",
+    "22.01 — «Мастер и Маргарита» и «Преступление и наказание» (PL)",
+    "23.01 — «Лавр» (PL)",
+    "24–27.01 — «Проект Аве Мария», «Дюна», «Идиот», «Остров Сахалин»"
+  ]},
+  { title: "Неделя 5 · 26–31.01", items: [
+    "26.01, 10:00 — скачать выгрузку eBay (Verkäufer-Cockpit) за январь",
+    "26.01 — скриншот DeepSeek Platform (Usage → Cost) за январь",
+    "27.01 — снять все польские лоты (последний — «Остров Сахалин»)"
+  ]}
+];
+function wplanState() {
+  if (!S.wplan) S.wplan = { seeded: false, weeks: [] };
+  if (!S.wplan.weeks) S.wplan.weeks = [];
+  return S.wplan;
+}
+function renderWplan() {
+  const w = wplanState();
+  let html = "";
+  w.weeks.forEach((wk, i) => {
+    let its = "";
+    wk.items.forEach((it, j) => {
+      its += `<li class="step ${it.done ? "done" : ""}">
+        <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleWplan(${i},${j})"><span>${escPlan(it.text)}</span></label>
+        <button class="del" onclick="delWplan(${i},${j})" title="убрать">✕</button></li>`;
+    });
+    its += `<li class="step-add"><input id="wpIn${i}" placeholder="＋ задача на эту неделю"
+             onkeydown="if(event.key==='Enter')addWplan(${i})"><button onclick="addWplan(${i})">＋</button></li>`;
+    html += `<div class="week"><div class="week-h">${escPlan(wk.title)}</div><ul class="steps">${its}</ul></div>`;
+  });
+  const left = w.weeks.reduce((a, wk) => a + wk.items.filter(x => !x.done).length, 0);
+  document.getElementById("goalView").innerHTML = `
+    <div class="card">
+      <div class="goal-name">📅 ПЛАН eBay — ЧТО И КОГДА</div>
+      <div class="goal-note">по неделям · осталось ${left} задач · галочка — сделано</div>
+      ${html}
+    </div>`;
+}
+function addWplan(i) {
+  const el = document.getElementById("wpIn" + i);
+  const t = el.value.trim();
+  if (!t) return;
+  wplanState().weeks[i].items.push({ text: t, done: false });
+  save(); renderWplan();
+}
+function toggleWplan(i, j) { const it = wplanState().weeks[i].items[j]; it.done = !it.done; save(); renderWplan(); }
+function delWplan(i, j) { wplanState().weeks[i].items.splice(j, 1); save(); renderWplan(); }
+
 function openPop(id) {
   const g = GOALS.find(x => x.id === id);
   document.getElementById("ovTitle").textContent = g.popup.title;
@@ -700,6 +777,15 @@ migrateLedger();
     }
   });
   save();
+})();
+
+(function seedWplan() {
+  const w = wplanState();
+  if (!w.seeded) {
+    w.seeded = true;
+    if (!w.weeks.length) w.weeks = WPLAN_DEFAULT.map(x => ({ title: x.title, items: x.items.map(t => ({ text: t, done: false })) }));
+    save();
+  }
 })();
 
 renderTabs();
