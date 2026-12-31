@@ -58,7 +58,7 @@
   .battery-cap{position:absolute;bottom:-22px;left:0;right:0;text-align:center;
                font-size:12px;color:var(--muted)}
   .money{display:flex;flex-direction:column;gap:2px;min-width:190px;padding-bottom:4px}
-  .money .big{font-size:26px;font-weight:900;color:var(--acid)}
+  .money .big{font-size:26px;font-weight:900;color:var(--acid);white-space:nowrap}
   .money span{font-size:13px;color:var(--muted)}
 
   /* Запасной вариант — б/у */
@@ -124,6 +124,17 @@
     .ubattery{flex:1 1 auto}
     th,td{padding:7px 6px;font-size:12.5px}
   }
+  /* ── Форма добавления взноса ── */
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .add-row input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:10px;
+                 border:1px solid #3c4a57;background:#0d1218;color:var(--text);font-size:15px}
+  .add-row input:focus{outline:2px solid var(--acid);border-color:var(--acid)}
+  .addbtn{margin-top:0}
+  .add-tools{margin:0 0 4px}
+  .copybtn{padding:8px 12px;border-radius:10px;border:1px solid var(--acid);background:transparent;
+           color:var(--acid);font-weight:700;font-size:13px;cursor:pointer}
+  .del{background:none;border:1px solid #6b7a8a;color:#c8d4e0;border-radius:8px;
+       padding:0 7px;cursor:pointer;font-size:12px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -168,9 +179,21 @@
     <tbody id="rows"></tbody>
   </table>
 
+  <h2 class="sec">＋ ДОБАВИТЬ ВЗНОС</h2>
+  <div class="add-row">
+    <input id="inMonth" placeholder="Месяц (напр. Февраль 2027)">
+    <input id="inAmount" type="number" inputmode="numeric" min="1" step="any" placeholder="Сумма, BYN">
+    <button class="btn addbtn" onclick="addEntry()">＋ Добавить</button>
+  </div>
+  <div class="add-tools">
+    <button class="copybtn" onclick="copyList()">📋 Скопировать список — прислать Кай</button>
+  </div>
+
   <div class="hint">
-    Чтобы пополнить копилку — впиши сумму внизу файла в блок <b>KOPILKA</b>
-    (или скажи Кай в чате: «добавь 500 на ПК»). Цель по сумме тоже меняется там — <b>GOAL</b>.
+    Взносы из этой формы хранятся в этом браузере. Чтобы они были на всех
+    устройствах — нажми «📋 Скопировать список» и пришли Кай в чат:
+    она впишет их в файл. Базовый взнос (<b>KOPILKA</b>) и цели (<b>GOAL</b>,
+    <b>GOAL_USED</b>) по-прежнему внизу страницы.
   </div>
 </div>
 
@@ -201,34 +224,75 @@ const KOPILKA = [                  // пополнения копилки
 ];
 
 /* ═════════СЧИТАЕТСЯ САМО════════ */
+const LS_KEY = "kopilka2027_extra";
+let extra = [];
+try { extra = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { extra = []; }
+
 const fmt = n => n.toLocaleString("ru-RU");
-let cum = 0;
-const rows = [];
-for (const k of KOPILKA) {
-  cum += k.amount;
-  const p = Math.min(100, Math.round(cum / GOAL * 100));
-  const pu = Math.min(100, Math.round(cum / GOAL_USED * 100));
-  rows.push(`<tr>
-     <td>${k.month}</td>
-     <td class="sum">+${fmt(k.amount)} ${CURRENCY}</td>
-     <td class="cum">${fmt(cum)} ${CURRENCY}</td>
-     <td><div class="bar"><i style="width:${p}%"></i></div>${p}%</td>
-     <td>${pu}%</td>
-   </tr>`);
+
+function render() {
+  const list = KOPILKA.concat(extra);
+  let cum = 0;
+  const rows = [];
+  list.forEach((k, i) => {
+    cum += k.amount;
+    const p = Math.min(100, Math.round(cum / GOAL * 100));
+    const pu = Math.min(100, Math.round(cum / GOAL_USED * 100));
+    const del = i >= KOPILKA.length
+      ? ` <button class="del" onclick="delEntry(${i - KOPILKA.length})" title="убрать">✕</button>` : "";
+    rows.push(`<tr>
+       <td>${k.month}${del}</td>
+       <td class="sum">+${fmt(k.amount)} ${CURRENCY}</td>
+       <td class="cum">${fmt(cum)} ${CURRENCY}</td>
+       <td><div class="bar"><i style="width:${p}%"></i></div>${p}%</td>
+       <td>${pu}%</td>
+     </tr>`);
+  });
+  const total = cum;
+  const pct = Math.min(100, Math.round(total / GOAL * 100));
+  const pctUsed = Math.min(100, Math.round(total / GOAL_USED * 100));
+  rows.push(`<tr class="total">
+      <td>ИТОГО</td><td class="sum">${fmt(total)} ${CURRENCY}</td>
+      <td class="cum">${fmt(total)} ${CURRENCY}</td><td>${pct}%</td><td>${pctUsed}%</td></tr>`);
+  document.getElementById("rows").innerHTML = rows.join("");
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("ufill").style.width = pctUsed + "%";
+  document.getElementById("upct").textContent = pctUsed + "%";
+  document.getElementById("have").textContent = fmt(total) + " " + CURRENCY;
+  document.getElementById("goalLine").textContent = "цель: " + fmt(GOAL) + " " + CURRENCY;
 }
-const total = cum;
-const pct = Math.min(100, Math.round(total / GOAL * 100));
-const pctUsed = Math.min(100, Math.round(total / GOAL_USED * 100));
-rows.push(`<tr class="total">
-    <td>ИТОГО</td><td class="sum">${fmt(total)} ${CURRENCY}</td>
-    <td class="cum">${fmt(total)} ${CURRENCY}</td><td>${pct}%</td><td>${pctUsed}%</td></tr>`);
-document.getElementById("rows").innerHTML = rows.join("");
-document.getElementById("fill").style.width = pct + "%";
-document.getElementById("pct").textContent = pct + "%";
-document.getElementById("ufill").style.width = pctUsed + "%";
-document.getElementById("upct").textContent = pctUsed + "%";
-document.getElementById("have").textContent = fmt(total) + " " + CURRENCY;
-document.getElementById("goalLine").textContent = "цель: " + fmt(GOAL) + " " + CURRENCY;
+
+function addEntry() {
+  const a = parseFloat(String(document.getElementById("inAmount").value).replace(",", "."));
+  if (!(a > 0)) { alert("Введи сумму больше нуля"); return; }
+  let m = document.getElementById("inMonth").value.trim();
+  if (!m) m = new Date().toLocaleString("ru-RU", { month: "long", year: "numeric" });
+  extra.push({ month: m, amount: a });
+  localStorage.setItem(LS_KEY, JSON.stringify(extra));
+  document.getElementById("inMonth").value = "";
+  document.getElementById("inAmount").value = "";
+  render();
+}
+
+function delEntry(i) {
+  extra.splice(i, 1);
+  localStorage.setItem(LS_KEY, JSON.stringify(extra));
+  render();
+}
+
+function copyList() {
+  const txt = JSON.stringify(KOPILKA.concat(extra));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(
+      () => alert("Скопировано — пришли Кай в чат 👍"),
+      () => prompt("Скопируй вручную:", txt));
+  } else {
+    prompt("Скопируй вручную:", txt);
+  }
+}
+
+render();
 </script>
 </body>
 </html>
