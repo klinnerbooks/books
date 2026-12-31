@@ -156,11 +156,21 @@
 
   /* ── Вторая карта: что надо сделать ── */
   .plan-list{list-style:none;padding:0;margin:0 0 18px}
-  .plan-list li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
-                padding:11px 13px;border:1px solid #2c3a47;border-radius:10px;margin-bottom:8px;background:#0d1218}
-  .plan-list li.done span{text-decoration:line-through;color:var(--muted)}
-  .plan-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.35}
-  .plan-list input[type=checkbox]{width:19px;height:19px;accent-color:var(--acid);margin-top:1px;flex:0 0 auto}
+  .plan-list > li{border:1px solid #2c3a47;border-radius:10px;margin-bottom:10px;background:#0d1218;padding:11px 13px}
+  .plan-main{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+  .plan-main label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.35;font-weight:700}
+  .plan-main input[type=checkbox]{width:19px;height:19px;accent-color:var(--acid);margin-top:1px;flex:0 0 auto}
+  .plan-list > li.done > .plan-main span{text-decoration:line-through;color:var(--muted)}
+  .steps{list-style:none;margin:9px 0 0 29px;padding:0 0 0 10px;border-left:2px solid #26333f}
+  .steps .step{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:3px 0}
+  .steps .step label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#c8d4e0;cursor:pointer;line-height:1.3}
+  .steps .step input[type=checkbox]{width:16px;height:16px;accent-color:var(--acid);margin-top:1px;flex:0 0 auto}
+  .steps .step.done span{text-decoration:line-through;color:var(--muted)}
+  .step-add{display:flex;gap:6px;margin-top:5px}
+  .step-add input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid #33414f;
+                  background:#0a0e13;color:var(--text);font-size:13px}
+  .step-add button{padding:0 10px;border-radius:8px;border:1px solid #6b7a8a;background:none;
+                   color:#c8d4e0;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
@@ -449,22 +459,67 @@ const PLAN_DEFAULT = [
   "Австралия — убираем",
   "Shop: перенести из Великобритании в Германию"
 ];
+const PLAN_STEPS = {
+  "Больше книг — сейчас Польша (через Германию)": [
+    "Выставлять по 1 книге в день на ebay.pl",
+    "Взять 10 лучших книг из немецких и английских лотов и перенести на Польшу",
+    "Следить за сторожем: за 3 дня до конца лота — продлить или снять",
+    "Раз в неделю смотреть, какие книги в Польше продались, и повторять их"
+  ],
+  "Великобритания: после акции (до 08.01) адаптировать цены": [
+    "09.01 после SALE — выгрузить просмотры и продажи по лотам",
+    "Пересчитать цены так, чтобы с книги выходило от 3,5 фунта",
+    "Лоты без просмотров — переписать заголовок или снять",
+    "Сравнить с медианой eBay.co.uk и подрезать, где дороже"
+  ],
+  "Канада: книги не продаются — снизить цены / поменять ассортимент": [
+    "Посмотреть, какие 5 книг чаще смотрят, — им снизить цену на 10–15 %",
+    "Сравнить цены с медианой eBay.ca",
+    "Новые лоты в Канаду не выставлять, пока не пойдут продажи"
+  ],
+  "Австралия — убираем": [
+    "Снять 5 австралийских лотов и не продлевать",
+    "Проверить, были ли просмотры: если ноль — закрыть сразу",
+    "Фото и описания этих книг пустить в Польшу и Германию"
+  ],
+  "Shop: перенести из Великобритании в Германию": [
+    "Отменить Shop Basic в Англии до 02.01, чтобы не платить £27",
+    "Открыть Shop на eBay.de",
+    "Перенести ссылку на магазин в профиль и витрину"
+  ]
+};
 function planState() {
   if (!S.plan) S.plan = { seeded: false, items: [] };
   if (!S.plan.items) S.plan.items = [];
   return S.plan;
+}
+function ensureSteps(it) {
+  if (!Array.isArray(it.steps)) it.steps = (PLAN_STEPS[it.text] || []).map(t => ({ text: t, done: false }));
+  return it;
 }
 function escPlan(t) {
   return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function renderPlan() {
   const p = planState();
+  p.items.forEach(it => { const had = Array.isArray(it.steps); ensureSteps(it); if (!had) save(); });
   let rows = "";
   p.items.forEach((it, i) => {
+    let st = "";
+    it.steps.forEach((sp, j) => {
+      st += `<li class="step ${sp.done ? "done" : ""}">
+        <label><input type="checkbox" ${sp.done ? "checked" : ""} onchange="toggleStep(${i},${j})"><span>${escPlan(sp.text)}</span></label>
+        <button class="del" onclick="delStep(${i},${j})" title="убрать">✕</button></li>`;
+    });
+    st += `<li class="step-add"><input id="stepIn${i}" placeholder="＋ свой шаг"
+             onkeydown="if(event.key==='Enter')addStep(${i})">
+             <button onclick="addStep(${i})">＋</button></li>`;
     rows += `<li class="${it.done ? "done" : ""}">
-      <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="togglePlan(${i})">
-      <span>${escPlan(it.text)}</span></label>
-      <button class="del" onclick="delPlan(${i})" title="убрать">✕</button></li>`;
+      <div class="plan-main">
+        <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="togglePlan(${i})"><span>${escPlan(it.text)}</span></label>
+        <button class="del" onclick="delPlan(${i})" title="убрать">✕</button>
+      </div>
+      <ul class="steps">${st}</ul></li>`;
   });
   if (!p.items.length) rows = `<li style="color:var(--muted)">пока пусто — добавь пункт</li>`;
   const left = p.items.filter(x => !x.done).length;
@@ -479,18 +534,27 @@ function renderPlan() {
         <input id="planText" placeholder="Что надо сделать">
         <button class="btn addbtn" onclick="addPlan()">＋ Добавить</button>
       </div>
-      <div class="hint">Пункты хранятся в этом браузере (localStorage). Галочка — сделано.</div>
+      <div class="hint">Пункты и шаги хранятся в этом браузере (localStorage). Галочка — сделано.</div>
     </div>`;
 }
 function addPlan() {
   const el = document.getElementById("planText");
   const t = el.value.trim();
   if (!t) return;
-  planState().items.push({ text: t, done: false });
+  planState().items.push({ text: t, done: false, steps: (PLAN_STEPS[t] || []).map(x => ({ text: x, done: false })) });
   save(); renderPlan();
 }
 function togglePlan(i) { const it = planState().items[i]; it.done = !it.done; save(); renderPlan(); }
 function delPlan(i) { planState().items.splice(i, 1); save(); renderPlan(); }
+function addStep(i) {
+  const el = document.getElementById("stepIn" + i);
+  const t = el.value.trim();
+  if (!t) return;
+  ensureSteps(planState().items[i]).steps.push({ text: t, done: false });
+  save(); renderPlan();
+}
+function toggleStep(i, j) { const sp = planState().items[i].steps[j]; sp.done = !sp.done; save(); renderPlan(); }
+function delStep(i, j) { planState().items[i].steps.splice(j, 1); save(); renderPlan(); }
 
 function openPop(id) {
   const g = GOALS.find(x => x.id === id);
@@ -578,9 +642,11 @@ migrateLedger();
   const p = planState();
   if (!p.seeded) {
     p.seeded = true;
-    if (!p.items.length) p.items = PLAN_DEFAULT.map(t => ({ text: t, done: false }));
+    if (!p.items.length) p.items = PLAN_DEFAULT.map(t => ({ text: t, done: false, steps: (PLAN_STEPS[t] || []).map(x => ({ text: x, done: false })) }));
     save();
   }
+  p.items.forEach(it => ensureSteps(it));
+  save();
 })();
 
 renderTabs();
