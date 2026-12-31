@@ -452,11 +452,26 @@ migrateLedger();
   const st = gstate("ebay");
   if (!st.ledger.some(e => e.seed === "dec_fees_2026")) {
     st.ledger.push({
-      date: "10–19.12",
-      note: "30 лотов · Angebotsgebühr 0,44 €/лот",
-      amount: 13.2,
+      date: "31.12",
+      note: "67 лотов · Angebotsgebühr 0,41–0,44 €/лот (3–31.12)",
+      amount: 29.19,
       type: "lot",
       seed: "dec_fees_2026"
+    });
+    save();
+  }
+  /* обновляем у тех, у кого в памяти осталась старая цифра 13,20 */
+  const f = st.ledger.find(e => e.seed === "dec_fees_2026");
+  if (f && f.amount !== 29.19) {
+    f.amount = 29.19; f.note = "67 лотов · Angebotsgebühr 0,41–0,44 €/лот (3–31.12)"; f.date = "31.12"; save();
+  }
+  if (!st.ledger.some(e => e.seed === "dec_reserve_2026")) {
+    st.ledger.push({
+      date: "31.12",
+      note: "Mindestpreisgebühr (резервная цена) ×3",
+      amount: 1.6,
+      type: "lot",
+      seed: "dec_reserve_2026"
     });
     save();
   }
