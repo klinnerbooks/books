@@ -627,7 +627,8 @@ const WPLAN_DEFAULT = [
     "08.01 — последний день акции SALE",
     "09.01 — пересчитать цены Великобритании: прибыль от £3.5 с книги",
     "09.01 — переоценка Германии после акции",
-    "После недели показов — включить рекламу в Польше"
+    "После недели показов — включить рекламу в Польше",
+    "после 06.01 — включить рекламу General (3 % от продажи) на eBay.de"
   ]},
   { title: "Неделя 3 · 12–18.01", items: [
     "Австралия — снять лоты и не продлевать",
@@ -985,6 +986,14 @@ migrateLedger();
     save();
   }
   w.weeks.forEach(wk => wk.items.forEach(it => wsteps(it)));
+  /* после 06.01 — добавить задачу про рекламу General на eBay.de (один раз) */
+  try {
+    const wk2 = w.weeks[1];
+    if (wk2 && !wk2.items.some(x => /eBay\.de/.test(x.text || ""))) {
+      const t = "после 06.01 — включить рекламу General (3 % от продажи) на eBay.de";
+      wk2.items.push({ text: t, done: false, steps: [{ text: "Seller Hub → Anzeigen → Kampagnen → Allgemeine Strategie (General)", done: false }, { text: "выбрать немецкие лоты, ставка 3 %", done: false }] });
+    }
+  } catch (e) {}
   save();
 })();
 
