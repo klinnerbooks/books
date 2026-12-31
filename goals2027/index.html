@@ -42,7 +42,7 @@
   .goal-note{color:var(--muted);font-size:14px;margin:0 0 18px}
 
   /* Батарейка */
-  .battery-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .battery-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
   .battery{position:relative;flex:1 1 320px;min-width:240px;height:86px;
            border:4px solid var(--acid);border-radius:14px;background:#020305;
            padding:7px;display:flex;align-items:stretch}
@@ -109,6 +109,21 @@
   .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--acid2),var(--acid))}
   tr.total td{border-top:2px solid var(--acid);border-bottom:none;font-weight:900;font-size:15px}
   .hint{color:var(--muted);font-size:12.5px;margin-top:16px}
+
+  /* ── Телефон ── */
+  @media (max-width: 560px){
+    .battery-row{flex-direction:column;align-items:stretch;margin-bottom:38px}
+    .battery{min-width:0;flex:0 0 auto;height:78px}
+    .battery-pct{font-size:26px}
+    .battery-cap{bottom:-20px}
+    .money{flex-direction:row;align-items:baseline;gap:10px;min-width:0}
+    .money .big{font-size:24px}
+    .money span{font-size:12.5px}
+    .used-row{gap:8px}
+    .used-label{flex:1 1 100%}
+    .ubattery{flex:1 1 auto}
+    th,td{padding:7px 6px;font-size:12.5px}
+  }
 </style>
 </head>
 <body>
