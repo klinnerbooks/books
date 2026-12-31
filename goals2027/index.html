@@ -176,6 +176,10 @@
   .week{border:1px solid #2c3a47;border-radius:10px;background:#0d1218;padding:10px 12px;margin-bottom:10px}
   .week-h{font-weight:900;color:var(--acid);font-size:14px;letter-spacing:.5px;margin-bottom:6px}
   .week .steps{margin:0;border-left:none;padding-left:0}
+
+  .wlist{list-style:none;margin:0;padding:0}
+  .wtask{display:block}
+  .wtask .steps{margin:6px 0 4px 22px}
 </style>
 </head>
 <body>
@@ -632,6 +636,95 @@ const WPLAN_DEFAULT = [
     "27.01 — снять все польские лоты (последний — «Остров Сахалин»)"
   ]}
 ];
+
+const WPLAN_STEPS = {
+  "Shop Basic в Англии — отменить до 02.01, чтобы не платить £27+VAT": [
+    "Seller Hub → Abonnements / Подписки",
+    "Отменить Shop Basic до 02.01",
+    "Проверить, что £27+VAT не списались"
+  ],
+  "Больше книг: по 1 книге в день в Польше (через Германию)": [
+    "Выбрать 7 книг из немецких лотов",
+    "Выставлять по одной в день, в 08:00, на ebay.pl",
+    "Проверить, что видны фото и цена"
+  ],
+  "Заменить заголовки у 10 лотов без просмотров": [
+    "Найти 10 лотов без просмотров (Seller Hub → Aktive Angebote)",
+    "Переписать: автор + название + «на русском» + ключевые слова",
+    "Через неделю сравнить просмотры"
+  ],
+  "Смотреть, как идут продажи акции (до 08.01)": [
+    "Раз в два дня смотреть продажи и просмотры",
+    "Записывать, что продалось"
+  ],
+  "08.01 — последний день акции SALE": [
+    "08.01 вечером проверить, что скидки сняты",
+    "Посчитать, сколько продалось за акцию"
+  ],
+  "09.01 — пересчитать цены Великобритании: прибыль от £3.5 с книги": [
+    "Выгрузить просмотры и продажи по лотам",
+    "Поднять цены, где прибыль меньше £3.5",
+    "Сравнить с медианой eBay.co.uk"
+  ],
+  "09.01 — переоценка Германии после акции": [
+    "Пересчитать немецкие лоты по плану",
+    "Проверить, что цена ниже медианы eBay.pl"
+  ],
+  "После недели показов — включить рекламу в Польше": [
+    "Выбрать лоты, где уже есть просмотры",
+    "Включить рекламу, бюджет 2–3 %",
+    "Следить за расходом и продажами"
+  ],
+  "Австралия — снять лоты и не продлевать": [
+    "Закрыть 5 австралийских лотов",
+    "Проверить, что они не продлятся сами"
+  ],
+  "Shop: открыть в Германии, ссылку — в профиль и витрину": [
+    "Оформить Shop на eBay.de",
+    "Ссылку на магазин — в профиль и на витрину"
+  ],
+  "Канада: снизить цены на 5 книг с просмотрами; новые не выставлять": [
+    "Выбрать 5 книг с просмотрами",
+    "Снизить цену на 10–15 %",
+    "Новые лоты в Канаду пока не ставить"
+  ],
+  "17.01 — напоминание: «Атомные привычки» (PL) заканчивается 20.01": [
+    "Проверить лот 138019968541",
+    "Решить: продлить или снять"
+  ],
+  "20.01 — «Атомные привычки» (PL): снять или продлить": [
+    "Если продлеваем — платим за продление",
+    "Если снимаем — не платить повторно"
+  ],
+  "22.01 — «Мастер и Маргарита» и «Преступление и наказание» (PL)": [
+    "Проверить оба лота",
+    "Решить по каждому: продлить или снять"
+  ],
+  "23.01 — «Лавр» (PL)": [
+    "Проверить лот 138025570918",
+    "Решить: продлить или снять"
+  ],
+  "24–27.01 — «Проект Аве Мария», «Дюна», «Идиот», «Остров Сахалин»": [
+    "Проверить лоты",
+    "Решить: продлить или снять"
+  ],
+  "26.01, 10:00 — скачать выгрузку eBay (Verkäufer-Cockpit) за январь": [
+    "Seller Hub → Zahlungen → Alle Transaktionen",
+    "Скачать PDF за январь и прислать в чат"
+  ],
+  "26.01 — скриншот DeepSeek Platform (Usage → Cost) за январь": [
+    "Открыть DeepSeek Platform → Usage",
+    "Скриншот за январь — в чат"
+  ],
+  "27.01 — снять все польские лоты (последний — «Остров Сахалин»)": [
+    "Снять лоты, не продлевать",
+    "Проверить, что в Польше пусто"
+  ]
+};
+function wsteps(it) {
+  if (!Array.isArray(it.steps)) it.steps = (WPLAN_STEPS[it.text] || []).map(t => ({ text: t, done: false }));
+  return it.steps;
+}
 function wplanState() {
   if (!S.wplan) S.wplan = { seeded: false, weeks: [] };
   if (!S.wplan.weeks) S.wplan.weeks = [];
@@ -643,13 +736,23 @@ function renderWplan() {
   w.weeks.forEach((wk, i) => {
     let its = "";
     wk.items.forEach((it, j) => {
-      its += `<li class="step ${it.done ? "done" : ""}">
-        <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleWplan(${i},${j})"><span>${escPlan(it.text)}</span></label>
-        <button class="del" onclick="delWplan(${i},${j})" title="убрать">✕</button></li>`;
+      const st = wsteps(it);
+      let sub = "";
+      st.forEach((sp, k) => {
+        sub += `<li class="step ${sp.done ? "done" : ""}">
+          <label><input type="checkbox" ${sp.done ? "checked" : ""} onchange="toggleWstep(${i},${j},${k})"><span>${escPlan(sp.text)}</span></label>
+          <button class="del" onclick="delWstep(${i},${j},${k})" title="убрать">✕</button></li>`;
+      });
+      sub += `<li class="step-add"><input id="wsIn${i}_${j}" placeholder="＋ шаг"
+               onkeydown="if(event.key==='Enter')addWstep(${i},${j})"><button onclick="addWstep(${i},${j})">＋</button></li>`;
+      its += `<li class="step wtask ${it.done ? "done" : ""}">
+        <label><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleWplan(${i},${j})"><span><b>${escPlan(it.text)}</b></span></label>
+        <button class="del" onclick="delWplan(${i},${j})" title="убрать">✕</button>
+        <ul class="steps">${sub}</ul></li>`;
     });
     its += `<li class="step-add"><input id="wpIn${i}" placeholder="＋ задача на эту неделю"
              onkeydown="if(event.key==='Enter')addWplan(${i})"><button onclick="addWplan(${i})">＋</button></li>`;
-    html += `<div class="week"><div class="week-h">${escPlan(wk.title)}</div><ul class="steps">${its}</ul></div>`;
+    html += `<div class="week"><div class="week-h">${escPlan(wk.title)}</div><ul class="wlist">${its}</ul></div>`;
   });
   const left = w.weeks.reduce((a, wk) => a + wk.items.filter(x => !x.done).length, 0);
   document.getElementById("goalView").innerHTML = `
@@ -667,6 +770,15 @@ function addWplan(i) {
   save(); renderWplan();
 }
 function toggleWplan(i, j) { const it = wplanState().weeks[i].items[j]; it.done = !it.done; save(); renderWplan(); }
+function addWstep(i, j) {
+  const el = document.getElementById("wsIn" + i + "_" + j);
+  const t = el.value.trim();
+  if (!t) return;
+  wsteps(wplanState().weeks[i].items[j]).push({ text: t, done: false });
+  save(); renderWplan();
+}
+function toggleWstep(i, j, k) { const sp = wsteps(wplanState().weeks[i].items[j])[k]; sp.done = !sp.done; save(); renderWplan(); }
+function delWstep(i, j, k) { wsteps(wplanState().weeks[i].items[j]).splice(k, 1); save(); renderWplan(); }
 function delWplan(i, j) { wplanState().weeks[i].items.splice(j, 1); save(); renderWplan(); }
 
 function openPop(id) {
@@ -783,9 +895,11 @@ migrateLedger();
   const w = wplanState();
   if (!w.seeded) {
     w.seeded = true;
-    if (!w.weeks.length) w.weeks = WPLAN_DEFAULT.map(x => ({ title: x.title, items: x.items.map(t => ({ text: t, done: false })) }));
+    if (!w.weeks.length) w.weeks = WPLAN_DEFAULT.map(x => ({ title: x.title, items: x.items.map(t => ({ text: t, done: false, steps: (WPLAN_STEPS[t] || []).map(y => ({ text: y, done: false })) })) }));
     save();
   }
+  w.weeks.forEach(wk => wk.items.forEach(it => wsteps(it)));
+  save();
 })();
 
 renderTabs();
