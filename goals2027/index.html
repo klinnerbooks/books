@@ -692,8 +692,8 @@ migrateLedger();
   p.items.forEach(it => {
     const tx = (it.text || "").trim();
     if (/удопить|удвоить/i.test(tx) && /польш/i.test(tx)) {
-      it.text = NEW_KEY;
-      it.steps = stepsFor(NEW_KEY).map(x => ({ text: x, done: false }));
+      it.text = "Все выставленные лоты в Польше удалить";
+      it.steps = stepsFor("Все выставленные лоты в Польше удалить").map(x => ({ text: x, done: false }));
     }
   });
   save();
