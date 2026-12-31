@@ -57,7 +57,7 @@
                letter-spacing:1px}
   .battery-cap{position:absolute;bottom:-22px;left:0;right:0;text-align:center;
                font-size:12px;color:var(--muted)}
-  .money{display:flex;flex-direction:column;gap:2px;min-width:190px;padding-bottom:4px}
+  .money{display:flex;flex-direction:column;gap:2px;min-width:190px;padding-bottom:4px;flex:0 0 auto}
   .money .big{font-size:26px;font-weight:900;color:var(--acid);white-space:nowrap}
   .money span{font-size:13px;color:var(--muted)}
 
@@ -135,6 +135,15 @@
            color:var(--acid);font-weight:700;font-size:13px;cursor:pointer}
   .del{background:none;border:1px solid #6b7a8a;color:#c8d4e0;border-radius:8px;
        padding:0 7px;cursor:pointer;font-size:12px;margin-left:6px}
+  /* ── Другие цели 2027 ── */
+  .ocard{border:1px solid #4a5a20;box-shadow:none;padding:14px 14px 16px;margin:0 0 14px}
+  .orow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .og{width:110px;padding:6px 8px;border-radius:8px;border:1px solid #3c4a57;
+      background:#0d1218;color:var(--text);font-size:14px}
+  .oentry{font-size:13px;margin:4px 0}
+  .oentries{margin-top:9px}
+  .ocard .ubattery{height:26px}
+  .ocard .add-row input{flex:1 1 120px;padding:8px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -195,6 +204,8 @@
     она впишет их в файл. Базовый взнос (<b>KOPILKA</b>) и цели (<b>GOAL</b>,
     <b>GOAL_USED</b>) по-прежнему внизу страницы.
   </div>
+  <h2 class="sec">ДРУГИЕ ЦЕЛИ 2027</h2>
+  <div id="otherGoals"></div>
 </div>
 
 <!-- ПОП-АП -->
@@ -292,6 +303,74 @@ function copyList() {
 }
 
 render();
+
+/* ═════════ ДРУГИЕ ЦЕЛИ 2027 ═════════ */
+const OTHER_DEFS = [
+  { id: "house", name: "🏡 Дом под Минском",     goal: 0,   cur: "BYN" },
+  { id: "kfh",   name: "🌱 КФХ «БелКлиннерГартен»", goal: 0, cur: "BYN" },
+  { id: "ebay",  name: "📚 eBay — 500 €/мес",      goal: 500, cur: "EUR" },
+];
+const LS_OTHER = "goals2027_other";
+let other = {};
+try { other = JSON.parse(localStorage.getItem(LS_OTHER) || "{}"); } catch (e) { other = {}; }
+
+function oState(id) {
+  if (!other[id]) {
+    const d = OTHER_DEFS.find(x => x.id === id);
+    other[id] = { goal: d.goal, entries: [] };
+  }
+  return other[id];
+}
+function oSave() { localStorage.setItem(LS_OTHER, JSON.stringify(other)); }
+
+function oSetGoal(id, v) {
+  oState(id).goal = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0);
+  oSave(); renderOther();
+}
+function oAdd(id) {
+  const a = parseFloat(String(document.getElementById("oa_" + id).value).replace(",", "."));
+  if (!(a > 0)) { alert("Введи сумму больше нуля"); return; }
+  let m = document.getElementById("om_" + id).value.trim();
+  if (!m) m = new Date().toLocaleString("ru-RU", { month: "long", year: "numeric" });
+  oState(id).entries.push({ label: m, amount: a });
+  oSave(); renderOther();
+}
+function oDel(id, i) {
+  oState(id).entries.splice(i, 1);
+  oSave(); renderOther();
+}
+
+function renderOther() {
+  const box = document.getElementById("otherGoals");
+  box.innerHTML = OTHER_DEFS.map(d => {
+    const st = oState(d.id);
+    const sum = st.entries.reduce((a, e) => a + e.amount, 0);
+    const pct = st.goal > 0 ? Math.min(100, Math.round(sum / st.goal * 100)) : 0;
+    const entries = st.entries.map((e, j) =>
+      `<div class="oentry">${e.label} — <b>+${fmt(e.amount)} ${d.cur}</b>
+         <button class="del" onclick="oDel('${d.id}',${j})" title="убрать">✕</button></div>`).join("");
+    return `<div class="card ocard">
+      <div class="goal-name" style="font-size:18px">${d.name}</div>
+      <div class="orow" style="margin-top:8px">
+        <span>цель:</span>
+        <input class="og" type="number" min="0" step="any" value="${st.goal || 0}"
+               onchange="oSetGoal('${d.id}', this.value)"> <b>${d.cur}</b>
+        <b style="color:var(--acid);font-size:20px;margin-left:auto">${st.goal > 0 ? pct + "%" : "—"}</b>
+      </div>
+      <div class="ubattery" style="margin-top:8px"><i style="width:${pct}%"></i></div>
+      <div class="orow" style="margin-top:9px">
+        <span>накоплено: <b style="color:var(--acid)">${fmt(sum)} ${d.cur}</b></span>
+      </div>
+      ${entries ? `<div class="oentries">${entries}</div>` : ""}
+      <div class="add-row" style="margin-top:10px">
+        <input id="om_${d.id}" placeholder="Месяц / коммент">
+        <input id="oa_${d.id}" type="number" step="any" placeholder="Сумма, ${d.cur}">
+        <button class="btn addbtn" style="padding:8px 14px;font-size:14px;animation:none" onclick="oAdd('${d.id}')">＋ Добавить</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+renderOther();
 </script>
 </body>
 </html>
